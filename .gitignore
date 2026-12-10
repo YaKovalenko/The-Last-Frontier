@@ -136,3 +136,13 @@ crashlytics-build.properties
 
 # Auto-generated cache in Assets folder
 /[Aa]ssets/[Ss]ceneDependencyCache*
+
+# Unity project lives in a subfolder of the repo
+/The Last Frontier/[Ll]ibrary/
+/The Last Frontier/[Tt]emp/
+/The Last Frontier/[Oo]bj/
+/The Last Frontier/[Bb]uild/
+/The Last Frontier/[Bb]uilds/
+/The Last Frontier/[Ll]ogs/
+/The Last Frontier/[Uu]ser[Ss]ettings/
+/The Last Frontier/.vs/
