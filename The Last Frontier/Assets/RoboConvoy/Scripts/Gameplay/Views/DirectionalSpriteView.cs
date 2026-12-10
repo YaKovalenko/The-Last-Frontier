@@ -28,6 +28,18 @@ namespace RoboConvoy
             target.sprite = set.Get(next);
         }
 
+        /// <summary>
+        /// Shows the nearest frame, then rotates by the leftover angle (at most about half a step) so the
+        /// drawn barrel points exactly along the direction instead of in 22.5° jumps.
+        /// </summary>
+        public void SetDirectionExact(Vector2 direction)
+        {
+            if (set == null || direction.sqrMagnitude < 1e-8f) return;
+            SetDirection(direction);
+            var residual = Mathf.DeltaAngle(_index * DirectionalFrame.Step, DirectionalFrame.Angle(direction, set.AngleOffset, set.Clockwise));
+            transform.localRotation = Quaternion.Euler(0f, 0f, set.Clockwise ? -residual : residual);
+        }
+
         private void Reset() => target = GetComponent<SpriteRenderer>();
     }
 }

@@ -33,7 +33,7 @@ namespace RoboConvoy
         public void SetAiming(bool held, Vector2 pivot, Vector2 direction, Vector2 target)
         {
             _dir = direction;
-            if (head != null && direction.sqrMagnitude > 1e-6f) head.SetDirection(direction);
+            if (head != null && direction.sqrMagnitude > 1e-6f) head.SetDirectionExact(direction);
             if (barrel != null && direction.sqrMagnitude > 1e-6f)
                 barrel.rotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg - 90f);
             if (aimLine != null)
