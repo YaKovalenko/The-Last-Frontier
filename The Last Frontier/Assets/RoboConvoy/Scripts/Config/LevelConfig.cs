@@ -25,6 +25,10 @@ namespace RoboConvoy
         [Min(0.1f)] [SerializeField] private float projectileSpeed = 18f;
         [Min(0.1f)] [SerializeField] private float projectileLifetime = 2f;
 
+        [Header("Visuals")]
+        [SerializeField] private DirectionalSpriteSet standardSprites;
+        [SerializeField] private DirectionalSpriteSet weakPointSprites;
+
         [Header("Convoy")]
         [Min(0.1f)] [SerializeField] private float moduleSpacing = 0.9f;
         [Min(1f)] [SerializeField] private float leaderTravelTime = 50f;
@@ -40,6 +44,9 @@ namespace RoboConvoy
         public float LeaderTravelTime => leaderTravelTime;
 
         public int HpFor(ModuleKind kind) => kind == ModuleKind.WeakPoint ? weakHp : standardHp;
+
+        public DirectionalSpriteSet SpritesFor(ModuleKind kind) =>
+            kind == ModuleKind.WeakPoint && weakPointSprites != null ? weakPointSprites : standardSprites;
 
         /// <summary>Empty string when valid.</summary>
         public string Validate()

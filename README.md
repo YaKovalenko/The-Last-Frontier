@@ -42,7 +42,7 @@ ProjectContext (Resources/ProjectContext.prefab)
 - [x] Stage 1–2: Zenject, ProjectContext, scenes, SceneFlow, settings (PlayerPrefs `RoboConvoy.Settings.v1.*`), placeholder UI.
 - [x] Stage 3: route (PathProvider, arc length), convoy, DamageResolver with weak point, GameSession outcome, 19 EditMode tests.
 - [x] Stage 4: TurretInput (first touch, UI filter, mouse fallback), TurretController + FireCooldown, Projectile MonoMemoryPool, CircleCast sweep hits, 5 more EditMode tests.
-- [ ] Stage 5: sprites, directional mapping, road, VFX, HUD.
+- [x] Stage 5: DirectionalSpriteSet (frame order checked: offset 180°, clockwise), shadows, weak point marker, road from path polyline, pooled VFX (hit, explosion, muzzle, weak point pulse), HUD + hint, CameraFitter, environment props. 37 EditMode tests.
 - [ ] Stage 6: Pause, ResultPanel, final menu.
 - [ ] Stage 7: editor tooling, QA, balancing, build.
 
@@ -50,4 +50,6 @@ ProjectContext (Resources/ProjectContext.prefab)
 
 - The turret has only `Turret/base.png`. There are no directional frames for the turret head.
 - Combat VFX exist only as the source atlas `ArtSource/SourceAtlases/Combat_VFX.png` and are not cut into sprites.
-- The order of the 16 direction frames and the pivots have not been checked by hand yet.
+- Standard and WeakPoint atlases checked by eye: 00 = facing the camera (down), 04 = left, 08 = back (up), 12 = right, consistent between the two. Pivots match (centred). Leader/Armored are not used and were not checked.
+- `Combat_VFX.png` (including the 16 turret-head frames) sits on an opaque background, so it cannot be used without masking. Effects are built from particles on generated circles plus the debris sprites.
+- The weak point back view (08) has no yellow, so the marker above the robot is a separate sprite.

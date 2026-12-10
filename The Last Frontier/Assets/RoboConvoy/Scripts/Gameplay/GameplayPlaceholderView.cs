@@ -4,7 +4,7 @@ using UnityEngine.UI;
 
 namespace RoboConvoy
 {
-    /// <summary>Temporary HUD for stages 2–4: progress/result text, Retry and Home. Replaced by real HUD/Pause/Result later.</summary>
+    /// <summary>Temporary result text with Retry and Home until ResultPanel/Pause land in stage 6.</summary>
     public sealed class GameplayPlaceholderView : MonoBehaviour
     {
         [SerializeField] private TMP_Text status;

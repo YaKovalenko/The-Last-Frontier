@@ -14,7 +14,15 @@ namespace RoboConvoy
         [SerializeField] private Projectile projectilePrefab;
         [SerializeField] private Transform projectileRoot;
         [SerializeField] private TurretView turretView;
+        [SerializeField] private HudView hudView;
         [SerializeField] private GameplayPlaceholderView placeholderView;
+
+        [Header("VFX")]
+        [SerializeField] private VfxBurst hitVfx;
+        [SerializeField] private VfxBurst explosionVfx;
+        [SerializeField] private VfxBurst muzzleVfx;
+        [SerializeField] private VfxPulse pulseVfx;
+        [SerializeField] private Transform vfxRoot;
 
         public override void InstallBindings()
         {
@@ -22,6 +30,7 @@ namespace RoboConvoy
             Container.BindInstance(levelDefinition);
             Container.BindInstance(gameplayCamera);
             Container.BindInstance(turretView);
+            Container.BindInstance(hudView);
             Container.BindInstance(placeholderView);
 
             var path = levelDefinition.BuildPath();
@@ -47,11 +56,23 @@ namespace RoboConvoy
             Container.BindInterfacesAndSelfTo<TurretInput>().AsSingle();
             Container.Bind<TurretController>().AsSingle();
 
+            BindBurst(hitVfx, VfxService.HitId, 8);
+            BindBurst(explosionVfx, VfxService.ExplosionId, 4);
+            BindBurst(muzzleVfx, VfxService.MuzzleId, 4);
+            Container.BindMemoryPool<VfxPulse, VfxPulse.Pool>().WithInitialSize(1)
+                .FromComponentInNewPrefab(pulseVfx).UnderTransform(vfxRoot);
+            Container.BindInterfacesAndSelfTo<VfxService>().AsSingle();
+
             Container.BindInterfacesAndSelfTo<GameplayCoordinator>().AsSingle();
             Container.BindExecutionOrder<ConvoyController>(-10);
             Container.BindExecutionOrder<GameplayCoordinator>(100);
 
+            Container.BindInterfacesAndSelfTo<HudPresenter>().AsSingle();
             Container.BindInterfacesAndSelfTo<GameplayPlaceholderPresenter>().AsSingle();
         }
+
+        private void BindBurst(VfxBurst prefab, string id, int size) =>
+            Container.BindMemoryPool<VfxBurst, VfxBurst.Pool>().WithId(id).WithInitialSize(size)
+                .FromComponentInNewPrefab(prefab).UnderTransform(vfxRoot);
     }
 }

@@ -10,7 +10,7 @@ namespace RoboConvoy
         [SerializeField] private Transform turretPivot;
         [SerializeField] private Transform reactor;
         [SerializeField] private Transform convoyRoot;
-        [SerializeField] private LineRenderer routeLine;
+        [SerializeField] private LineRenderer[] routeLines = new LineRenderer[0];
 
         public IReadOnlyList<Vector2> PathPoints => pathPoints;
         public Transform TurretPivot => turretPivot;
@@ -22,10 +22,13 @@ namespace RoboConvoy
         /// <summary>Draws the route through the same sampled polyline used for movement (no visual drift).</summary>
         public void ApplyRouteVisual(PathProvider path)
         {
-            if (routeLine == null) return;
             var poly = path.Polyline;
-            routeLine.positionCount = poly.Count;
-            for (var i = 0; i < poly.Count; i++) routeLine.SetPosition(i, poly[i]);
+            foreach (var line in routeLines)
+            {
+                if (line == null) continue;
+                line.positionCount = poly.Count;
+                for (var i = 0; i < poly.Count; i++) line.SetPosition(i, poly[i]);
+            }
         }
 
 #if UNITY_EDITOR

@@ -22,22 +22,18 @@ namespace RoboConvoy
         {
             _view.Home.onClick.AddListener(OnHome);
             _view.Retry.onClick.AddListener(OnRetry);
-            _session.ProgressChanged += OnProgress;
             _session.Finished += OnFinished;
-            OnProgress(_session.Destroyed, _session.Total);
+            _view.Status.text = string.Empty;
         }
 
         public void Dispose()
         {
-            _session.ProgressChanged -= OnProgress;
             _session.Finished -= OnFinished;
             if (_view == null) return;
             _view.Home.onClick.RemoveListener(OnHome);
             _view.Retry.onClick.RemoveListener(OnRetry);
         }
 
-        private void OnProgress(int destroyed, int total) =>
-            _view.Status.text = $"{_level.DisplayName}\n{destroyed} / {total}";
 
         private void OnFinished(GameResult r) =>
             _view.Status.text = $"{(r.Outcome == Outcome.Victory ? "VICTORY!" : "DEFEAT!")}\n{r.Destroyed} / {r.Total}  ·  {r.ElapsedSeconds:0.0}s";

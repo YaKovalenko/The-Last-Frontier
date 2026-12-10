@@ -13,10 +13,11 @@ namespace RoboConvoy
         private readonly DamageResolver _damage;
         private readonly ConvoyModuleView.Factory _factory;
         private readonly LevelDefinition _level;
+        private readonly LevelConfig _config;
         private readonly List<ConvoyModuleView> _views = new List<ConvoyModuleView>(8);
 
         public ConvoyController(Convoy convoy, ConvoyMotion motion, PathProvider path, DamageResolver damage,
-            ConvoyModuleView.Factory factory, LevelDefinition level)
+            ConvoyModuleView.Factory factory, LevelDefinition level, LevelConfig config)
         {
             _convoy = convoy;
             _motion = motion;
@@ -24,6 +25,7 @@ namespace RoboConvoy
             _damage = damage;
             _factory = factory;
             _level = level;
+            _config = config;
         }
 
         public IReadOnlyList<ConvoyModuleView> Views => _views;
@@ -35,7 +37,7 @@ namespace RoboConvoy
             {
                 var view = _factory.Create();
                 view.transform.SetParent(_level.ConvoyRoot, false);
-                view.Init(module, _damage);
+                view.Init(module, _damage, _config.SpritesFor(module.Kind));
                 _views.Add(view);
             }
 
