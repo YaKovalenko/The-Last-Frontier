@@ -18,15 +18,15 @@ A mobile 2D portrait shooter: a convoy of robots crawls toward a reactor, and yo
   - `Assets/RoboConvoy/Art` holds the Art Pack v0.2 sprites.
   - `Assets/RoboConvoy/Scripts` holds the code (asmdef `RoboConvoy`, editor code in `RoboConvoy.Editor`).
   - `Assets/RoboConvoy/Resources/ProjectContext.prefab` is the Zenject composition root.
-  - `Assets/RoboConvoy/Scenes` holds `MainMenu` and `Gameplay`.
+  - `Assets/RoboConvoy/Scenes` holds `Bootstrap` (build index 0, forwards to the menu), `MainMenu` and `Gameplay`.
 - `ArtSource/` holds screen references, source atlases and the Art Bible. They are not imported into Unity.
 
 ## First launch
 
 1. Open `The Last Frontier/` in Unity 6000.3.15f1. The packages, Zenject included, download on their own.
 2. If TMP resources have not been imported yet, run `Window > TextMeshPro > Import TMP Essential Resources`.
-3. Run `RoboConvoy > Setup > Generate Project Context And Scenes`. It reimports the art as sprites and creates the ProjectContext prefab, both scenes and Build Settings.
-4. Open `MainMenu` and press Play. `Gameplay` can also be started directly.
+3. Scenes, configs and prefabs are already in the repository. To rebuild them, run `RoboConvoy > Setup > Generate Project Context And Scenes`. If the scenes are missing, the generator runs on its own after compilation and imports TMP Essentials if needed.
+4. Open `Bootstrap` and press Play. `MainMenu` and `Gameplay` can also be started directly.
 
 ## DI architecture
 

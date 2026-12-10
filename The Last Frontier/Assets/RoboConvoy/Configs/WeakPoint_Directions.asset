@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 82a99e2f785d2e744b8075f1db905eee, type: 3}
+  m_Name: WeakPoint_Directions
+  m_EditorClassIdentifier: RoboConvoy::RoboConvoy.DirectionalSpriteSet
+  frames:
+  - {fileID: -8859430938704350309, guid: eeaf6696c0507f54c9ab1677499e3b29, type: 3}
+  - {fileID: -7255765618061852811, guid: 744b3d42d42d2e244be1ffef3e021484, type: 3}
+  - {fileID: -7384143029735161080, guid: a8960493a964414479b68ce5240e5f79, type: 3}
+  - {fileID: 2027519505273750246, guid: a4cc4afd41dbcf145b9e723c09fa883f, type: 3}
+  - {fileID: 2853412091245089967, guid: 42f3392750d34bd4c9ff075b25d7303d, type: 3}
+  - {fileID: -3333892891498091457, guid: d30f8ab4cb89ca1438c6db3fe42b3479, type: 3}
+  - {fileID: -2433392116759895182, guid: d1daaf1fbde3fcb4f98e17aba6ab4fb8, type: 3}
+  - {fileID: 5935815626832472478, guid: 2f694b71b66765b488aef76b1390ead0, type: 3}
+  - {fileID: 4509156230175672901, guid: 813736c5d7a4d894e8e6800969f34d5c, type: 3}
+  - {fileID: 2757398575285289204, guid: e2a512304bd48d0489fe758dfd9abeaf, type: 3}
+  - {fileID: 5759953258137108910, guid: aa7aadae33088b040ab416457291c910, type: 3}
+  - {fileID: -6099054273770064765, guid: 9bf2e4fa34dcd574aa985c92a5f74e67, type: 3}
+  - {fileID: -29284426601546564, guid: c9ef310396bfbee4e8d4ddd461e4d27d, type: 3}
+  - {fileID: 5372567708502736948, guid: b5b2daac5c31be84aa0d1c30b69bd094, type: 3}
+  - {fileID: -3486177400227461846, guid: 2e771fd076490f84aa05427282deb1d7, type: 3}
+  - {fileID: -3337403737584795551, guid: 9e3a9f8cd2cd4c74187ed515d299388d, type: 3}
+  angleOffset: 180
+  clockwise: 1
+  mapping: 
+  hysteresis: 3

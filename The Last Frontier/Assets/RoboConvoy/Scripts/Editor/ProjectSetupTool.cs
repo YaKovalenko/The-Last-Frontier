@@ -51,18 +51,43 @@ namespace RoboConvoy.Editor
             Directory.CreateDirectory(ResourcesDir);
 
             CreateProjectContext();
+            var bootstrap = CreateBootstrapScene();
             var menu = CreateMainMenuScene();
             var gameplay = CreateGameplayScene();
 
             EditorBuildSettings.scenes = new[]
             {
+                new EditorBuildSettingsScene(bootstrap, true),
                 new EditorBuildSettingsScene(menu, true),
                 new EditorBuildSettingsScene(gameplay, true),
             };
 
             AssetDatabase.SaveAssets();
-            EditorSceneManager.OpenScene(menu);
-            Debug.Log("[RoboConvoy] ProjectContext, MainMenu and Gameplay generated.");
+            EditorSceneManager.OpenScene(bootstrap);
+            Debug.Log("[RoboConvoy] ProjectContext, Bootstrap, MainMenu and Gameplay generated.");
+        }
+
+        public static bool ScenesExist() =>
+            File.Exists(ScenePath(SceneNames.Bootstrap)) &&
+            File.Exists(ScenePath(SceneNames.MainMenu)) &&
+            File.Exists(ScenePath(SceneNames.Gameplay));
+
+        private static string ScenePath(string name) => $"{ScenesDir}/{name}.unity";
+
+        private static string CreateBootstrapScene()
+        {
+            var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+            var camera = CreateCamera();
+            camera.backgroundColor = Navy;
+
+            var contextGo = new GameObject("SceneContext");
+            var sceneContext = contextGo.AddComponent<SceneContext>();
+            var installer = contextGo.AddComponent<BootstrapInstaller>();
+            sceneContext.Installers = new MonoInstaller[] { installer };
+
+            var path = ScenePath(SceneNames.Bootstrap);
+            EditorSceneManager.SaveScene(scene, path);
+            return path;
         }
 
         private static void CreateProjectContext()
