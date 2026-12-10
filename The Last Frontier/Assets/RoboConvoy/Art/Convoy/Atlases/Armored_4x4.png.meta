@@ -1,0 +1,2171 @@
+fileFormatVersion: 2
+guid: b2e695d9df47b1e489cbae05842a0c76
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2705516374627709295
+    second: Armored_4x4_0
+  - first:
+      213: -8118229057523983968
+    second: Armored_4x4_1
+  - first:
+      213: -3861161948712303574
+    second: Armored_4x4_2
+  - first:
+      213: -3626765149178527420
+    second: Armored_4x4_3
+  - first:
+      213: 1158157552190008562
+    second: Armored_4x4_4
+  - first:
+      213: 6821236303891929824
+    second: Armored_4x4_5
+  - first:
+      213: 1983269479360212487
+    second: Armored_4x4_6
+  - first:
+      213: 791850672207244871
+    second: Armored_4x4_7
+  - first:
+      213: 580524578937353811
+    second: Armored_4x4_8
+  - first:
+      213: -3033287060073072536
+    second: Armored_4x4_9
+  - first:
+      213: 8306995029429734758
+    second: Armored_4x4_10
+  - first:
+      213: 8078983686085280872
+    second: Armored_4x4_11
+  - first:
+      213: 8136725913433572595
+    second: Armored_4x4_12
+  - first:
+      213: 4122089858709002302
+    second: Armored_4x4_13
+  - first:
+      213: -8301784986381623297
+    second: Armored_4x4_14
+  - first:
+      213: 6668500860910238455
+    second: Armored_4x4_15
+  - first:
+      213: 6020880046731592272
+    second: Armored_4x4_16
+  - first:
+      213: 4054059461044961897
+    second: Armored_4x4_17
+  - first:
+      213: 3837387229493232739
+    second: Armored_4x4_18
+  - first:
+      213: -3709489315620684744
+    second: Armored_4x4_19
+  - first:
+      213: -6435182351999553807
+    second: Armored_4x4_20
+  - first:
+      213: -2850679335195546670
+    second: Armored_4x4_21
+  - first:
+      213: -6215821015478238127
+    second: Armored_4x4_22
+  - first:
+      213: 1744386263741729328
+    second: Armored_4x4_23
+  - first:
+      213: -5691293423949695446
+    second: Armored_4x4_24
+  - first:
+      213: 7452874806316381972
+    second: Armored_4x4_25
+  - first:
+      213: 8118986282771303916
+    second: Armored_4x4_26
+  - first:
+      213: -6497420059810392069
+    second: Armored_4x4_27
+  - first:
+      213: 3844066154159387585
+    second: Armored_4x4_28
+  - first:
+      213: -60205054335823968
+    second: Armored_4x4_29
+  - first:
+      213: -7146277703877035548
+    second: Armored_4x4_30
+  - first:
+      213: 1198454220229906126
+    second: Armored_4x4_31
+  - first:
+      213: 8142560983632781472
+    second: Armored_4x4_32
+  - first:
+      213: 4257226488670912485
+    second: Armored_4x4_33
+  - first:
+      213: 4267826587734378014
+    second: Armored_4x4_34
+  - first:
+      213: 1849258650057490303
+    second: Armored_4x4_35
+  - first:
+      213: -1539370613726931699
+    second: Armored_4x4_36
+  - first:
+      213: 161149352196752263
+    second: Armored_4x4_37
+  - first:
+      213: 756782164274826349
+    second: Armored_4x4_38
+  - first:
+      213: 8987954804974681683
+    second: Armored_4x4_39
+  - first:
+      213: 3352579502334548462
+    second: Armored_4x4_40
+  - first:
+      213: -4989527764792430003
+    second: Armored_4x4_41
+  - first:
+      213: 7071210057800077737
+    second: Armored_4x4_42
+  - first:
+      213: 2872254141550636201
+    second: Armored_4x4_43
+  - first:
+      213: 2992369632011214687
+    second: Armored_4x4_44
+  - first:
+      213: -8035583240241569544
+    second: Armored_4x4_45
+  - first:
+      213: -6682491585186195469
+    second: Armored_4x4_46
+  - first:
+      213: -376905843277188764
+    second: Armored_4x4_47
+  - first:
+      213: 1799267653018276892
+    second: Armored_4x4_48
+  - first:
+      213: -1516391837251265244
+    second: Armored_4x4_49
+  - first:
+      213: 7199636510701790247
+    second: Armored_4x4_50
+  - first:
+      213: -6395072194744307058
+    second: Armored_4x4_51
+  - first:
+      213: -1424639745696625765
+    second: Armored_4x4_52
+  - first:
+      213: 4052701223695018893
+    second: Armored_4x4_53
+  - first:
+      213: -4833577888525317512
+    second: Armored_4x4_54
+  - first:
+      213: -5007492034269478767
+    second: Armored_4x4_55
+  - first:
+      213: -6080470344511804682
+    second: Armored_4x4_56
+  - first:
+      213: -477177103765053726
+    second: Armored_4x4_57
+  - first:
+      213: -5676577304718982119
+    second: Armored_4x4_58
+  - first:
+      213: -8133576436743373586
+    second: Armored_4x4_59
+  - first:
+      213: 5743412980638019682
+    second: Armored_4x4_60
+  - first:
+      213: 8667757522751607207
+    second: Armored_4x4_61
+  - first:
+      213: -8964220117668133158
+    second: Armored_4x4_62
+  - first:
+      213: 5537995066167934506
+    second: Armored_4x4_63
+  - first:
+      213: -480262021313188867
+    second: Armored_4x4_64
+  - first:
+      213: -4134015084780242489
+    second: Armored_4x4_65
+  - first:
+      213: 5008201326557241065
+    second: Armored_4x4_66
+  - first:
+      213: -3889667370561998945
+    second: Armored_4x4_67
+  - first:
+      213: -1434098775771920482
+    second: Armored_4x4_68
+  - first:
+      213: 8661064194868299669
+    second: Armored_4x4_69
+  - first:
+      213: -4664682554715187436
+    second: Armored_4x4_70
+  - first:
+      213: -7676659332481187359
+    second: Armored_4x4_71
+  - first:
+      213: -4097212663472449809
+    second: Armored_4x4_72
+  - first:
+      213: 6452089191569430269
+    second: Armored_4x4_73
+  - first:
+      213: 8482456624157193906
+    second: Armored_4x4_74
+  - first:
+      213: 9182291340037594529
+    second: Armored_4x4_75
+  - first:
+      213: -2601851065217740414
+    second: Armored_4x4_76
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WindowsStoreApps
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Armored_4x4_0
+      rect:
+        serializedVersion: 2
+        x: 28
+        y: 741
+        width: 210
+        height: 267
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19e00541133147ad0800000000000000
+      internalID: -2705516374627709295
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armored_4x4_1
+      rect:
+        serializedVersion: 2
+        x: 94
+        y: 1000
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a957053fa1465f80800000000000000
+      internalID: -8118229057523983968
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armored_4x4_2
+      rect:
+        serializedVersion: 2
+        x: 267
+        y: 703
+        width: 249
+        height: 303
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a248fba3aa56a6ac0800000000000000
+      internalID: -3861161948712303574
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armored_4x4_3
+      rect:
+        serializedVersion: 2
+        x: 424
+        y: 976
+        width: 38
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 441827fef442badc0800000000000000
+      internalID: -3626765149178527420
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armored_4x4_4
+      rect:
+        serializedVersion: 2
+        x: 673
+        y: 974
+        width: 27
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2fca834582a921010800000000000000
+      internalID: 1158157552190008562
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armored_4x4_5
+      rect:
+        serializedVersion: 2
+        x: 696
+        y: 984
+        width: 37
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ea1a762746e9ae50800000000000000
+      internalID: 6821236303891929824
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armored_4x4_6
+      rect:
+        serializedVersion: 2
+        x: 788
+        y: 739
+        width: 221
+        height: 279
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70ea32b651df58b10800000000000000
+      internalID: 1983269479360212487
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armored_4x4_7
+      rect:
+        serializedVersion: 2
+        x: 57
+        y: 987
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74e2110bdf73dfa00800000000000000
+      internalID: 791850672207244871
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armored_4x4_8
+      rect:
+        serializedVersion: 2
+        x: 418
+        y: 985
+        width: 13
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 356b1fe57007e0800800000000000000
+      internalID: 580524578937353811
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armored_4x4_9
+      rect:
+        serializedVersion: 2
+        x: 541
+        y: 739
+        width: 221
+        height: 258
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8683e8a6d7997e5d0800000000000000
+      internalID: -3033287060073072536
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armored_4x4_10
+      rect:
+        serializedVersion: 2
+        x: 257
+        y: 839
+        width: 13
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66d481887ff584370800000000000000
+      internalID: 8306995029429734758
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armored_4x4_11
+      rect:
+        serializedVersion: 2
+        x: 499
+        y: 835
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8640a43bbd05e1070800000000000000
+      internalID: 8078983686085280872
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armored_4x4_12
+      rect:
+        serializedVersion: 2
+        x: 740
+        y: 825
+        width: 8
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f48ce8ab157be070800000000000000
+      internalID: 8136725913433572595
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armored_4x4_13
+      rect:
+        serializedVersion: 2
+        x: 945
+        y: 789
+        width: 10
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e38179003ea943930800000000000000
+      internalID: 4122089858709002302
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armored_4x4_14
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 788
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fff5d052a822acc80800000000000000
+      internalID: -8301784986381623297
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armored_4x4_15
+      rect:
+        serializedVersion: 2
+        x: 167
+        y: 774
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7faf0f6a3364b8c50800000000000000
+      internalID: 6668500860910238455
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armored_4x4_16
+      rect:
+        serializedVersion: 2
+        x: 409
+        y: 733
+        width: 58
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0528ca4a0867e8350800000000000000
+      internalID: 6020880046731592272
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armored_4x4_17
+      rect:
+        serializedVersion: 2
+        x: 616
+        y: 754
+        width: 17
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96285e9b999e24830800000000000000
+      internalID: 4054059461044961897
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armored_4x4_18
+      rect:
+        serializedVersion: 2
+        x: 655
+        y: 764
+        width: 18
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36480979a53214530800000000000000
+      internalID: 3837387229493232739
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armored_4x4_19
+      rect:
+        serializedVersion: 2
+        x: 855
+        y: 759
+        width: 19
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83c72540f1f358cc0800000000000000
+      internalID: -3709489315620684744
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armored_4x4_20
+      rect:
+        serializedVersion: 2
+        x: 157
+        y: 737
+        width: 18
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1fe2434feb3a1b6a0800000000000000
+      internalID: -6435182351999553807
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armored_4x4_21
+      rect:
+        serializedVersion: 2
+        x: 380
+        y: 742
+        width: 19
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2db6f198f3a5078d0800000000000000
+      internalID: -2850679335195546670
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armored_4x4_22
+      rect:
+        serializedVersion: 2
+        x: 569
+        y: 733
+        width: 11
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 154030128b7fcb9a0800000000000000
+      internalID: -6215821015478238127
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armored_4x4_23
+      rect:
+        serializedVersion: 2
+        x: 582
+        y: 754
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03a8561901e453810800000000000000
+      internalID: 1744386263741729328
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armored_4x4_24
+      rect:
+        serializedVersion: 2
+        x: 587
+        y: 751
+        width: 12
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2636f0e8c67401b0800000000000000
+      internalID: -5691293423949695446
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armored_4x4_25
+      rect:
+        serializedVersion: 2
+        x: 670
+        y: 729
+        width: 27
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41732f9362eed6760800000000000000
+      internalID: 7452874806316381972
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armored_4x4_26
+      rect:
+        serializedVersion: 2
+        x: 694
+        y: 743
+        width: 13
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ced4ad8020f6ca070800000000000000
+      internalID: 8118986282771303916
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armored_4x4_27
+      rect:
+        serializedVersion: 2
+        x: 825
+        y: 737
+        width: 15
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf7118261e684d5a0800000000000000
+      internalID: -6497420059810392069
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armored_4x4_28
+      rect:
+        serializedVersion: 2
+        x: 878
+        y: 748
+        width: 19
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c3b5cbeccdd85530800000000000000
+      internalID: 3844066154159387585
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armored_4x4_29
+      rect:
+        serializedVersion: 2
+        x: 177
+        y: 741
+        width: 6
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0af41a272db1a2ff0800000000000000
+      internalID: -60205054335823968
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armored_4x4_30
+      rect:
+        serializedVersion: 2
+        x: 466
+        y: 741
+        width: 8
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e97d1a7a4253dc90800000000000000
+      internalID: -7146277703877035548
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armored_4x4_31
+      rect:
+        serializedVersion: 2
+        x: 945
+        y: 731
+        width: 33
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ece0f5c73c3c1a010800000000000000
+      internalID: 1198454220229906126
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armored_4x4_32
+      rect:
+        serializedVersion: 2
+        x: 275
+        y: 478
+        width: 222
+        height: 253
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a0236fc210300170800000000000000
+      internalID: 8142560983632781472
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armored_4x4_33
+      rect:
+        serializedVersion: 2
+        x: 535
+        y: 506
+        width: 240
+        height: 227
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5effc998fe4b41b30800000000000000
+      internalID: 4257226488670912485
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armored_4x4_34
+      rect:
+        serializedVersion: 2
+        x: 553
+        y: 728
+        width: 17
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1600ec6bad5a3b30800000000000000
+      internalID: 4267826587734378014
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armored_4x4_35
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 199
+        width: 237
+        height: 274
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7fbe76c1f2e9a910800000000000000
+      internalID: 1849258650057490303
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armored_4x4_36
+      rect:
+        serializedVersion: 2
+        x: 26
+        y: 465
+        width: 209
+        height: 262
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d05912f259e03aae0800000000000000
+      internalID: -1539370613726931699
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armored_4x4_37
+      rect:
+        serializedVersion: 2
+        x: 74
+        y: 487
+        width: 21
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 783c8756b748c3200800000000000000
+      internalID: 161149352196752263
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armored_4x4_38
+      rect:
+        serializedVersion: 2
+        x: 87
+        y: 496
+        width: 21
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6cc3f96e51a08a00800000000000000
+      internalID: 756782164274826349
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armored_4x4_39
+      rect:
+        serializedVersion: 2
+        x: 154
+        y: 493
+        width: 35
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35ef7cf5641abbc70800000000000000
+      internalID: 8987954804974681683
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armored_4x4_40
+      rect:
+        serializedVersion: 2
+        x: 159
+        y: 501
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee918ed6b41c68e20800000000000000
+      internalID: 3352579502334548462
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armored_4x4_41
+      rect:
+        serializedVersion: 2
+        x: 188
+        y: 491
+        width: 10
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d42399efee2a1cab0800000000000000
+      internalID: -4989527764792430003
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armored_4x4_42
+      rect:
+        serializedVersion: 2
+        x: 252
+        y: 210
+        width: 230
+        height: 263
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a1d75b251cf12260800000000000000
+      internalID: 7071210057800077737
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armored_4x4_43
+      rect:
+        serializedVersion: 2
+        x: 308
+        y: 481
+        width: 19
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ac25c38ceb4cd720800000000000000
+      internalID: 2872254141550636201
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armored_4x4_44
+      rect:
+        serializedVersion: 2
+        x: 405
+        y: 509
+        width: 15
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5fd1b87358078920800000000000000
+      internalID: 2992369632011214687
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armored_4x4_45
+      rect:
+        serializedVersion: 2
+        x: 418
+        y: 487
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f0a15a0e9fdb7090800000000000000
+      internalID: -8035583240241569544
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armored_4x4_46
+      rect:
+        serializedVersion: 2
+        x: 423
+        y: 485
+        width: 20
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f790720f450343a0800000000000000
+      internalID: -6682491585186195469
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armored_4x4_47
+      rect:
+        serializedVersion: 2
+        x: 439
+        y: 503
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 461b1b9e126f4caf0800000000000000
+      internalID: -376905843277188764
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armored_4x4_48
+      rect:
+        serializedVersion: 2
+        x: 446
+        y: 506
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c145102c56848f810800000000000000
+      internalID: 1799267653018276892
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armored_4x4_49
+      rect:
+        serializedVersion: 2
+        x: 490
+        y: 215
+        width: 291
+        height: 268
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 42d165088a1b4fae0800000000000000
+      internalID: -1516391837251265244
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armored_4x4_50
+      rect:
+        serializedVersion: 2
+        x: 569
+        y: 488
+        width: 23
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 724205cd24f3ae360800000000000000
+      internalID: 7199636510701790247
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armored_4x4_51
+      rect:
+        serializedVersion: 2
+        x: 574
+        y: 471
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e82b94fa8b32047a0800000000000000
+      internalID: -6395072194744307058
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armored_4x4_52
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 511
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9b89d803b9aa3ce0800000000000000
+      internalID: -1424639745696625765
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armored_4x4_53
+      rect:
+        serializedVersion: 2
+        x: 637
+        y: 477
+        width: 50
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8be1237a461e3830800000000000000
+      internalID: 4052701223695018893
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armored_4x4_54
+      rect:
+        serializedVersion: 2
+        x: 782
+        y: 484
+        width: 217
+        height: 243
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87a0440158eabecb0800000000000000
+      internalID: -4833577888525317512
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armored_4x4_55
+      rect:
+        serializedVersion: 2
+        x: 805
+        y: 218
+        width: 186
+        height: 257
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19005c19680d18ab0800000000000000
+      internalID: -5007492034269478767
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armored_4x4_56
+      rect:
+        serializedVersion: 2
+        x: 829
+        y: 498
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6faa318ff64dd9ba0800000000000000
+      internalID: -6080470344511804682
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armored_4x4_57
+      rect:
+        serializedVersion: 2
+        x: 839
+        y: 501
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ee522bc3f9b069f0800000000000000
+      internalID: -477177103765053726
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armored_4x4_58
+      rect:
+        serializedVersion: 2
+        x: 901
+        y: 485
+        width: 17
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9144e24640fb831b0800000000000000
+      internalID: -5676577304718982119
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armored_4x4_59
+      rect:
+        serializedVersion: 2
+        x: 930
+        y: 490
+        width: 14
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eec7c66035bbf1f80800000000000000
+      internalID: -8133576436743373586
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armored_4x4_60
+      rect:
+        serializedVersion: 2
+        x: 333
+        y: 261
+        width: 6
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 260fb4d0da3b4bf40800000000000000
+      internalID: 5743412980638019682
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armored_4x4_61
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 264
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a154de0b8f0a4870800000000000000
+      internalID: 8667757522751607207
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armored_4x4_62
+      rect:
+        serializedVersion: 2
+        x: 580
+        y: 251
+        width: 14
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad60bf52c41b89380800000000000000
+      internalID: -8964220117668133158
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armored_4x4_63
+      rect:
+        serializedVersion: 2
+        x: 73
+        y: 240
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2e3ececb29eadc40800000000000000
+      internalID: 5537995066167934506
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armored_4x4_64
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 238
+        width: 23
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dfb24847c34c559f0800000000000000
+      internalID: -480262021313188867
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armored_4x4_65
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 241
+        width: 6
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c9319fee2701a6c0800000000000000
+      internalID: -4134015084780242489
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armored_4x4_66
+      rect:
+        serializedVersion: 2
+        x: 308
+        y: 230
+        width: 11
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ee95196294b08540800000000000000
+      internalID: 5008201326557241065
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armored_4x4_67
+      rect:
+        serializedVersion: 2
+        x: 351
+        y: 231
+        width: 17
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9f69338220250ac0800000000000000
+      internalID: -3889667370561998945
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armored_4x4_68
+      rect:
+        serializedVersion: 2
+        x: 419
+        y: 235
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e97ca49f2ce091ce0800000000000000
+      internalID: -1434098775771920482
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armored_4x4_69
+      rect:
+        serializedVersion: 2
+        x: 571
+        y: 236
+        width: 20
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 597caf73ff7423870800000000000000
+      internalID: 8661064194868299669
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armored_4x4_70
+      rect:
+        serializedVersion: 2
+        x: 688
+        y: 238
+        width: 24
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4175d385ee7b34fb0800000000000000
+      internalID: -4664682554715187436
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armored_4x4_71
+      rect:
+        serializedVersion: 2
+        x: 727
+        y: 221
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e185c18207077590800000000000000
+      internalID: -7676659332481187359
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armored_4x4_72
+      rect:
+        serializedVersion: 2
+        x: 37
+        y: 27
+        width: 230
+        height: 189
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe61e706ac6c327c0800000000000000
+      internalID: -4097212663472449809
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armored_4x4_73
+      rect:
+        serializedVersion: 2
+        x: 248
+        y: 45
+        width: 13
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df612a26fec6a8950800000000000000
+      internalID: 6452089191569430269
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armored_4x4_74
+      rect:
+        serializedVersion: 2
+        x: 275
+        y: 17
+        width: 235
+        height: 201
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b67c819b5db7b570800000000000000
+      internalID: 8482456624157193906
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armored_4x4_75
+      rect:
+        serializedVersion: 2
+        x: 542
+        y: 18
+        width: 220
+        height: 200
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ad161be25d0e6f70800000000000000
+      internalID: 9182291340037594529
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Armored_4x4_76
+      rect:
+        serializedVersion: 2
+        x: 791
+        y: 28
+        width: 208
+        height: 192
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 281993bcd3e54ebd0800000000000000
+      internalID: -2601851065217740414
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Armored_4x4_0: -2705516374627709295
+      Armored_4x4_1: -8118229057523983968
+      Armored_4x4_10: 8306995029429734758
+      Armored_4x4_11: 8078983686085280872
+      Armored_4x4_12: 8136725913433572595
+      Armored_4x4_13: 4122089858709002302
+      Armored_4x4_14: -8301784986381623297
+      Armored_4x4_15: 6668500860910238455
+      Armored_4x4_16: 6020880046731592272
+      Armored_4x4_17: 4054059461044961897
+      Armored_4x4_18: 3837387229493232739
+      Armored_4x4_19: -3709489315620684744
+      Armored_4x4_2: -3861161948712303574
+      Armored_4x4_20: -6435182351999553807
+      Armored_4x4_21: -2850679335195546670
+      Armored_4x4_22: -6215821015478238127
+      Armored_4x4_23: 1744386263741729328
+      Armored_4x4_24: -5691293423949695446
+      Armored_4x4_25: 7452874806316381972
+      Armored_4x4_26: 8118986282771303916
+      Armored_4x4_27: -6497420059810392069
+      Armored_4x4_28: 3844066154159387585
+      Armored_4x4_29: -60205054335823968
+      Armored_4x4_3: -3626765149178527420
+      Armored_4x4_30: -7146277703877035548
+      Armored_4x4_31: 1198454220229906126
+      Armored_4x4_32: 8142560983632781472
+      Armored_4x4_33: 4257226488670912485
+      Armored_4x4_34: 4267826587734378014
+      Armored_4x4_35: 1849258650057490303
+      Armored_4x4_36: -1539370613726931699
+      Armored_4x4_37: 161149352196752263
+      Armored_4x4_38: 756782164274826349
+      Armored_4x4_39: 8987954804974681683
+      Armored_4x4_4: 1158157552190008562
+      Armored_4x4_40: 3352579502334548462
+      Armored_4x4_41: -4989527764792430003
+      Armored_4x4_42: 7071210057800077737
+      Armored_4x4_43: 2872254141550636201
+      Armored_4x4_44: 2992369632011214687
+      Armored_4x4_45: -8035583240241569544
+      Armored_4x4_46: -6682491585186195469
+      Armored_4x4_47: -376905843277188764
+      Armored_4x4_48: 1799267653018276892
+      Armored_4x4_49: -1516391837251265244
+      Armored_4x4_5: 6821236303891929824
+      Armored_4x4_50: 7199636510701790247
+      Armored_4x4_51: -6395072194744307058
+      Armored_4x4_52: -1424639745696625765
+      Armored_4x4_53: 4052701223695018893
+      Armored_4x4_54: -4833577888525317512
+      Armored_4x4_55: -5007492034269478767
+      Armored_4x4_56: -6080470344511804682
+      Armored_4x4_57: -477177103765053726
+      Armored_4x4_58: -5676577304718982119
+      Armored_4x4_59: -8133576436743373586
+      Armored_4x4_6: 1983269479360212487
+      Armored_4x4_60: 5743412980638019682
+      Armored_4x4_61: 8667757522751607207
+      Armored_4x4_62: -8964220117668133158
+      Armored_4x4_63: 5537995066167934506
+      Armored_4x4_64: -480262021313188867
+      Armored_4x4_65: -4134015084780242489
+      Armored_4x4_66: 5008201326557241065
+      Armored_4x4_67: -3889667370561998945
+      Armored_4x4_68: -1434098775771920482
+      Armored_4x4_69: 8661064194868299669
+      Armored_4x4_7: 791850672207244871
+      Armored_4x4_70: -4664682554715187436
+      Armored_4x4_71: -7676659332481187359
+      Armored_4x4_72: -4097212663472449809
+      Armored_4x4_73: 6452089191569430269
+      Armored_4x4_74: 8482456624157193906
+      Armored_4x4_75: 9182291340037594529
+      Armored_4x4_76: -2601851065217740414
+      Armored_4x4_8: 580524578937353811
+      Armored_4x4_9: -3033287060073072536
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

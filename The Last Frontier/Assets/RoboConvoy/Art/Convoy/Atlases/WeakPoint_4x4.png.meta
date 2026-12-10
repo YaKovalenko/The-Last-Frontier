@@ -1,0 +1,2041 @@
+fileFormatVersion: 2
+guid: 88e8116877bfae44c8c6ef6426d39c5f
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3544269061996811023
+    second: WeakPoint_4x4_0
+  - first:
+      213: 5170570562966498290
+    second: WeakPoint_4x4_1
+  - first:
+      213: -7835008065599331147
+    second: WeakPoint_4x4_2
+  - first:
+      213: -8865983828139004484
+    second: WeakPoint_4x4_3
+  - first:
+      213: -891280524721752999
+    second: WeakPoint_4x4_4
+  - first:
+      213: 7398923082259217169
+    second: WeakPoint_4x4_5
+  - first:
+      213: 122936272423841486
+    second: WeakPoint_4x4_6
+  - first:
+      213: 7877029858765201850
+    second: WeakPoint_4x4_7
+  - first:
+      213: 4274361459125822384
+    second: WeakPoint_4x4_8
+  - first:
+      213: -5108774295937678299
+    second: WeakPoint_4x4_9
+  - first:
+      213: -4303920451503221219
+    second: WeakPoint_4x4_10
+  - first:
+      213: -2699259174965311141
+    second: WeakPoint_4x4_11
+  - first:
+      213: 8868506214837309698
+    second: WeakPoint_4x4_12
+  - first:
+      213: 2505484379329708635
+    second: WeakPoint_4x4_13
+  - first:
+      213: -4494243022330531320
+    second: WeakPoint_4x4_14
+  - first:
+      213: 3634399441662621070
+    second: WeakPoint_4x4_15
+  - first:
+      213: 8504095252335038118
+    second: WeakPoint_4x4_16
+  - first:
+      213: -6765214750377012287
+    second: WeakPoint_4x4_17
+  - first:
+      213: -7983874222357858873
+    second: WeakPoint_4x4_18
+  - first:
+      213: -5062145911408737846
+    second: WeakPoint_4x4_19
+  - first:
+      213: 3438433712501266872
+    second: WeakPoint_4x4_20
+  - first:
+      213: -8637838507752256488
+    second: WeakPoint_4x4_21
+  - first:
+      213: -1981231572397658744
+    second: WeakPoint_4x4_22
+  - first:
+      213: 535760309884307045
+    second: WeakPoint_4x4_23
+  - first:
+      213: 7216513923893169636
+    second: WeakPoint_4x4_24
+  - first:
+      213: 4182281509283688061
+    second: WeakPoint_4x4_25
+  - first:
+      213: 942242222297428973
+    second: WeakPoint_4x4_26
+  - first:
+      213: 4643544232299553126
+    second: WeakPoint_4x4_27
+  - first:
+      213: 5942052845499246345
+    second: WeakPoint_4x4_28
+  - first:
+      213: 2162401039037172785
+    second: WeakPoint_4x4_29
+  - first:
+      213: 5786109475498602394
+    second: WeakPoint_4x4_30
+  - first:
+      213: -5799142806116998193
+    second: WeakPoint_4x4_31
+  - first:
+      213: -7573372452529438599
+    second: WeakPoint_4x4_32
+  - first:
+      213: -1928063878910325610
+    second: WeakPoint_4x4_33
+  - first:
+      213: -7468215895730398519
+    second: WeakPoint_4x4_34
+  - first:
+      213: -2293745931544145236
+    second: WeakPoint_4x4_35
+  - first:
+      213: 6512485537060074963
+    second: WeakPoint_4x4_36
+  - first:
+      213: -431215561522360070
+    second: WeakPoint_4x4_37
+  - first:
+      213: -3807916517385756413
+    second: WeakPoint_4x4_38
+  - first:
+      213: 8270156324574274338
+    second: WeakPoint_4x4_39
+  - first:
+      213: -1435242905008084104
+    second: WeakPoint_4x4_40
+  - first:
+      213: -1088084031977382527
+    second: WeakPoint_4x4_41
+  - first:
+      213: -9066200865027271741
+    second: WeakPoint_4x4_42
+  - first:
+      213: 5334170727560127453
+    second: WeakPoint_4x4_43
+  - first:
+      213: -5251941469556346403
+    second: WeakPoint_4x4_44
+  - first:
+      213: 2385807497710317837
+    second: WeakPoint_4x4_45
+  - first:
+      213: 1891732839137697484
+    second: WeakPoint_4x4_46
+  - first:
+      213: 7586026315518310644
+    second: WeakPoint_4x4_47
+  - first:
+      213: 2689768500486543999
+    second: WeakPoint_4x4_48
+  - first:
+      213: -8859591760439195130
+    second: WeakPoint_4x4_49
+  - first:
+      213: 1711501450966536903
+    second: WeakPoint_4x4_50
+  - first:
+      213: -7637509472037741789
+    second: WeakPoint_4x4_51
+  - first:
+      213: 5303493062450554008
+    second: WeakPoint_4x4_52
+  - first:
+      213: -8754057970345609677
+    second: WeakPoint_4x4_53
+  - first:
+      213: -2561934711577641552
+    second: WeakPoint_4x4_54
+  - first:
+      213: 3411791944332851606
+    second: WeakPoint_4x4_55
+  - first:
+      213: -3967171376089482519
+    second: WeakPoint_4x4_56
+  - first:
+      213: -7089012135827437251
+    second: WeakPoint_4x4_57
+  - first:
+      213: 5113791543998867891
+    second: WeakPoint_4x4_58
+  - first:
+      213: 5452283959840987752
+    second: WeakPoint_4x4_59
+  - first:
+      213: 7337868398100048097
+    second: WeakPoint_4x4_60
+  - first:
+      213: -3277064161532142413
+    second: WeakPoint_4x4_61
+  - first:
+      213: 1794791674046607330
+    second: WeakPoint_4x4_62
+  - first:
+      213: 657692461785339368
+    second: WeakPoint_4x4_63
+  - first:
+      213: 1300569409906180460
+    second: WeakPoint_4x4_64
+  - first:
+      213: -4507603243886230524
+    second: WeakPoint_4x4_65
+  - first:
+      213: -1749471554731913957
+    second: WeakPoint_4x4_66
+  - first:
+      213: 1923002335531992395
+    second: WeakPoint_4x4_67
+  - first:
+      213: 6115463443477841393
+    second: WeakPoint_4x4_68
+  - first:
+      213: 4757491817933020715
+    second: WeakPoint_4x4_69
+  - first:
+      213: -7791077433307965406
+    second: WeakPoint_4x4_70
+  - first:
+      213: 6445746271070705982
+    second: WeakPoint_4x4_71
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WindowsStoreApps
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: WeakPoint_4x4_0
+      rect:
+        serializedVersion: 2
+        x: 285
+        y: 799
+        width: 212
+        height: 193
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1fce543011a30dec0800000000000000
+      internalID: -3544269061996811023
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeakPoint_4x4_1
+      rect:
+        serializedVersion: 2
+        x: 393
+        y: 992
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2fba5bb388e81c740800000000000000
+      internalID: 5170570562966498290
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeakPoint_4x4_2
+      rect:
+        serializedVersion: 2
+        x: 419
+        y: 990
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b4a1ad0da5744390800000000000000
+      internalID: -7835008065599331147
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeakPoint_4x4_3
+      rect:
+        serializedVersion: 2
+        x: 544
+        y: 787
+        width: 192
+        height: 219
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cbdaa6baea2b5f480800000000000000
+      internalID: -8865983828139004484
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeakPoint_4x4_4
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 794
+        width: 184
+        height: 216
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9547cb0c51981a3f0800000000000000
+      internalID: -891280524721752999
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeakPoint_4x4_5
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 799
+        width: 191
+        height: 179
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11bbf7697514ea660800000000000000
+      internalID: 7398923082259217169
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeakPoint_4x4_6
+      rect:
+        serializedVersion: 2
+        x: 405
+        y: 734
+        width: 64
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ece65df63e1c4b100800000000000000
+      internalID: 122936272423841486
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeakPoint_4x4_7
+      rect:
+        serializedVersion: 2
+        x: 740
+        y: 778
+        width: 23
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab168d81ce4d05d60800000000000000
+      internalID: 7877029858765201850
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeakPoint_4x4_8
+      rect:
+        serializedVersion: 2
+        x: 49
+        y: 488
+        width: 198
+        height: 266
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b3a0dcb915915b30800000000000000
+      internalID: 4274361459125822384
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeakPoint_4x4_9
+      rect:
+        serializedVersion: 2
+        x: 110
+        y: 737
+        width: 84
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5240df468dcf919b0800000000000000
+      internalID: -5108774295937678299
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeakPoint_4x4_10
+      rect:
+        serializedVersion: 2
+        x: 323
+        y: 736
+        width: 12
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d169c9a07276544c0800000000000000
+      internalID: -4303920451503221219
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeakPoint_4x4_11
+      rect:
+        serializedVersion: 2
+        x: 333
+        y: 734
+        width: 9
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b598a77e41e4a8ad0800000000000000
+      internalID: -2699259174965311141
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeakPoint_4x4_12
+      rect:
+        serializedVersion: 2
+        x: 334
+        y: 746
+        width: 36
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 201d8bf3a63431b70800000000000000
+      internalID: 8868506214837309698
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeakPoint_4x4_13
+      rect:
+        serializedVersion: 2
+        x: 383
+        y: 747
+        width: 23
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b52cc34b4c445c220800000000000000
+      internalID: 2505484379329708635
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeakPoint_4x4_14
+      rect:
+        serializedVersion: 2
+        x: 569
+        y: 733
+        width: 22
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 802f5bf58cd31a1c0800000000000000
+      internalID: -4494243022330531320
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeakPoint_4x4_15
+      rect:
+        serializedVersion: 2
+        x: 589
+        y: 733
+        width: 54
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e85bd2c490bff6230800000000000000
+      internalID: 3634399441662621070
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeakPoint_4x4_16
+      rect:
+        serializedVersion: 2
+        x: 669
+        y: 733
+        width: 16
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ae048b439d940670800000000000000
+      internalID: 8504095252335038118
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeakPoint_4x4_17
+      rect:
+        serializedVersion: 2
+        x: 683
+        y: 729
+        width: 29
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c39b8637012d12a0800000000000000
+      internalID: -6765214750377012287
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeakPoint_4x4_18
+      rect:
+        serializedVersion: 2
+        x: 814
+        y: 723
+        width: 21
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c536f4f1b4933190800000000000000
+      internalID: -7983874222357858873
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeakPoint_4x4_19
+      rect:
+        serializedVersion: 2
+        x: 834
+        y: 737
+        width: 22
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac1494d2d15afb9b0800000000000000
+      internalID: -5062145911408737846
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeakPoint_4x4_20
+      rect:
+        serializedVersion: 2
+        x: 857
+        y: 747
+        width: 37
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b99d517e35c7bf20800000000000000
+      internalID: 3438433712501266872
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeakPoint_4x4_21
+      rect:
+        serializedVersion: 2
+        x: 925
+        y: 726
+        width: 46
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81c8c3674ab302880800000000000000
+      internalID: -8637838507752256488
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeakPoint_4x4_22
+      rect:
+        serializedVersion: 2
+        x: 781
+        y: 501
+        width: 217
+        height: 239
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88de275c1604184e0800000000000000
+      internalID: -1981231572397658744
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeakPoint_4x4_23
+      rect:
+        serializedVersion: 2
+        x: 843
+        y: 731
+        width: 10
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 566486bc9276f6700800000000000000
+      internalID: 535760309884307045
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeakPoint_4x4_24
+      rect:
+        serializedVersion: 2
+        x: 910
+        y: 734
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ed0056dd25362460800000000000000
+      internalID: 7216513923893169636
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeakPoint_4x4_25
+      rect:
+        serializedVersion: 2
+        x: 917
+        y: 736
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7ee98fbfd27a0a30800000000000000
+      internalID: 4182281509283688061
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeakPoint_4x4_26
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 466
+        width: 21
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de3b9681f44831d00800000000000000
+      internalID: 942242222297428973
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeakPoint_4x4_27
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 472
+        width: 51
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 661670170ee217040800000000000000
+      internalID: 4643544232299553126
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeakPoint_4x4_28
+      rect:
+        serializedVersion: 2
+        x: 146
+        y: 468
+        width: 53
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 907e494a499667250800000000000000
+      internalID: 5942052845499246345
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeakPoint_4x4_29
+      rect:
+        serializedVersion: 2
+        x: 280
+        y: 485
+        width: 233
+        height: 246
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13c0fb1c944620e10800000000000000
+      internalID: 2162401039037172785
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeakPoint_4x4_30
+      rect:
+        serializedVersion: 2
+        x: 311
+        y: 474
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9fad9e69e36c4050800000000000000
+      internalID: 5786109475498602394
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeakPoint_4x4_31
+      rect:
+        serializedVersion: 2
+        x: 387
+        y: 504
+        width: 22
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc362afc75e458fa0800000000000000
+      internalID: -5799142806116998193
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeakPoint_4x4_32
+      rect:
+        serializedVersion: 2
+        x: 393
+        y: 478
+        width: 61
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 970014f31e9f5e690800000000000000
+      internalID: -7573372452529438599
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeakPoint_4x4_33
+      rect:
+        serializedVersion: 2
+        x: 547
+        y: 486
+        width: 189
+        height: 243
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69cc9411e142e35e0800000000000000
+      internalID: -1928063878910325610
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeakPoint_4x4_34
+      rect:
+        serializedVersion: 2
+        x: 562
+        y: 480
+        width: 34
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ca501d06319b5890800000000000000
+      internalID: -7468215895730398519
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeakPoint_4x4_35
+      rect:
+        serializedVersion: 2
+        x: 658
+        y: 472
+        width: 28
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca250516a3afa20e0800000000000000
+      internalID: -2293745931544145236
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeakPoint_4x4_36
+      rect:
+        serializedVersion: 2
+        x: 801
+        y: 470
+        width: 41
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d5b551671ff06a50800000000000000
+      internalID: 6512485537060074963
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeakPoint_4x4_37
+      rect:
+        serializedVersion: 2
+        x: 834
+        y: 498
+        width: 22
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af0d6d14bb3040af0800000000000000
+      internalID: -431215561522360070
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeakPoint_4x4_38
+      rect:
+        serializedVersion: 2
+        x: 859
+        y: 486
+        width: 20
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30121e64a10972bc0800000000000000
+      internalID: -3807916517385756413
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeakPoint_4x4_39
+      rect:
+        serializedVersion: 2
+        x: 899
+        y: 484
+        width: 27
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 223233b2c5f75c270800000000000000
+      internalID: 8270156324574274338
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeakPoint_4x4_40
+      rect:
+        serializedVersion: 2
+        x: 923
+        y: 491
+        width: 12
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87be790ae2ef41ce0800000000000000
+      internalID: -1435242905008084104
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeakPoint_4x4_41
+      rect:
+        serializedVersion: 2
+        x: 418
+        y: 473
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18d963c765956e0f0800000000000000
+      internalID: -1088084031977382527
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeakPoint_4x4_42
+      rect:
+        serializedVersion: 2
+        x: 558
+        y: 472
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c3d5b919526e2280800000000000000
+      internalID: -9066200865027271741
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeakPoint_4x4_43
+      rect:
+        serializedVersion: 2
+        x: 774
+        y: 212
+        width: 214
+        height: 266
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd3228bd308c60a40800000000000000
+      internalID: 5334170727560127453
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeakPoint_4x4_44
+      rect:
+        serializedVersion: 2
+        x: 31
+        y: 257
+        width: 233
+        height: 209
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd173f53f0b5d17b0800000000000000
+      internalID: -5251941469556346403
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeakPoint_4x4_45
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 31
+        width: 164
+        height: 185
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d01bc7357471c1120800000000000000
+      internalID: 2385807497710317837
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeakPoint_4x4_46
+      rect:
+        serializedVersion: 2
+        x: 39
+        y: 241
+        width: 11
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cce5ebe8ef8c04a10800000000000000
+      internalID: 1891732839137697484
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeakPoint_4x4_47
+      rect:
+        serializedVersion: 2
+        x: 75
+        y: 225
+        width: 57
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f8fb31ddbaf64960800000000000000
+      internalID: 7586026315518310644
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeakPoint_4x4_48
+      rect:
+        serializedVersion: 2
+        x: 87
+        y: 230
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7a198f333af35520800000000000000
+      internalID: 2689768500486543999
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeakPoint_4x4_49
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 220
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60a4b08eb386c0580800000000000000
+      internalID: -8859591760439195130
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeakPoint_4x4_50
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 218
+        width: 34
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c21d61708970c710800000000000000
+      internalID: 1711501450966536903
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeakPoint_4x4_51
+      rect:
+        serializedVersion: 2
+        x: 226
+        y: 23
+        width: 299
+        height: 191
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32b5286b99d120690800000000000000
+      internalID: -7637509472037741789
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeakPoint_4x4_52
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 200
+        width: 260
+        height: 269
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8942d1857dac99940800000000000000
+      internalID: 5303493062450554008
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeakPoint_4x4_53
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 268
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3367f5e28a6538680800000000000000
+      internalID: -8754057970345609677
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeakPoint_4x4_54
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 231
+        width: 34
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0bdfbaa14fd227cd0800000000000000
+      internalID: -2561934711577641552
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeakPoint_4x4_55
+      rect:
+        serializedVersion: 2
+        x: 405
+        y: 239
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 699bf7962be195f20800000000000000
+      internalID: 3411791944332851606
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeakPoint_4x4_56
+      rect:
+        serializedVersion: 2
+        x: 418
+        y: 226
+        width: 21
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9eab61507a6c1f8c0800000000000000
+      internalID: -3967171376089482519
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeakPoint_4x4_57
+      rect:
+        serializedVersion: 2
+        x: 419
+        y: 228
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d39829b8505ce9d90800000000000000
+      internalID: -7089012135827437251
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeakPoint_4x4_58
+      rect:
+        serializedVersion: 2
+        x: 440
+        y: 225
+        width: 6
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b9e273b056d7f640800000000000000
+      internalID: 5113791543998867891
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeakPoint_4x4_59
+      rect:
+        serializedVersion: 2
+        x: 533
+        y: 27
+        width: 207
+        height: 209
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86ad1e0cf576aab40800000000000000
+      internalID: 5452283959840987752
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeakPoint_4x4_60
+      rect:
+        serializedVersion: 2
+        x: 538
+        y: 261
+        width: 217
+        height: 208
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e8615d2e6855d560800000000000000
+      internalID: 7337868398100048097
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeakPoint_4x4_61
+      rect:
+        serializedVersion: 2
+        x: 558
+        y: 215
+        width: 22
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3bc96b9f1878582d0800000000000000
+      internalID: -3277064161532142413
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeakPoint_4x4_62
+      rect:
+        serializedVersion: 2
+        x: 584
+        y: 265
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ef6061b48168e810800000000000000
+      internalID: 1794791674046607330
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeakPoint_4x4_63
+      rect:
+        serializedVersion: 2
+        x: 589
+        y: 226
+        width: 20
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e5da243fc7902900800000000000000
+      internalID: 657692461785339368
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeakPoint_4x4_64
+      rect:
+        serializedVersion: 2
+        x: 605
+        y: 264
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c618233dcfc8c0210800000000000000
+      internalID: 1300569409906180460
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeakPoint_4x4_65
+      rect:
+        serializedVersion: 2
+        x: 617
+        y: 235
+        width: 20
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40443c36bb6c171c0800000000000000
+      internalID: -4507603243886230524
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeakPoint_4x4_66
+      rect:
+        serializedVersion: 2
+        x: 637
+        y: 235
+        width: 49
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1dcd8bd3e0a8b7e0800000000000000
+      internalID: -1749471554731913957
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeakPoint_4x4_67
+      rect:
+        serializedVersion: 2
+        x: 799
+        y: 18
+        width: 200
+        height: 194
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4581a78f60efaa10800000000000000
+      internalID: 1923002335531992395
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeakPoint_4x4_68
+      rect:
+        serializedVersion: 2
+        x: 820
+        y: 226
+        width: 15
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f54269c99d7ed450800000000000000
+      internalID: 6115463443477841393
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeakPoint_4x4_69
+      rect:
+        serializedVersion: 2
+        x: 847
+        y: 249
+        width: 6
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2e99b52a91060240800000000000000
+      internalID: 4757491817933020715
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeakPoint_4x4_70
+      rect:
+        serializedVersion: 2
+        x: 873
+        y: 230
+        width: 19
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 228dd127a5880e390800000000000000
+      internalID: -7791077433307965406
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeakPoint_4x4_71
+      rect:
+        serializedVersion: 2
+        x: 904
+        y: 221
+        width: 51
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e39d77f1514e37950800000000000000
+      internalID: 6445746271070705982
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      WeakPoint_4x4_0: -3544269061996811023
+      WeakPoint_4x4_1: 5170570562966498290
+      WeakPoint_4x4_10: -4303920451503221219
+      WeakPoint_4x4_11: -2699259174965311141
+      WeakPoint_4x4_12: 8868506214837309698
+      WeakPoint_4x4_13: 2505484379329708635
+      WeakPoint_4x4_14: -4494243022330531320
+      WeakPoint_4x4_15: 3634399441662621070
+      WeakPoint_4x4_16: 8504095252335038118
+      WeakPoint_4x4_17: -6765214750377012287
+      WeakPoint_4x4_18: -7983874222357858873
+      WeakPoint_4x4_19: -5062145911408737846
+      WeakPoint_4x4_2: -7835008065599331147
+      WeakPoint_4x4_20: 3438433712501266872
+      WeakPoint_4x4_21: -8637838507752256488
+      WeakPoint_4x4_22: -1981231572397658744
+      WeakPoint_4x4_23: 535760309884307045
+      WeakPoint_4x4_24: 7216513923893169636
+      WeakPoint_4x4_25: 4182281509283688061
+      WeakPoint_4x4_26: 942242222297428973
+      WeakPoint_4x4_27: 4643544232299553126
+      WeakPoint_4x4_28: 5942052845499246345
+      WeakPoint_4x4_29: 2162401039037172785
+      WeakPoint_4x4_3: -8865983828139004484
+      WeakPoint_4x4_30: 5786109475498602394
+      WeakPoint_4x4_31: -5799142806116998193
+      WeakPoint_4x4_32: -7573372452529438599
+      WeakPoint_4x4_33: -1928063878910325610
+      WeakPoint_4x4_34: -7468215895730398519
+      WeakPoint_4x4_35: -2293745931544145236
+      WeakPoint_4x4_36: 6512485537060074963
+      WeakPoint_4x4_37: -431215561522360070
+      WeakPoint_4x4_38: -3807916517385756413
+      WeakPoint_4x4_39: 8270156324574274338
+      WeakPoint_4x4_4: -891280524721752999
+      WeakPoint_4x4_40: -1435242905008084104
+      WeakPoint_4x4_41: -1088084031977382527
+      WeakPoint_4x4_42: -9066200865027271741
+      WeakPoint_4x4_43: 5334170727560127453
+      WeakPoint_4x4_44: -5251941469556346403
+      WeakPoint_4x4_45: 2385807497710317837
+      WeakPoint_4x4_46: 1891732839137697484
+      WeakPoint_4x4_47: 7586026315518310644
+      WeakPoint_4x4_48: 2689768500486543999
+      WeakPoint_4x4_49: -8859591760439195130
+      WeakPoint_4x4_5: 7398923082259217169
+      WeakPoint_4x4_50: 1711501450966536903
+      WeakPoint_4x4_51: -7637509472037741789
+      WeakPoint_4x4_52: 5303493062450554008
+      WeakPoint_4x4_53: -8754057970345609677
+      WeakPoint_4x4_54: -2561934711577641552
+      WeakPoint_4x4_55: 3411791944332851606
+      WeakPoint_4x4_56: -3967171376089482519
+      WeakPoint_4x4_57: -7089012135827437251
+      WeakPoint_4x4_58: 5113791543998867891
+      WeakPoint_4x4_59: 5452283959840987752
+      WeakPoint_4x4_6: 122936272423841486
+      WeakPoint_4x4_60: 7337868398100048097
+      WeakPoint_4x4_61: -3277064161532142413
+      WeakPoint_4x4_62: 1794791674046607330
+      WeakPoint_4x4_63: 657692461785339368
+      WeakPoint_4x4_64: 1300569409906180460
+      WeakPoint_4x4_65: -4507603243886230524
+      WeakPoint_4x4_66: -1749471554731913957
+      WeakPoint_4x4_67: 1923002335531992395
+      WeakPoint_4x4_68: 6115463443477841393
+      WeakPoint_4x4_69: 4757491817933020715
+      WeakPoint_4x4_7: 7877029858765201850
+      WeakPoint_4x4_70: -7791077433307965406
+      WeakPoint_4x4_71: 6445746271070705982
+      WeakPoint_4x4_8: 4274361459125822384
+      WeakPoint_4x4_9: -5108774295937678299
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,12 @@
+{
+    "name": "RoboConvoy.Editor",
+    "rootNamespace": "RoboConvoy.Editor",
+    "references": ["RoboConvoy", "Zenject", "UnityEngine.UI", "Unity.TextMeshPro", "Unity.InputSystem"],
+    "includePlatforms": ["Editor"],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "noEngineReferences": false
+}

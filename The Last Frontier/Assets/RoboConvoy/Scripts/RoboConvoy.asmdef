@@ -1,0 +1,12 @@
+{
+    "name": "RoboConvoy",
+    "rootNamespace": "RoboConvoy",
+    "references": ["Zenject", "UnityEngine.UI", "Unity.TextMeshPro", "Unity.InputSystem"],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "noEngineReferences": false
+}
