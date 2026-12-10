@@ -1,4 +1,5 @@
 using UnityEditor;
+using UnityEngine;
 
 namespace RoboConvoy.Editor
 {
@@ -11,14 +12,17 @@ namespace RoboConvoy.Editor
         {
             if (!assetPath.StartsWith(ArtRoot)) return;
             var importer = (TextureImporter)assetImporter;
-            if (importer.textureType == TextureImporterType.Sprite) return; // keep manual tweaks
-
             importer.textureType = TextureImporterType.Sprite;
             importer.spriteImportMode = SpriteImportMode.Single;
             importer.alphaIsTransparency = true;
             importer.mipmapEnabled = false;
             importer.spritePixelsPerUnit = 256;
-            importer.textureCompression = TextureImporterCompression.Compressed;
+            // The road texture repeats along the LineRenderer, so it must wrap.
+            importer.wrapMode = assetPath.EndsWith("road_tile.png") ? TextureWrapMode.Repeat : TextureWrapMode.Clamp;
+            // Screen art is cut from 1080x1920 references and shown 1:1, so keep it crisp.
+            importer.textureCompression = assetPath.Contains("/Screens/")
+                ? TextureImporterCompression.CompressedHQ
+                : TextureImporterCompression.Compressed;
         }
     }
 }

@@ -34,7 +34,8 @@ namespace RoboConvoy
             _hud.Pause.onClick.AddListener(_session.Pause);
             _view.Resume.onClick.AddListener(OnResume);
             _view.Restart.onClick.AddListener(OnRestart);
-            _view.Settings.onClick.AddListener(OnSettings);
+            if (_view.Settings != null) _view.Settings.onClick.AddListener(OnSettings);
+            if (_hud.Settings != null) _hud.Settings.onClick.AddListener(OnHudSettings);
             _view.Home.onClick.AddListener(OnHome);
             _session.StateChanged += OnStateChanged;
             _app.WentToBackground += _session.Pause;
@@ -44,17 +45,22 @@ namespace RoboConvoy
         {
             _session.StateChanged -= OnStateChanged;
             _app.WentToBackground -= _session.Pause;
-            if (_hud != null) _hud.Pause.onClick.RemoveListener(_session.Pause);
+            if (_hud != null)
+            {
+                _hud.Pause.onClick.RemoveListener(_session.Pause);
+                if (_hud.Settings != null) _hud.Settings.onClick.RemoveListener(OnHudSettings);
+            }
             if (_view == null) return;
             _view.Resume.onClick.RemoveListener(OnResume);
             _view.Restart.onClick.RemoveListener(OnRestart);
-            _view.Settings.onClick.RemoveListener(OnSettings);
+            if (_view.Settings != null) _view.Settings.onClick.RemoveListener(OnSettings);
             _view.Home.onClick.RemoveListener(OnHome);
         }
 
         private void OnStateChanged(GameState state)
         {
             _hud.Pause.interactable = state == GameState.Playing;
+            if (_hud.Settings != null) _hud.Settings.interactable = state == GameState.Playing;
             if (state == GameState.Paused)
             {
                 Time.timeScale = 0f;
@@ -81,6 +87,17 @@ namespace RoboConvoy
             {
                 if (_session.State == GameState.Paused) _view.SetVisible(true);
             });
+        }
+
+        /// <summary>HUD gear: freezes the run while Settings is open and resumes it on Back.</summary>
+        private void OnHudSettings()
+        {
+            if (_session.State != GameState.Playing || _sceneFlow.IsLoading) return;
+            _settings.Open(() =>
+            {
+                if (_session.State == GameState.Paused) _session.Resume();
+            });
+            _session.Pause();
         }
 
         private void OnRestart()

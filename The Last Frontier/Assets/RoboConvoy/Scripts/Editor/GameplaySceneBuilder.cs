@@ -20,8 +20,7 @@ namespace RoboConvoy.Editor
         public const string EnemyLayerName = "Enemy";
 
         // Sorting: world objects use order by height; these are fixed layers around them.
-        private const int OrderGround = 0, OrderRoadBorder = 1, OrderRoad = 2, OrderProps = 3, OrderReactor = 5,
-            OrderShadow = 500, OrderTurret = 2000, OrderProjectile = 2500, OrderVfx = 2600, OrderMarker = 3000, OrderAim = 3100;
+        private const int OrderGround = 0, OrderRoad = 1, OrderReactor = 5, OrderShadow = 500, OrderTurret = 2000, OrderProjectile = 1900, OrderVfx = 2600, OrderMarker = 3000, OrderAim = 1950;
 
         private static string CreateGameplayScene()
         {
@@ -29,18 +28,19 @@ namespace RoboConvoy.Editor
 
             var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
             var camera = CreateCamera();
-            camera.gameObject.AddComponent<CameraFitter>();
+            camera.backgroundColor = new Color(0.96f, 0.56f, 0.26f); // desert ground around the 9:16 world art
+            var fitter = new SerializedObject(camera.gameObject.AddComponent<CameraFitter>());
+            fitter.FindProperty("halfExtents").vector2Value = new Vector2(RefWidth * 0.5f / PixelsPerUnit, RefHeight * 0.5f / PixelsPerUnit);
+            fitter.ApplyModifiedPropertiesWithoutUndo();
             CreateEventSystem();
             var canvas = CreateCanvas();
-            var safe = AddSafeArea(canvas);
 
-            var hudView = CreateHud(safe);
+            var hudView = CreateHud(canvas);
             var pauseView = CreatePausePanel(canvas);
-            var settingsView = CreateSettingsPanel(canvas);
             var resultView = CreateResultPanel(canvas);
+            var settingsView = CreateSettingsPanel(canvas); // last: drawn over pause and result
 
             var level = CreateLevelDefinition();
-            CreateEnvironment(level.transform);
             var vfxRoot = new GameObject("Vfx").transform;
 
             var contextGo = new GameObject("SceneContext");
@@ -72,70 +72,28 @@ namespace RoboConvoy.Editor
 
         // ---------- UI ----------
 
-        private static HudView CreateHud(RectTransform safe)
+        /// <summary>Gameplay HUD from Approved_Portrait_Concept: gear, LEVEL pill (baked), robot progress bar, pause.</summary>
+        private static HudView CreateHud(RectTransform canvas)
         {
-            var hud = AddRect("Hud", safe, stretch: true);
+            var hud = AddRect("Hud", canvas, stretch: true);
 
-            var bar = AddImage("TopBar", hud, Color.white, stretch: false, sprite: "Panels/panel_header.png");
-            bar.anchorMin = new Vector2(0f, 1f);
-            bar.anchorMax = new Vector2(1f, 1f);
-            bar.pivot = new Vector2(0.5f, 1f);
-            bar.offsetMin = new Vector2(24, -170);
-            bar.offsetMax = new Vector2(-24, -20);
-            bar.GetComponent<Image>().raycastTarget = false;
+            var settings = AddPicButton("SettingsButton", hud, "Gameplay/btn_settings.png", 38, 22, 152, 128);
+            var pause = AddPicButton("PauseButton", hud, "Gameplay/btn_pause.png", 928, 22, 1044, 130);
 
-            var level = AddText("Level", bar, "LEVEL 1", 46, Color.white);
-            level.anchorMin = new Vector2(0f, 0f);
-            level.anchorMax = new Vector2(0.3f, 1f);
-            level.offsetMin = new Vector2(30, 0);
-            level.offsetMax = Vector2.zero;
-
-            var track = AddImage("ProgressTrack", bar, Color.white, stretch: false, sprite: "Progress/track_empty.png");
-            track.anchorMin = new Vector2(0.32f, 0.3f);
-            track.anchorMax = new Vector2(0.78f, 0.7f);
-            track.offsetMin = track.offsetMax = Vector2.zero;
-            track.GetComponent<Image>().raycastTarget = false;
-
-            var fill = AddImage("ProgressFill", track, Color.white, stretch: true, sprite: "Progress/fill_red.png");
+            AddPic("ProgressFrame", hud, "Gameplay/progress_frame.png", 194, 132, 884, 222);
+            var fill = AddPic("ProgressFill", hud, "Gameplay/progress_fill.png", 292, 151, 868, 203);
             var fillImage = fill.GetComponent<Image>();
             fillImage.type = Image.Type.Filled;
             fillImage.fillMethod = Image.FillMethod.Horizontal;
             fillImage.fillAmount = 0f;
-            fillImage.raycastTarget = false;
-
-            var progress = AddText("ProgressLabel", track, "0 / 8", 40, Color.white);
-            progress.anchorMin = Vector2.zero;
-            progress.anchorMax = Vector2.one;
-            progress.offsetMin = progress.offsetMax = Vector2.zero;
-
-            var pause = AddImage("PauseButton", bar, Color.white, stretch: false, sprite: "Buttons/primary_small.png");
-            pause.anchorMin = pause.anchorMax = new Vector2(1f, 0.5f);
-            pause.pivot = new Vector2(1f, 0.5f);
-            pause.anchoredPosition = new Vector2(-20, 0);
-            pause.sizeDelta = new Vector2(120, 110);
-            var pauseButton = pause.gameObject.AddComponent<Button>();
-            var pauseIcon = AddImage("Icon", pause, Color.white, stretch: false, sprite: "Controls/icon_pause.png");
-            Place(pauseIcon, new Vector2(0.5f, 0.5f), new Vector2(56, 56));
-            pauseIcon.GetComponent<Image>().raycastTarget = false;
-
-            var hint = AddImage("Hint", hud, new Color(1f, 1f, 1f, 0.9f), stretch: false, sprite: "Panels/panel_compact.png");
-            hint.anchorMin = hint.anchorMax = new Vector2(0.5f, 0f);
-            hint.pivot = new Vector2(0.5f, 0f);
-            hint.anchoredPosition = new Vector2(0, 240);
-            hint.sizeDelta = new Vector2(760, 130);
-            hint.GetComponent<Image>().raycastTarget = false;
-            var hintText = AddText("Text", hint, "Hold to shoot  ·  Drag to aim", 44, Navy);
-            hintText.anchorMin = Vector2.zero;
-            hintText.anchorMax = Vector2.one;
-            hintText.offsetMin = hintText.offsetMax = Vector2.zero;
+            var progress = AddRefText("ProgressLabel", hud, "0 / 8", 52, Color.white, 480, 145, 680, 210, new Color(0.06f, 0.1f, 0.16f), 0.25f);
 
             var view = hud.gameObject.AddComponent<HudView>();
             SetRefs(view,
-                ("levelLabel", level.GetComponent<TextMeshProUGUI>()),
                 ("progressLabel", progress.GetComponent<TextMeshProUGUI>()),
                 ("progressFill", fillImage),
-                ("pause", pauseButton),
-                ("hint", hint.gameObject));
+                ("pause", pause),
+                ("settings", settings));
             return view;
         }
 
@@ -153,36 +111,33 @@ namespace RoboConvoy.Editor
             }
 
             var so = new SerializedObject(config);
-            AssignIfEmpty(so, "standardSprites", () => GetOrCreateSpriteSet("Standard"));
-            AssignIfEmpty(so, "weakPointSprites", () => GetOrCreateSpriteSet("WeakPoint"));
+            so.FindProperty("standardSprites").objectReferenceValue = GetOrCreateSpriteSet("Standard");
+            so.FindProperty("weakPointSprites").objectReferenceValue = GetOrCreateSpriteSet("WeakPoint");
+            so.FindProperty("moduleSpacing").floatValue = 1.45f; // robots ~125 ref px with a small gap
             so.ApplyModifiedPropertiesWithoutUndo();
             return config;
-        }
-
-        private static void AssignIfEmpty(SerializedObject so, string field, System.Func<Object> create)
-        {
-            var prop = so.FindProperty(field);
-            if (prop.objectReferenceValue == null) prop.objectReferenceValue = create();
         }
 
         /// <summary>
         /// Art Pack v0.2 frame order (checked visually on the 4x4 sheets): 00 faces the camera (down),
         /// 04 left, 08 away (up), 12 right — clockwise on screen, i.e. canonical order with a 180° offset.
         /// </summary>
-        private static DirectionalSpriteSet GetOrCreateSpriteSet(string kind)
+        private static DirectionalSpriteSet GetOrCreateSpriteSet(string kind, string folder = null)
         {
             var path = $"{ConfigsDir}/{kind}_Directions.asset";
+            // Frames are re-linked on every run: re-imported art can change sprite sub-asset ids.
             var set = AssetDatabase.LoadAssetAtPath<DirectionalSpriteSet>(path);
-            if (set != null) return set;
-
-            set = ScriptableObject.CreateInstance<DirectionalSpriteSet>();
-            AssetDatabase.CreateAsset(set, path);
+            if (set == null)
+            {
+                set = ScriptableObject.CreateInstance<DirectionalSpriteSet>();
+                AssetDatabase.CreateAsset(set, path);
+            }
             var so = new SerializedObject(set);
             var frames = so.FindProperty("frames");
             frames.arraySize = DirectionalFrame.Count;
             for (var i = 0; i < DirectionalFrame.Count; i++)
             {
-                var sprite = AssetDatabase.LoadAssetAtPath<Sprite>($"{ArtDir}/Convoy/{kind}/{kind}_{i:00}.png");
+                var sprite = AssetDatabase.LoadAssetAtPath<Sprite>($"{folder ?? ArtDir + "/Convoy/" + kind}/{kind}_{i:00}.png");
                 if (sprite == null) Debug.LogWarning($"[RoboConvoy] Missing frame {kind}_{i:00}");
                 frames.GetArrayElementAtIndex(i).objectReferenceValue = sprite;
             }
@@ -248,8 +203,8 @@ namespace RoboConvoy.Editor
 
             var shadowGo = new GameObject("Shadow");
             shadowGo.transform.SetParent(go.transform, false);
-            shadowGo.transform.localPosition = new Vector3(0f, -0.36f, 0f);
-            shadowGo.transform.localScale = new Vector3(3f, 1.1f, 1f); // soft_circle is 64px @256ppu = 0.25u
+            shadowGo.transform.localPosition = new Vector3(0f, -0.5f, 0f);
+            shadowGo.transform.localScale = new Vector3(5.2f, 1.8f, 1f); // soft_circle is 64px @256ppu = 0.25u
             var shadow = shadowGo.AddComponent<SpriteRenderer>();
             shadow.sprite = GeneratedSprite("soft_circle");
             shadow.color = new Color(0.15f, 0.1f, 0.05f, 0.35f);
@@ -257,30 +212,23 @@ namespace RoboConvoy.Editor
 
             var bodyGo = new GameObject("Body");
             bodyGo.transform.SetParent(go.transform, false);
-            bodyGo.transform.localScale = Vector3.one * 0.9f;
+            bodyGo.transform.localScale = Vector3.one * 2.2f; // 256 px cell at 256 PPU, robot ~57% of the cell => ~125 ref px
             var bodyRenderer = bodyGo.AddComponent<SpriteRenderer>();
             bodyRenderer.sprite = AssetDatabase.LoadAssetAtPath<Sprite>(ArtDir + "/Convoy/Standard/Standard_00.png");
             var body = bodyGo.AddComponent<DirectionalSpriteView>();
             SetRefs(body, ("target", bodyRenderer));
 
-            // Weak point marker: lightning icon in a yellow ring above the robot, readable from any facing.
+            // Weak point marker: yellow target brackets around the robot, as in Approved_Portrait_Concept.
             var markerGo = new GameObject("WeakMarker");
             markerGo.transform.SetParent(go.transform, false);
-            markerGo.transform.localPosition = new Vector3(0f, 0.72f, 0f);
-            var ring = markerGo.AddComponent<SpriteRenderer>();
-            ring.sprite = GeneratedSprite("ring");
-            ring.color = new Color(1f, 0.85f, 0.1f);
-            ring.sortingOrder = OrderMarker;
-            markerGo.transform.localScale = Vector3.one * 0.9f; // ring is 128px @256ppu = 0.5u
-            var iconGo = new GameObject("Icon");
-            iconGo.transform.SetParent(markerGo.transform, false);
-            var icon = iconGo.AddComponent<SpriteRenderer>();
-            icon.sprite = AssetDatabase.LoadAssetAtPath<Sprite>(ArtDir + "/UI/Icons/energy.png");
-            icon.sortingOrder = OrderMarker + 1;
-            if (icon.sprite != null) iconGo.transform.localScale = Vector3.one * (0.35f / Mathf.Max(icon.sprite.bounds.size.x, 1e-3f));
+            markerGo.transform.localPosition = new Vector3(0f, 0.05f, 0f);
+            var brackets = markerGo.AddComponent<SpriteRenderer>();
+            brackets.sprite = AssetDatabase.LoadAssetAtPath<Sprite>(ArtDir + "/Markers/weak_brackets.png");
+            brackets.sortingOrder = OrderMarker;
+            if (brackets.sprite != null) markerGo.transform.localScale = Vector3.one * (175f / PixelsPerUnit / brackets.sprite.bounds.size.x);
 
             var hitbox = go.AddComponent<CircleCollider2D>();
-            hitbox.radius = 0.38f;
+            hitbox.radius = 0.7f;
             hitbox.isTrigger = true;
 
             var view = go.AddComponent<ConvoyModuleView>();
@@ -293,10 +241,9 @@ namespace RoboConvoy.Editor
         {
             var go = new GameObject("Projectile");
             var sr = go.AddComponent<SpriteRenderer>();
-            sr.sprite = GeneratedSprite("soft_circle");
-            sr.color = new Color(1f, 0.9f, 0.4f);
+            sr.sprite = AssetDatabase.LoadAssetAtPath<Sprite>(ArtDir + "/VFX/Gen/projectile.png"); // points up; Projectile sets transform.up
             sr.sortingOrder = OrderProjectile;
-            go.transform.localScale = new Vector3(0.7f, 1.4f, 1f);
+            if (sr.sprite != null) go.transform.localScale = Vector3.one * (30f / PixelsPerUnit / sr.sprite.bounds.size.x);
 
             var trailGo = new GameObject("Trail");
             trailGo.transform.SetParent(go.transform, false);
@@ -331,7 +278,11 @@ namespace RoboConvoy.Editor
             var cross = CreateSprite("Crosshair", go.transform, "/UI/Markers/crosshair.png", Vector2.zero, 1.6f, OrderAim + 1);
 
             var view = go.AddComponent<TurretView>();
-            SetRefs(view, ("aimLine", line), ("crosshair", cross), ("recoilTarget", pivot.GetChild(0)));
+            var head = pivot.Find("Head");
+            SetRefs(view, ("aimLine", line), ("crosshair", cross), ("head", head.GetComponent<DirectionalSpriteView>()), ("recoilTarget", head));
+            var viewSo = new SerializedObject(view);
+            viewSo.FindProperty("muzzleDistance").floatValue = 0.95f; // barrel tip of the 230 px head
+            viewSo.ApplyModifiedPropertiesWithoutUndo();
             return view;
         }
 
@@ -340,36 +291,51 @@ namespace RoboConvoy.Editor
         private static VfxBurst CreateHitVfx()
         {
             var go = new GameObject("Vfx_Hit");
-            var soft = ParticleMaterial("Vfx_Soft", GeneratedArtDir + "/soft_circle.png");
-            var sparks = Particles(go.transform, "Sparks", soft, 8, 0.12f, 0.25f, 2f, 5f, 0.08f, 0.16f,
-                new Color(1f, 0.95f, 0.6f), new Color(1f, 0.5f, 0.1f), 0f);
-            var flash = Particles(go.transform, "Flash", soft, 1, 0.08f, 0.08f, 0f, 0f, 0.6f, 0.6f,
-                new Color(1f, 1f, 0.85f), new Color(1f, 0.7f, 0.3f), 0f);
-            return SaveBurst(go, "Vfx_Hit", sparks, flash);
+            var hit = Flipbook(go.transform, "Hit", "hit", 6, 110f, 30f);
+            return SaveBurst(go, "Vfx_Hit", new ParticleSystem[0], hit);
         }
 
         private static VfxBurst CreateExplosionVfx()
         {
             var go = new GameObject("Vfx_Explosion");
-            var soft = ParticleMaterial("Vfx_Soft", GeneratedArtDir + "/soft_circle.png");
-            var flash = Particles(go.transform, "Flash", soft, 1, 0.18f, 0.18f, 0f, 0f, 2.2f, 2.2f,
-                new Color(1f, 0.95f, 0.7f), new Color(1f, 0.45f, 0.1f), 0f);
-            var fire = Particles(go.transform, "Fire", soft, 14, 0.3f, 0.6f, 1f, 3f, 0.4f, 0.8f,
-                new Color(1f, 0.75f, 0.25f), new Color(0.35f, 0.3f, 0.3f), 0f);
+            var boom = Flipbook(go.transform, "Explosion", "explosion", 8, 230f, 16f);
             var debrisA = Particles(go.transform, "DebrisA", ParticleMaterial("Vfx_DebrisA", ArtDir + "/Convoy/Debris/debris_00.png"),
                 4, 0.5f, 0.8f, 3f, 6f, 0.25f, 0.4f, Color.white, Color.white, 6f);
             var debrisB = Particles(go.transform, "DebrisB", ParticleMaterial("Vfx_DebrisB", ArtDir + "/Convoy/Debris/debris_06.png"),
                 4, 0.5f, 0.8f, 3f, 6f, 0.2f, 0.35f, Color.white, Color.white, 6f);
-            return SaveBurst(go, "Vfx_Explosion", flash, fire, debrisA, debrisB);
+            return SaveBurst(go, "Vfx_Explosion", new[] { debrisA, debrisB }, boom);
         }
 
         private static VfxBurst CreateMuzzleVfx()
         {
             var go = new GameObject("Vfx_Muzzle");
-            var soft = ParticleMaterial("Vfx_Soft", GeneratedArtDir + "/soft_circle.png");
-            var flash = Particles(go.transform, "Flash", soft, 1, 0.06f, 0.06f, 0f, 0f, 0.55f, 0.55f,
-                new Color(0.7f, 0.95f, 1f), new Color(0.3f, 0.7f, 1f), 0f);
-            return SaveBurst(go, "Vfx_Muzzle", flash);
+            var flash = Flipbook(go.transform, "Flash", "muzzle", 4, 95f, 40f);
+            flash.transform.localPosition = new Vector3(0f, 0.25f, 0f); // frames point up; base sits at the muzzle
+            return SaveBurst(go, "Vfx_Muzzle", new ParticleSystem[0], flash);
+        }
+
+        /// <summary>Flipbook child from Art/VFX/Gen/{prefix}_NN.png scaled to a target width in reference pixels.</summary>
+        private static SpriteFlipbook Flipbook(Transform parent, string name, string prefix, int count, float widthPx, float fps)
+        {
+            var go = new GameObject(name);
+            go.transform.SetParent(parent, false);
+            var sr = go.AddComponent<SpriteRenderer>();
+            sr.sortingOrder = OrderVfx;
+            sr.enabled = false;
+            var frames = new Sprite[count];
+            for (var i = 0; i < count; i++)
+                frames[i] = AssetDatabase.LoadAssetAtPath<Sprite>($"{ArtDir}/VFX/Gen/{prefix}_{i:00}.png");
+            sr.sprite = frames[0];
+            if (frames[0] != null) go.transform.localScale = Vector3.one * (widthPx / PixelsPerUnit / frames[0].bounds.size.x);
+            var fb = go.AddComponent<SpriteFlipbook>();
+            var so = new SerializedObject(fb);
+            so.FindProperty("target").objectReferenceValue = sr;
+            so.FindProperty("framesPerSecond").floatValue = fps;
+            var prop = so.FindProperty("frames");
+            prop.arraySize = count;
+            for (var i = 0; i < count; i++) prop.GetArrayElementAtIndex(i).objectReferenceValue = frames[i];
+            so.ApplyModifiedPropertiesWithoutUndo();
+            return fb;
         }
 
         private static VfxPulse CreatePulseVfx()
@@ -379,8 +345,11 @@ namespace RoboConvoy.Editor
             var ringGo = new GameObject("Ring");
             ringGo.transform.SetParent(go.transform, false);
             var ring = ringGo.AddComponent<SpriteRenderer>();
-            ring.sprite = GeneratedSprite("ring");
-            ring.color = new Color(0.4f, 0.95f, 1f, 1f);
+            var waves = new Sprite[8];
+            for (var i = 0; i < waves.Length; i++)
+                waves[i] = AssetDatabase.LoadAssetAtPath<Sprite>($"{ArtDir}/VFX/Gen/shockwave_{i:00}.png");
+            ring.sprite = waves[0];
+            ring.color = Color.white;
             ring.sortingOrder = OrderVfx + 5;
 
             var zaps = new LineRenderer[VfxPulse.MaxTargets];
@@ -400,6 +369,12 @@ namespace RoboConvoy.Editor
             var pulse = go.AddComponent<VfxPulse>();
             var so = new SerializedObject(pulse);
             so.FindProperty("ring").objectReferenceValue = ring;
+            var waveProp = so.FindProperty("ringFrames");
+            waveProp.arraySize = waves.Length;
+            for (var i = 0; i < waves.Length; i++) waveProp.GetArrayElementAtIndex(i).objectReferenceValue = waves[i];
+            so.FindProperty("startScale").floatValue = 1.6f; // 350 px frames  PPU ~ 1.37 u
+            so.FindProperty("endScale").floatValue = 2.6f;
+            so.FindProperty("duration").floatValue = 0.5f;
             var zapProp = so.FindProperty("zaps");
             zapProp.arraySize = zaps.Length;
             for (var i = 0; i < zaps.Length; i++) zapProp.GetArrayElementAtIndex(i).objectReferenceValue = zaps[i];
@@ -450,7 +425,7 @@ namespace RoboConvoy.Editor
             return ps;
         }
 
-        private static VfxBurst SaveBurst(GameObject go, string name, params ParticleSystem[] systems)
+        private static VfxBurst SaveBurst(GameObject go, string name, ParticleSystem[] systems, params SpriteFlipbook[] flipbooks)
         {
             Directory.CreateDirectory(VfxPrefabsDir);
             var burst = go.AddComponent<VfxBurst>();
@@ -458,6 +433,9 @@ namespace RoboConvoy.Editor
             var prop = so.FindProperty("systems");
             prop.arraySize = systems.Length;
             for (var i = 0; i < systems.Length; i++) prop.GetArrayElementAtIndex(i).objectReferenceValue = systems[i];
+            var fbProp = so.FindProperty("flipbooks");
+            fbProp.arraySize = flipbooks.Length;
+            for (var i = 0; i < flipbooks.Length; i++) fbProp.GetArrayElementAtIndex(i).objectReferenceValue = flipbooks[i];
             so.ApplyModifiedPropertiesWithoutUndo();
             return SavePrefab<VfxBurst>(go, $"{VfxPrefabsDir}/{name}.prefab");
         }
@@ -472,79 +450,143 @@ namespace RoboConvoy.Editor
 
         // ---------- level ----------
 
+        /// <summary>World units per reference pixel: the 1080x1920 layout spans 11.25 x 20 units (camera half-height 10).</summary>
+        private const float PixelsPerUnit = 96f;
+        private const float RoadWidthPx = 150f;
+
+        /// <summary>Reference pixel (origin top-left of the 1080x1920 layout) to world XY (origin at its centre).</summary>
+        private static Vector2 RefToWorld(float px, float py) =>
+            new Vector2((px - RefWidth * 0.5f) / PixelsPerUnit, (RefHeight * 0.5f - py) / PixelsPerUnit);
+
+        /// <summary>
+        /// Modular level: environment art without a road, the road drawn along the convoy path (so they can never
+        /// disagree), direction arrows, reactor on its pad and the turret. A new level = new path points + layout.
+        /// </summary>
         private static LevelDefinition CreateLevelDefinition()
         {
             var root = new GameObject("Level");
+            WorldSprite("Environment", root.transform, "/Level/bg_environment.png", Vector2.zero, RefWidth, OrderGround);
+
             var convoyRoot = new GameObject("Convoy");
             convoyRoot.transform.SetParent(root.transform, false);
 
-            var reactor = CreateSprite("Reactor", root.transform, "/Reactor/active.png", new Vector2(0f, -6.8f), 2.6f, OrderReactor);
+            // Reactor: pad, glow, housing, core (layers from reactor_parts_sheet), centred on the road end.
+            var reactor = new GameObject("Reactor").transform;
+            reactor.SetParent(root.transform, false);
+            reactor.localPosition = RefToWorld(919, 1159);
+            WorldSprite("Pad", reactor, "/Reactor/Gen/pad.png", RefToWorld(919, 1175) - RefToWorld(919, 1159), 230, OrderReactor);
+            WorldSprite("Glow", reactor, "/Reactor/Gen/glow.png", RefToWorld(919, 1085) - RefToWorld(919, 1159), 300, OrderReactor + 1)
+                .GetComponent<SpriteRenderer>().color = new Color(1f, 1f, 1f, 0.75f);
+            WorldSprite("Housing", reactor, "/Reactor/Gen/housing.png", RefToWorld(919, 1080) - RefToWorld(919, 1159), 220, OrderReactor + 2);
+            WorldSprite("Core", reactor, "/Reactor/Gen/core.png", RefToWorld(919, 1090) - RefToWorld(919, 1159), 104, OrderReactor + 3);
+
+            // Turret: fixed base + 16-direction head. The pivot is the head's rotation centre (shots start here).
             var turret = new GameObject("TurretPivot").transform;
             turret.SetParent(root.transform, false);
-            turret.localPosition = new Vector2(0f, -8.6f);
-            CreateSprite("TurretSprite", turret, "/Turret/base.png", Vector2.zero, 2.2f, OrderTurret);
+            turret.localPosition = RefToWorld(473, 1372);
+            WorldSprite("Base", turret, "/Turret/base_gen.png", new Vector2(0f, -40f / PixelsPerUnit), 330, OrderTurret);
+            var head = WorldSprite("Head", turret, "/Turret/Head/Head_08.png", Vector2.zero, 230, OrderTurret + 1);
+            var headView = head.gameObject.AddComponent<DirectionalSpriteView>();
+            SetRefs(headView, ("set", GetOrCreateSpriteSet("Head", ArtDir + "/Turret/Head")), ("target", head.GetComponent<SpriteRenderer>()));
 
-            // Road: same sampled polyline as movement, border + surface.
-            var border = RoadLine(root.transform, "RoadBorder", 1.45f, new Color(0.55f, 0.36f, 0.2f), OrderRoadBorder);
-            var road = RoadLine(root.transform, "Road", 1.15f, new Color(0.86f, 0.68f, 0.45f), OrderRoad);
+            var road = RoadLine(root.transform);
 
             var level = root.AddComponent<LevelDefinition>();
             var so = new SerializedObject(level);
             var points = so.FindProperty("pathPoints");
+            // Road centre line (reference pixels), entering from the left edge and ending on the reactor pad.
             Vector2[] route =
             {
-                new Vector2(-3.8f, 11.2f), new Vector2(-3.8f, 7.6f), new Vector2(3.6f, 6.2f),
-                new Vector2(3.6f, 3.2f), new Vector2(-3.6f, 1.8f), new Vector2(-3.6f, -1.2f),
-                new Vector2(3.2f, -2.6f), new Vector2(2.6f, -5.3f), new Vector2(0f, -6.4f),
+                new Vector2(-150, 509), new Vector2(200, 509), new Vector2(600, 509), new Vector2(870, 515),
+                new Vector2(950, 560), new Vector2(985, 640), new Vector2(960, 760), new Vector2(890, 830),
+                new Vector2(750, 845), new Vector2(400, 845), new Vector2(180, 850), new Vector2(95, 920),
+                new Vector2(80, 1010), new Vector2(110, 1100), new Vector2(200, 1160), new Vector2(500, 1164),
+                new Vector2(800, 1164), new Vector2(880, 1162),
             };
             points.arraySize = route.Length;
-            for (var i = 0; i < route.Length; i++) points.GetArrayElementAtIndex(i).vector2Value = route[i];
+            for (var i = 0; i < route.Length; i++) points.GetArrayElementAtIndex(i).vector2Value = RefToWorld(route[i].x, route[i].y);
             so.FindProperty("turretPivot").objectReferenceValue = turret;
             so.FindProperty("reactor").objectReferenceValue = reactor;
             so.FindProperty("convoyRoot").objectReferenceValue = convoyRoot.transform;
             var lines = so.FindProperty("routeLines");
-            lines.arraySize = 2;
-            lines.GetArrayElementAtIndex(0).objectReferenceValue = border;
-            lines.GetArrayElementAtIndex(1).objectReferenceValue = road;
+            lines.arraySize = 1;
+            lines.GetArrayElementAtIndex(0).objectReferenceValue = road;
             so.ApplyModifiedPropertiesWithoutUndo();
-            level.ApplyRouteVisual(level.BuildPath());
+
+            var path = level.BuildPath();
+            level.ApplyRouteVisual(path);
+            PlaceRoadArrows(root.transform, path);
             return level;
         }
 
-        private static LineRenderer RoadLine(Transform parent, string name, float width, Color color, int order)
+        /// <summary>Tiled road texture stretched along the path polyline (texture U runs along the road).</summary>
+        private static LineRenderer RoadLine(Transform parent)
         {
-            var go = new GameObject(name);
+            var go = new GameObject("Road");
             go.transform.SetParent(parent, false);
             var line = go.AddComponent<LineRenderer>();
             line.useWorldSpace = true;
-            line.widthMultiplier = width;
-            line.numCornerVertices = 6;
-            line.numCapVertices = 6;
-            line.sharedMaterial = SpriteMaterial;
-            line.startColor = line.endColor = color;
-            line.sortingOrder = order;
+            line.widthMultiplier = RoadWidthPx / PixelsPerUnit;
+            line.numCornerVertices = 4;
+            line.textureMode = LineTextureMode.Tile;
+            line.alignment = LineAlignment.TransformZ;
+
+            var tex = AssetDatabase.LoadAssetAtPath<Texture2D>(ArtDir + "/Level/road_tile.png");
+            var mat = ParticleMaterial("Road", ArtDir + "/Level/road_tile.png");
+            line.sharedMaterial = mat;
+            // One tile covers (width * aspect) world units along the road.
+            var tileLength = tex != null ? line.widthMultiplier * tex.width / (float)tex.height : 5f;
+            line.textureScale = new Vector2(1f / tileLength, 1f);
+            line.startColor = line.endColor = Color.white;
+            line.sortingOrder = OrderRoad;
             return line;
         }
 
-        /// <summary>Decorative props placed off the road. Purely visual, no colliders.</summary>
-        private static void CreateEnvironment(Transform level)
+        /// <summary>Chevrons every few units along the path, pointing in the travel direction.</summary>
+        private static void PlaceRoadArrows(Transform parent, PathProvider path)
         {
-            var env = new GameObject("Environment").transform;
-            env.SetParent(level, false);
-            (string art, Vector2 pos, float scale)[] props =
+            var arrows = new GameObject("RoadArrows").transform;
+            arrows.SetParent(parent, false);
+            var poly = path.Polyline;
+            const float spacing = 3.4f, firstAt = 2.2f, endMargin = 2f;
+            var travelled = 0f;
+            var next = firstAt;
+            var total = 0f;
+            for (var i = 1; i < poly.Count; i++) total += Vector2.Distance(poly[i - 1], poly[i]);
+            for (var i = 1; i < poly.Count && next < total - endMargin; i++)
             {
-                ("/Environment/Cliffs/cliff.png", new Vector2(4.3f, 9.4f), 1.6f),
-                ("/Environment/Cliffs/pillar.png", new Vector2(-1.4f, 4.6f), 1.3f),
-                ("/Environment/Cliffs/stack.png", new Vector2(4.5f, -0.1f), 1.3f),
-                ("/Environment/Cliffs/steps.png", new Vector2(-4.4f, -4.8f), 1.4f),
-                ("/Environment/Structures/antenna.png", new Vector2(1.2f, 0.1f), 1.4f),
-                ("/Environment/Props/barrel_red.png", new Vector2(-1.6f, -4.2f), 0.9f),
-                ("/Environment/Props/barrel_yellow.png", new Vector2(-1.1f, -4.6f), 0.9f),
-                ("/Environment/Props/crate_metal.png", new Vector2(2.2f, 4.2f), 1f),
-                ("/Environment/Props/power_box.png", new Vector2(1.6f, -7.2f), 1f),
-            };
-            foreach (var (art, pos, scale) in props)
-                CreateSprite(Path.GetFileNameWithoutExtension(art), env, art, pos, scale, OrderProps);
+                var a = poly[i - 1];
+                var b = poly[i];
+                var seg = Vector2.Distance(a, b);
+                while (seg > 0f && next <= travelled + seg && next < total - endMargin)
+                {
+                    var p = Vector2.Lerp(a, b, (next - travelled) / seg);
+                    var visible = Mathf.Abs(p.x) < RefWidth * 0.5f / PixelsPerUnit - 0.3f;
+                    if (visible)
+                    {
+                        var arrow = WorldSprite("Arrow", arrows, "/Level/road_arrow.png", p, 62, OrderRoad + 1);
+                        var dir = (b - a).normalized;
+                        arrow.rotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg);
+                        arrow.GetComponent<SpriteRenderer>().color = new Color(1f, 1f, 1f, 0.85f);
+                    }
+                    next += spacing;
+                }
+                travelled += seg;
+            }
+        }
+
+        /// <summary>World sprite from Art scaled to a target width in reference pixels (1 px = 1/96 unit).</summary>
+        private static Transform WorldSprite(string name, Transform parent, string artPath, Vector2 pos, float widthPx, int order)
+        {
+            var go = new GameObject(name);
+            go.transform.SetParent(parent, false);
+            go.transform.localPosition = pos;
+            var sr = go.AddComponent<SpriteRenderer>();
+            sr.sprite = AssetDatabase.LoadAssetAtPath<Sprite>(ArtDir + artPath);
+            sr.sortingOrder = order;
+            if (sr.sprite == null) Debug.LogWarning($"[RoboConvoy] Sprite not found: {ArtDir}{artPath}");
+            else go.transform.localScale = Vector3.one * (widthPx / PixelsPerUnit / sr.sprite.bounds.size.x);
+            return go.transform;
         }
 
         private static Transform CreateSprite(string name, Transform parent, string artPath, Vector2 pos, float scale, int order)

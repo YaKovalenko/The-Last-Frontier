@@ -79,7 +79,12 @@ namespace RoboConvoy
 
         private Vector2 PositionOf(int index) => _convoy.Views[index].Position;
 
-        private void Burst(VfxBurst.Pool pool, Vector2 at) => _bursts.Add((pool.Spawn(at), pool));
+        private VfxBurst Burst(VfxBurst.Pool pool, Vector2 at)
+        {
+            var item = pool.Spawn(at);
+            _bursts.Add((item, pool));
+            return item;
+        }
 
         private void OnDamaged(ConvoyModule m, int amount, DamageCause cause)
         {
@@ -115,7 +120,8 @@ namespace RoboConvoy
         private void OnFired()
         {
             var pivot = (Vector2)_level.TurretPivot.position;
-            Burst(_muzzle, pivot + _turret.AimDirection * _turretView.MuzzleDistance);
+            var flash = Burst(_muzzle, pivot + _turret.AimDirection * _turretView.MuzzleDistance);
+            flash.transform.up = _turret.AimDirection; // muzzle frames point up
         }
     }
 }

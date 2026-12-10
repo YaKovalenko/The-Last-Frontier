@@ -5,109 +5,203 @@ using UnityEngine.UI;
 
 namespace RoboConvoy.Editor
 {
-    /// <summary>Main menu decor and gameplay overlay panels (Pause, Result).</summary>
+    /// <summary>
+    /// Screens laid out 1:1 with the approved references (ArtSource/References, 1080x1920 space).
+    /// Each screen is its reference background plus interactive pieces cut from the same reference
+    /// and placed at the same pixel rectangle, so the result matches the mock-up exactly.
+    /// </summary>
     public static partial class ProjectSetupTool
     {
-        private static readonly Color Dim = new Color(0.08f, 0.1f, 0.16f, 0.72f);
+        private const string ScreensArt = "/Screens/";
+        private const float RefWidth = 1080f, RefHeight = 1920f;
+        private static readonly Color PressedTint = new Color(0.82f, 0.82f, 0.82f);
 
-        /// <summary>Decorative, non-interactive menu background built from art pack sprites.</summary>
-        private static void CreateMenuDecor(RectTransform canvas)
+        // ---------- layout helpers (reference pixel space, origin top-left) ----------
+
+        /// <summary>Full-screen reference background: an exact 1080x1920 frame plus an envelope fill for other aspects.</summary>
+        private static RectTransform AddScreen(string name, Transform parent, string background)
         {
-            var decor = AddRect("Decor", canvas, stretch: true);
-            AddArt("CliffLeft", decor, "/Environment/Cliffs/cliff.png", new Vector2(0.08f, 0.08f), new Vector2(520, 520));
-            AddArt("CliffRight", decor, "/Environment/Cliffs/arch.png", new Vector2(0.92f, 0.12f), new Vector2(480, 480));
-            AddArt("Pillar", decor, "/Environment/Cliffs/pillar.png", new Vector2(0.9f, 0.62f), new Vector2(260, 340));
-            AddArt("Reactor", decor, "/Reactor/active.png", new Vector2(0.5f, 0.56f), new Vector2(300, 300));
-            for (var i = 0; i < 4; i++)
-            {
-                var kind = i == 2 ? "WeakPoint" : "Standard";
-                AddArt("Robot" + i, decor, $"/Convoy/{kind}/{kind}_12.png", new Vector2(0.18f + i * 0.17f, 0.13f), new Vector2(220, 220));
-            }
+            var root = AddRect(name, parent, stretch: true);
+            var fill = AddRect("BackFill", root, stretch: false);
+            Place(fill, new Vector2(0.5f, 0.5f), new Vector2(RefWidth, RefHeight));
+            var fillImage = fill.gameObject.AddComponent<Image>();
+            fillImage.sprite = ScreenSprite(background);
+            var fitter = fill.gameObject.AddComponent<AspectRatioFitter>();
+            fitter.aspectMode = AspectRatioFitter.AspectMode.EnvelopeParent;
+            fitter.aspectRatio = RefWidth / RefHeight;
+            AddPic("Background", root, background, 0, 0, RefWidth, RefHeight);
+            return root;
         }
 
-        private static RectTransform AddArt(string name, Transform parent, string artPath, Vector2 anchor, Vector2 size)
+        /// <summary>Image at a reference-space rectangle, anchored to the parent's centre.</summary>
+        private static RectTransform AddPic(string name, Transform parent, string art, float x0, float y0, float x1, float y1)
         {
             var rt = AddRect(name, parent, stretch: false);
+            PlaceRef(rt, x0, y0, x1, y1);
             var img = rt.gameObject.AddComponent<Image>();
-            img.sprite = AssetDatabase.LoadAssetAtPath<Sprite>(ArtDir + artPath);
-            img.preserveAspect = true;
+            img.sprite = ScreenSprite(art);
             img.raycastTarget = false;
-            Place(rt, anchor, size);
             return rt;
         }
 
-        private static RectTransform AddOverlay(string name, RectTransform canvas)
+        private static Button AddPicButton(string name, Transform parent, string art, float x0, float y0, float x1, float y1)
         {
-            var overlay = AddImage(name, canvas, Dim, stretch: true); // blocks gameplay input underneath
-            return overlay;
+            var rt = AddPic(name, parent, art, x0, y0, x1, y1);
+            var img = rt.GetComponent<Image>();
+            img.raycastTarget = true;
+            var button = rt.gameObject.AddComponent<Button>();
+            button.targetGraphic = img;
+            var colors = button.colors;
+            colors.pressedColor = PressedTint;
+            colors.disabledColor = Color.white;
+            button.colors = colors;
+            return button;
         }
+
+        private static RectTransform AddRefText(string name, Transform parent, string text, float size, Color color,
+            float x0, float y0, float x1, float y1, Color outline, float outlineWidth = 0.2f)
+        {
+            var rt = AddText(name, parent, text, size, color);
+            PlaceRef(rt, x0, y0, x1, y1);
+            var tmp = rt.GetComponent<TextMeshProUGUI>();
+            tmp.outlineWidth = outlineWidth;
+            tmp.outlineColor = outline;
+            tmp.textWrappingMode = TextWrappingModes.NoWrap;
+            return rt;
+        }
+
+        private static void PlaceRef(RectTransform rt, float x0, float y0, float x1, float y1)
+        {
+            rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(0.5f, 0.5f);
+            rt.sizeDelta = new Vector2(x1 - x0, y1 - y0);
+            rt.anchoredPosition = new Vector2((x0 + x1) * 0.5f - RefWidth * 0.5f, RefHeight * 0.5f - (y0 + y1) * 0.5f);
+        }
+
+        private static Sprite ScreenSprite(string art)
+        {
+            var path = ArtDir + ScreensArt + art;
+            var sprite = AssetDatabase.LoadAssetAtPath<Sprite>(path);
+            if (sprite == null) Debug.LogWarning($"[RoboConvoy] Sprite not found: {path}");
+            return sprite;
+        }
+
+        // ---------- settings (MainMenu_/Settings_Portrait) ----------
+
+        private static SettingsPanelView CreateSettingsPanel(RectTransform parent)
+        {
+            var screen = AddScreen("SettingsPanel", parent, "Settings/background.png");
+
+            var sfx = AddRefToggle("SfxToggle", screen, 668, 585, 862, 695);
+            var music = AddRefToggle("MusicToggle", screen, 668, 777, 862, 887);
+            var haptics = AddRefToggle("VibrationToggle", screen, 668, 970, 862, 1080);
+
+            var slider = AddRect("MasterVolumeSlider", screen, stretch: false);
+            PlaceRef(slider, 338, 1196, 866, 1254);
+            var fillArea = AddRect("Fill Area", slider, stretch: true);
+            fillArea.offsetMax = new Vector2(-40, 0);
+            var fill = AddImage("Fill", fillArea, Color.white, stretch: true);
+            fill.GetComponent<Image>().sprite = ScreenSprite("Settings/slider_fill.png");
+            fill.GetComponent<Image>().raycastTarget = false;
+            var handleArea = AddRect("Handle Slide Area", slider, stretch: true);
+            handleArea.offsetMin = new Vector2(40, 0);
+            handleArea.offsetMax = new Vector2(-40, 0);
+            var handle = AddImage("Handle", handleArea, Color.white, stretch: false);
+            handle.GetComponent<Image>().sprite = ScreenSprite("Settings/slider_handle.png");
+            handle.sizeDelta = new Vector2(86, 95);
+            var hit = slider.gameObject.AddComponent<Image>();
+            hit.color = Color.clear; // touch area over the whole track
+            var sliderComp = slider.gameObject.AddComponent<Slider>();
+            sliderComp.fillRect = fill;
+            sliderComp.handleRect = handle;
+            sliderComp.targetGraphic = handle.GetComponent<Image>();
+            sliderComp.minValue = 0f;
+            sliderComp.maxValue = 1f;
+            sliderComp.value = SettingsService.DefaultMasterVolume;
+
+            var back = AddPicButton("BackButton", screen, "Settings/btn_back.png", 330, 1395, 750, 1575);
+
+            var view = screen.gameObject.AddComponent<SettingsPanelView>();
+            SetRefs(view, ("music", music), ("sfx", sfx), ("haptics", haptics), ("masterVolume", sliderComp), ("back", back));
+            screen.gameObject.SetActive(false);
+            return view;
+        }
+
+        private static Toggle AddRefToggle(string name, Transform parent, float x0, float y0, float x1, float y1)
+        {
+            var off = AddPic(name, parent, "Settings/toggle_off.png", x0, y0, x1, y1);
+            var offImage = off.GetComponent<Image>();
+            offImage.raycastTarget = true;
+            var on = AddImage("On", off, Color.white, stretch: true);
+            var onImage = on.GetComponent<Image>();
+            onImage.sprite = ScreenSprite("Settings/toggle_on.png");
+            onImage.raycastTarget = false;
+            var toggle = off.gameObject.AddComponent<Toggle>();
+            toggle.targetGraphic = offImage;
+            toggle.graphic = onImage;
+            toggle.toggleTransition = Toggle.ToggleTransition.None;
+            toggle.isOn = true;
+            return toggle;
+        }
+
+        // ---------- pause (Pause_Portrait) ----------
 
         private static PauseView CreatePausePanel(RectTransform canvas)
         {
-            var overlay = AddOverlay("PausePanel", canvas);
-            var panel = AddImage("Panel", overlay, Color.white, stretch: false, sprite: "Panels/panel_medium.png");
-            Place(panel, new Vector2(0.5f, 0.5f), new Vector2(820, 1080));
-
-            var title = AddText("Title", panel, "PAUSED", 90, Navy);
-            Place(title, new Vector2(0.5f, 0.86f), new Vector2(700, 140));
-
-            var resume = AddButton("ResumeButton", panel, "RESUME", "Buttons/primary.png", new Vector2(560, 170), 64);
-            Place(resume.transform, new Vector2(0.5f, 0.64f), new Vector2(560, 170));
-            var restart = AddButton("RestartButton", panel, "RESTART", "Buttons/secondary.png", new Vector2(520, 140), 52);
-            Place(restart.transform, new Vector2(0.5f, 0.46f), new Vector2(520, 140));
-            var settings = AddButton("SettingsButton", panel, "SETTINGS", "Buttons/secondary.png", new Vector2(520, 140), 52);
-            Place(settings.transform, new Vector2(0.5f, 0.31f), new Vector2(520, 140));
-            var home = AddButton("HomeButton", panel, "HOME", "Buttons/secondary.png", new Vector2(520, 140), 52);
-            Place(home.transform, new Vector2(0.5f, 0.16f), new Vector2(520, 140));
+            var overlay = AddImage("PausePanel", canvas, new Color(0.05f, 0.03f, 0.02f, 0.35f), stretch: true); // blocks gameplay input
+            AddPic("Panel", overlay, "Pause/panel.png", 100, 330, 980, 1430);
+            var resume = AddPicButton("ResumeButton", overlay, "Pause/btn_resume.png", 226, 668, 854, 902);
+            var restart = AddPicButton("RestartButton", overlay, "Pause/btn_restart.png", 236, 962, 508, 1210);
+            var home = AddPicButton("HomeButton", overlay, "Pause/btn_home.png", 566, 962, 842, 1210);
 
             var view = overlay.gameObject.AddComponent<PauseView>();
-            SetRefs(view, ("resume", resume), ("restart", restart), ("settings", settings), ("home", home));
+            SetRefs(view, ("resume", resume), ("restart", restart), ("home", home));
             overlay.gameObject.SetActive(false);
             return view;
         }
 
+        // ---------- result (Victory_/Defeat_Portrait) ----------
+
         private static ResultView CreateResultPanel(RectTransform canvas)
         {
-            var overlay = AddOverlay("ResultPanel", canvas);
-            var panel = AddImage("Panel", overlay, Color.white, stretch: false, sprite: "Panels/panel_large.png");
-            Place(panel, new Vector2(0.5f, 0.5f), new Vector2(880, 1240));
+            var root = AddRect("ResultPanel", canvas, stretch: true);
 
-            var badge = AddImage("Badge", panel, Color.white, stretch: false, sprite: "Markers/victory_badge.png");
-            Place(badge, new Vector2(0.5f, 0.82f), new Vector2(360, 360));
-            var badgeImage = badge.GetComponent<Image>();
-            badgeImage.preserveAspect = true;
-            badgeImage.raycastTarget = false;
+            var victory = AddScreen("Victory", root, "Result/victory_bg.png");
+            AddRefText("Title", victory, "VICTORY!", 74, Color.white, 300, 540, 780, 640, new Color(0.55f, 0.27f, 0.02f), 0.3f);
+            var victoryInfo = AddRefText("Info", victory, "Reactor secured\nDestroyed 8/8", 58, Color.white,
+                180, 760, 900, 1090, new Color(0.08f, 0.09f, 0.16f));
+            var vPlay = AddPicButton("PlayAgainButton", victory, "Result/btn_victory_play.png", 232, 1180, 848, 1355);
+            var vRestart = AddPicButton("RestartButton", victory, "Result/btn_victory_restart.png", 234, 1374, 502, 1506);
+            var vHome = AddPicButton("HomeButton", victory, "Result/btn_victory_home.png", 578, 1374, 846, 1506);
 
-            var title = AddText("Title", panel, "VICTORY!", 110, Color.white);
-            Place(title, new Vector2(0.5f, 0.6f), new Vector2(800, 160));
-            var titleText = title.GetComponent<TextMeshProUGUI>();
-            titleText.outlineWidth = 0.2f;
-            titleText.outlineColor = Navy;
+            var defeat = AddScreen("Defeat", root, "Result/defeat_bg.png");
+            var defeatInfo = AddRefText("Info", defeat, "Reactor breached  ·  Destroyed 0/8", 40, new Color(1f, 0.86f, 0.8f),
+                120, 1110, 960, 1175, new Color(0.15f, 0.05f, 0.05f));
+            var dRetry = AddPicButton("RetryButton", defeat, "Result/btn_defeat_retry.png", 228, 1190, 852, 1414);
+            var dHome = AddPicButton("HomeButton", defeat, "Result/btn_defeat_home.png", 204, 1450, 508, 1630);
+            var dSettings = AddPicButton("SettingsButton", defeat, "Result/btn_defeat_settings.png", 570, 1450, 876, 1630);
 
-            var subtitle = AddText("Subtitle", panel, "Reactor secured", 52, Navy);
-            Place(subtitle, new Vector2(0.5f, 0.5f), new Vector2(760, 90));
-            var destroyed = AddText("Destroyed", panel, "Destroyed 8/8", 48, Navy);
-            Place(destroyed, new Vector2(0.5f, 0.42f), new Vector2(760, 90));
-
-            var primary = AddButton("PrimaryButton", panel, "PLAY AGAIN", "Buttons/primary.png", new Vector2(600, 180), 64);
-            Place(primary.transform, new Vector2(0.5f, 0.25f), new Vector2(600, 180));
-            var home = AddButton("HomeButton", panel, "HOME", "Buttons/secondary.png", new Vector2(480, 140), 52);
-            Place(home.transform, new Vector2(0.5f, 0.1f), new Vector2(480, 140));
-
-            var view = overlay.gameObject.AddComponent<ResultView>();
+            var view = root.gameObject.AddComponent<ResultView>();
             SetRefs(view,
-                ("title", titleText),
-                ("subtitle", subtitle.GetComponent<TextMeshProUGUI>()),
-                ("destroyed", destroyed.GetComponent<TextMeshProUGUI>()),
-                ("badge", badgeImage),
-                ("primary", primary),
-                ("primaryLabel", primary.GetComponentInChildren<TextMeshProUGUI>()),
-                ("home", home),
-                ("popTarget", panel),
-                ("victoryBadge", LoadSprite("Markers/victory_badge.png")),
-                ("defeatBadge", LoadSprite("Markers/defeat_badge.png")));
-            overlay.gameObject.SetActive(false);
+                ("victoryRoot", victory.gameObject),
+                ("defeatRoot", defeat.gameObject),
+                ("victoryInfo", victoryInfo.GetComponent<TextMeshProUGUI>()),
+                ("defeatInfo", defeatInfo.GetComponent<TextMeshProUGUI>()),
+                ("victoryPop", victoryInfo),
+                ("defeatPop", defeatInfo),
+                ("settings", dSettings));
+            SetArray(view, "replayButtons", vPlay, vRestart, dRetry);
+            SetArray(view, "homeButtons", vHome, dHome);
+            root.gameObject.SetActive(false);
             return view;
+        }
+
+        private static void SetArray(Object target, string field, params Object[] values)
+        {
+            var so = new SerializedObject(target);
+            var prop = so.FindProperty(field);
+            prop.arraySize = values.Length;
+            for (var i = 0; i < values.Length; i++) prop.GetArrayElementAtIndex(i).objectReferenceValue = values[i];
+            so.ApplyModifiedPropertiesWithoutUndo();
         }
     }
 }

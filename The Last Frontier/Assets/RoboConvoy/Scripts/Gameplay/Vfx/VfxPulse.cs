@@ -12,6 +12,7 @@ namespace RoboConvoy
         public const int MaxTargets = 2;
 
         [SerializeField] private SpriteRenderer ring;
+        [SerializeField] private Sprite[] ringFrames = new Sprite[0];
         [SerializeField] private LineRenderer[] zaps = new LineRenderer[MaxTargets];
         [SerializeField] private float duration = 0.45f;
         [SerializeField] private float startScale = 0.4f;
@@ -68,6 +69,7 @@ namespace RoboConvoy
         {
             var eased = 1f - (1f - t) * (1f - t);
             ring.transform.localScale = Vector3.one * Mathf.Lerp(startScale, endScale, eased);
+            if (ringFrames.Length > 0) ring.sprite = ringFrames[Mathf.Min(ringFrames.Length - 1, (int)(t * ringFrames.Length))];
             var c = _ringColor;
             c.a *= 1f - t;
             ring.color = c;

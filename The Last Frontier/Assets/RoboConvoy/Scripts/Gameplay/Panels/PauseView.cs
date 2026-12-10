@@ -19,7 +19,8 @@ namespace RoboConvoy
 
         public void SetInteractable(bool value)
         {
-            resume.interactable = restart.interactable = settings.interactable = home.interactable = value;
+            resume.interactable = restart.interactable = home.interactable = value;
+            if (settings != null) settings.interactable = value;
         }
     }
 }

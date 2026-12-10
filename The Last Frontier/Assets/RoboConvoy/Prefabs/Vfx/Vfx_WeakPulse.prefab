@@ -365,12 +365,12 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 2605
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -2532087816333192471, guid: 887e8eacc74207446a2db75f18bf2f49, type: 3}
-  m_Color: {r: 0.4, g: 0.95, b: 1, a: 1}
+  m_Sprite: {fileID: 21300000, guid: b738a10c1ddf3d345afb0522fbaaaf0a, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 1.26, y: 1.26}
+  m_Size: {x: 1.40625, y: 1.40625}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -423,11 +423,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: RoboConvoy::RoboConvoy.VfxPulse
   ring: {fileID: 9011173724323862494}
+  ringFrames:
+  - {fileID: 21300000, guid: b738a10c1ddf3d345afb0522fbaaaf0a, type: 3}
+  - {fileID: 21300000, guid: 011a9ebfbe981ab4bac0b096fac3b88a, type: 3}
+  - {fileID: 21300000, guid: 3e87fe3da3c20a34eb1d3a4c93d35dbf, type: 3}
+  - {fileID: 21300000, guid: 52178ff422baa8944816d75425eb8c5b, type: 3}
+  - {fileID: 21300000, guid: 53bea59485121154fbd36ecf90b43751, type: 3}
+  - {fileID: 21300000, guid: 62fbeea2d0214bf458059603e1d57818, type: 3}
+  - {fileID: 21300000, guid: c2b7462b935090d419ef82fe9c2b5b5a, type: 3}
+  - {fileID: 21300000, guid: 8089db12d81326f4d86c9635df69436b, type: 3}
   zaps:
   - {fileID: 5952172520909591295}
   - {fileID: 4354706064483013430}
-  duration: 0.45
-  startScale: 0.4
-  endScale: 4
+  duration: 0.5
+  startScale: 1.6
+  endScale: 2.6
   zapSegments: 7
   zapJitter: 0.18

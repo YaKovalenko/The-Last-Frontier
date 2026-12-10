@@ -12,8 +12,8 @@ using Zenject;
 namespace RoboConvoy.Editor
 {
     /// <summary>
-    /// Generates the stage-2 skeleton: Resources/ProjectContext.prefab, MainMenu and Gameplay scenes
-    /// with SceneContexts and placeholder UI, and Build Settings. Safe to re-run: overwrites only these assets.
+    /// Generates Resources/ProjectContext.prefab, the Bootstrap, MainMenu and Gameplay scenes
+    /// with SceneContexts and reference-matched UI, and Build Settings. Safe to re-run: overwrites only these assets.
     /// </summary>
     public static partial class ProjectSetupTool
     {
@@ -21,7 +21,6 @@ namespace RoboConvoy.Editor
         private const string ScenesDir = Root + "/Scenes";
         private const string ResourcesDir = Root + "/Resources";
         private const string ProjectContextPath = ResourcesDir + "/ProjectContext.prefab";
-        private const string UiArt = Root + "/Art/UI";
 
         private static readonly Color Sand = new Color(0.96f, 0.78f, 0.52f);
         private static readonly Color Navy = new Color(0.15f, 0.19f, 0.27f);
@@ -62,10 +61,18 @@ namespace RoboConvoy.Editor
                 new EditorBuildSettingsScene(gameplay, true),
             };
 
+            File.WriteAllText(VersionStampPath, GeneratorVersion.ToString());
             AssetDatabase.SaveAssets();
             EditorSceneManager.OpenScene(bootstrap);
             Debug.Log("[RoboConvoy] ProjectContext, Bootstrap, MainMenu and Gameplay generated.");
         }
+
+        /// <summary>Bump when the generated scenes/prefabs change so open projects regenerate automatically.</summary>
+        public const int GeneratorVersion = 5;
+        private const string VersionStampPath = "ProjectSettings/RoboConvoyGenerator.txt";
+
+        public static bool IsUpToDate() =>
+            ScenesExist() && File.Exists(VersionStampPath) && File.ReadAllText(VersionStampPath).Trim() == GeneratorVersion.ToString();
 
         public static bool ScenesExist() =>
             File.Exists(ScenePath(SceneNames.Bootstrap)) &&
@@ -114,27 +121,17 @@ namespace RoboConvoy.Editor
             CreateEventSystem();
             var canvas = CreateCanvas();
 
-            AddImage("Background", canvas, Sand, stretch: true);
-            CreateMenuDecor(canvas);
-            var safe = AddSafeArea(canvas);
-
-            // Main menu
-            var menuRoot = AddRect("MainMenu", safe, stretch: true);
-            var title = AddText("Title", menuRoot, "THE LAST\nFRONTIER", 130, Color.white);
-            Place(title, new Vector2(0.5f, 0.78f), new Vector2(1000, 380));
-            var titleText = title.GetComponent<TextMeshProUGUI>();
-            titleText.lineSpacing = -20f;
-            titleText.outlineWidth = 0.25f;
-            titleText.outlineColor = Navy;
-            var play = AddButton("PlayButton", menuRoot, "PLAY", "Buttons/primary.png", new Vector2(640, 200), 80);
-            Place(play.transform, new Vector2(0.5f, 0.40f), new Vector2(640, 200));
-            var settings = AddButton("SettingsButton", menuRoot, "SETTINGS", "Buttons/secondary.png", new Vector2(520, 160), 56);
-            Place(settings.transform, new Vector2(0.5f, 0.28f), new Vector2(520, 160));
+            // Main menu: MainMenu_Portrait 1:1 (profile, currencies, stats and shop row removed per spec §4).
+            var menuRoot = AddScreen("MainMenu", canvas, "Menu/background.png");
+            AddRefText("Title", menuRoot, "THE LAST\nFRONTIER", 92, Color.white, 60, 28, 870, 222, Navy, 0.28f)
+                .GetComponent<TextMeshProUGUI>().lineSpacing = -12f;
+            var settings = AddPicButton("SettingsButton", menuRoot, "Menu/btn_settings.png", 890, 162, 1046, 312);
+            var play = AddPicButton("PlayButton", menuRoot, "Menu/btn_play.png", 148, 1205, 934, 1502);
 
             var menuView = menuRoot.gameObject.AddComponent<MainMenuView>();
             SetRefs(menuView, ("play", play), ("settings", settings), ("root", menuRoot.gameObject));
 
-            var settingsView = CreateSettingsPanel(safe);
+            var settingsView = CreateSettingsPanel(canvas);
 
             var contextGo = new GameObject("SceneContext");
             var sceneContext = contextGo.AddComponent<SceneContext>();
@@ -145,32 +142,6 @@ namespace RoboConvoy.Editor
             var path = ScenesDir + "/" + SceneNames.MainMenu + ".unity";
             EditorSceneManager.SaveScene(scene, path);
             return path;
-        }
-
-        private static SettingsPanelView CreateSettingsPanel(RectTransform parent)
-        {
-            var panel = AddImage("SettingsPanel", parent, Color.white, stretch: false, sprite: "Panels/panel_large.png");
-            Place(panel, new Vector2(0.5f, 0.5f), new Vector2(900, 1200));
-
-            var title = AddText("Title", panel, "SETTINGS", 80, Navy);
-            Place(title, new Vector2(0.5f, 0.88f), new Vector2(800, 140));
-
-            var music = AddToggle("MusicToggle", panel, "Music", 0.72f);
-            var sfx = AddToggle("SfxToggle", panel, "Sound Effects", 0.60f);
-            var haptics = AddToggle("VibrationToggle", panel, "Vibration", 0.48f);
-
-            var volumeLabel = AddText("VolumeLabel", panel, "Master Volume", 48, Navy);
-            Place(volumeLabel, new Vector2(0.5f, 0.37f), new Vector2(700, 80));
-            var slider = AddSlider("MasterVolumeSlider", panel);
-            Place(slider.transform, new Vector2(0.5f, 0.30f), new Vector2(680, 60));
-
-            var back = AddButton("BackButton", panel, "BACK", "Buttons/secondary.png", new Vector2(480, 150), 56);
-            Place(back.transform, new Vector2(0.5f, 0.12f), new Vector2(480, 150));
-
-            var view = panel.gameObject.AddComponent<SettingsPanelView>();
-            SetRefs(view, ("music", music), ("sfx", sfx), ("haptics", haptics), ("masterVolume", slider), ("back", back));
-            panel.gameObject.SetActive(false);
-            return view;
         }
 
         // ---------- builders ----------
@@ -208,13 +179,6 @@ namespace RoboConvoy.Editor
             return (RectTransform)go.transform;
         }
 
-        private static RectTransform AddSafeArea(RectTransform canvas)
-        {
-            var rt = AddRect("SafeArea", canvas, stretch: true);
-            rt.gameObject.AddComponent<SafeAreaFitter>();
-            return rt;
-        }
-
         private static RectTransform AddRect(string name, Transform parent, bool stretch)
         {
             var go = new GameObject(name, typeof(RectTransform));
@@ -229,12 +193,11 @@ namespace RoboConvoy.Editor
             return rt;
         }
 
-        private static RectTransform AddImage(string name, Transform parent, Color color, bool stretch, string sprite = null)
+        private static RectTransform AddImage(string name, Transform parent, Color color, bool stretch)
         {
             var rt = AddRect(name, parent, stretch);
             var img = rt.gameObject.AddComponent<Image>();
             img.color = color;
-            if (sprite != null) img.sprite = LoadSprite(sprite);
             return rt;
         }
 
@@ -251,66 +214,6 @@ namespace RoboConvoy.Editor
             return rt;
         }
 
-        private static Button AddButton(string name, Transform parent, string label, string sprite, Vector2 size, float fontSize)
-        {
-            var rt = AddImage(name, parent, Color.white, stretch: false, sprite: sprite);
-            rt.sizeDelta = size;
-            var button = rt.gameObject.AddComponent<Button>();
-            var text = AddText("Label", rt, label, fontSize, Color.white);
-            text.anchorMin = Vector2.zero;
-            text.anchorMax = Vector2.one;
-            text.offsetMin = text.offsetMax = Vector2.zero;
-            return button;
-        }
-
-        private static Toggle AddToggle(string name, RectTransform panel, string label, float y)
-        {
-            var row = AddRect(name, panel, stretch: false);
-            Place(row, new Vector2(0.5f, y), new Vector2(760, 110));
-
-            var text = AddText("Label", row, label, 52, Navy);
-            text.anchorMin = new Vector2(0, 0);
-            text.anchorMax = new Vector2(0.65f, 1);
-            text.offsetMin = text.offsetMax = Vector2.zero;
-            text.GetComponent<TextMeshProUGUI>().alignment = TextAlignmentOptions.MidlineLeft;
-
-            var track = AddImage("Track", row, Color.white, stretch: false, sprite: "Controls/toggle_track_off.png");
-            track.anchorMin = track.anchorMax = new Vector2(1, 0.5f);
-            track.pivot = new Vector2(1, 0.5f);
-            track.sizeDelta = new Vector2(200, 100);
-
-            var on = AddImage("On", track, Color.white, stretch: true, sprite: "Controls/toggle_track_on.png");
-
-            var toggle = row.gameObject.AddComponent<Toggle>();
-            toggle.targetGraphic = track.GetComponent<Image>();
-            toggle.graphic = on.GetComponent<Image>();
-            toggle.isOn = true;
-            return toggle;
-        }
-
-        private static Slider AddSlider(string name, RectTransform parent)
-        {
-            var root = AddRect(name, parent, stretch: false);
-            var bg = AddImage("Track", root, Color.white, stretch: true, sprite: "Controls/slider_track.png");
-
-            var fillArea = AddRect("Fill Area", root, stretch: true);
-            var fill = AddImage("Fill", fillArea, Color.white, stretch: true, sprite: "Controls/slider_fill.png");
-
-            var handleArea = AddRect("Handle Slide Area", root, stretch: true);
-            var handle = AddImage("Handle", handleArea, Color.white, stretch: false, sprite: "Controls/toggle_thumb.png");
-            handle.sizeDelta = new Vector2(90, 90);
-
-            var slider = root.gameObject.AddComponent<Slider>();
-            slider.fillRect = fill;
-            slider.handleRect = handle;
-            slider.targetGraphic = handle.GetComponent<Image>();
-            slider.minValue = 0f;
-            slider.maxValue = 1f;
-            slider.value = SettingsService.DefaultMasterVolume;
-            bg.GetComponent<Image>().raycastTarget = true;
-            return slider;
-        }
-
         private static void Place(Transform t, Vector2 anchor, Vector2 size)
         {
             var rt = (RectTransform)t;
@@ -318,13 +221,6 @@ namespace RoboConvoy.Editor
             rt.pivot = new Vector2(0.5f, 0.5f);
             rt.anchoredPosition = Vector2.zero;
             rt.sizeDelta = size;
-        }
-
-        private static Sprite LoadSprite(string relative)
-        {
-            var sprite = AssetDatabase.LoadAssetAtPath<Sprite>(UiArt + "/" + relative);
-            if (sprite == null) Debug.LogWarning($"[RoboConvoy] Sprite not found: {UiArt}/{relative}");
-            return sprite;
         }
 
         private static void SetRefs(Object target, params (string field, Object value)[] refs)

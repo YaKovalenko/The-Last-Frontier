@@ -4,12 +4,14 @@ namespace RoboConvoy
 {
     /// <summary>
     /// Turret visuals. Gameplay pivot is LevelDefinition.TurretPivot; this only shows aim and recoil.
-    /// The base sprite is never rotated (spec §5.3); aim is shown by an aim line + crosshair.
+    /// The base is never rotated (spec §5.3); only the head turns (16 directional frames), plus aim line and crosshair.
     /// </summary>
     public sealed class TurretView : MonoBehaviour
     {
         [SerializeField] private LineRenderer aimLine;
         [SerializeField] private Transform crosshair;
+        [SerializeField] private DirectionalSpriteView head;
+        [SerializeField] private Transform barrel;
         [SerializeField] private Transform recoilTarget;
         [SerializeField] private float muzzleDistance = 0.6f;
         [SerializeField] private float aimLineLength = 3f;
@@ -31,12 +33,15 @@ namespace RoboConvoy
         public void SetAiming(bool held, Vector2 pivot, Vector2 direction, Vector2 target)
         {
             _dir = direction;
+            if (head != null && direction.sqrMagnitude > 1e-6f) head.SetDirection(direction);
+            if (barrel != null && direction.sqrMagnitude > 1e-6f)
+                barrel.rotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg - 90f);
             if (aimLine != null)
             {
                 aimLine.enabled = held;
                 if (held)
                 {
-                    aimLine.SetPosition(0, pivot + direction * muzzleDistance);
+                    aimLine.SetPosition(0, pivot); // from under the head: never detaches from the 16-step barrel
                     aimLine.SetPosition(1, pivot + direction * (muzzleDistance + aimLineLength));
                 }
             }
