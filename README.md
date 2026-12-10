@@ -41,7 +41,7 @@ ProjectContext (Resources/ProjectContext.prefab)
 
 - [x] Stage 1–2: Zenject, ProjectContext, scenes, SceneFlow, settings (PlayerPrefs `RoboConvoy.Settings.v1.*`), placeholder UI.
 - [x] Stage 3: route (PathProvider, arc length), convoy, DamageResolver with weak point, GameSession outcome, 19 EditMode tests.
-- [ ] Stage 4: input, turret, projectile pool, collisions.
+- [x] Stage 4: TurretInput (first touch, UI filter, mouse fallback), TurretController + FireCooldown, Projectile MonoMemoryPool, CircleCast sweep hits, 5 more EditMode tests.
 - [ ] Stage 5: sprites, directional mapping, road, VFX, HUD.
 - [ ] Stage 6: Pause, ResultPanel, final menu.
 - [ ] Stage 7: editor tooling, QA, balancing, build.

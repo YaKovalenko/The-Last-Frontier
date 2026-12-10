@@ -120,7 +120,7 @@ namespace RoboConvoy.Editor
         private static string CreateGameplayScene()
         {
             var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
-            CreateCamera();
+            var camera = CreateCamera();
             CreateEventSystem();
             var canvas = CreateCanvas();
             var safe = AddSafeArea(canvas);
@@ -149,7 +149,11 @@ namespace RoboConvoy.Editor
                 ("placeholderView", view),
                 ("levelConfig", GetOrCreateLevelConfig()),
                 ("levelDefinition", level),
-                ("modulePrefab", CreateModulePrefab()));
+                ("modulePrefab", CreateModulePrefab()),
+                ("gameplayCamera", camera),
+                ("projectilePrefab", CreateProjectilePrefab()),
+                ("projectileRoot", new GameObject("Projectiles").transform),
+                ("turretView", CreateTurretView(level.TurretPivot)));
             sceneContext.Installers = new MonoInstaller[] { installer };
 
             var path = ScenesDir + "/" + SceneNames.Gameplay + ".unity";
@@ -241,7 +245,10 @@ namespace RoboConvoy.Editor
             convoyRoot.transform.SetParent(root.transform, false);
 
             var reactor = CreateSprite("Reactor", root.transform, "/Reactor/active.png", new Vector2(0f, -6.6f), 2.6f, 5);
-            var turret = CreateSprite("Turret", root.transform, "/Turret/base.png", new Vector2(0f, -8.4f), 2.2f, 30);
+            var turret = new GameObject("TurretPivot").transform;
+            turret.SetParent(root.transform, false);
+            turret.localPosition = new Vector2(0f, -8.4f);
+            CreateSprite("TurretSprite", turret, "/Turret/base.png", Vector2.zero, 2.2f, 30);
 
             var lineGo = new GameObject("RouteLine");
             lineGo.transform.SetParent(root.transform, false);
@@ -304,9 +311,61 @@ namespace RoboConvoy.Editor
             return 0;
         }
 
+        private static Projectile CreateProjectilePrefab()
+        {
+            Directory.CreateDirectory(PrefabsDir);
+            var go = new GameObject("Projectile");
+            var sr = go.AddComponent<SpriteRenderer>();
+            sr.sprite = AssetDatabase.LoadAssetAtPath<Sprite>(ArtDir + "/UI/Progress/fill_amber.png");
+            sr.sortingOrder = 40;
+            if (sr.sprite != null)
+            {
+                var size = sr.sprite.bounds.size;
+                go.transform.localScale = new Vector3(0.14f / Mathf.Max(size.x, 1e-4f), 0.36f / Mathf.Max(size.y, 1e-4f), 1f);
+            }
+
+            var trailGo = new GameObject("Trail");
+            trailGo.transform.SetParent(go.transform, false);
+            var trail = trailGo.AddComponent<TrailRenderer>();
+            trail.time = 0.08f;
+            trail.widthMultiplier = 0.12f;
+            trail.sharedMaterial = AssetDatabase.GetBuiltinExtraResource<Material>("Sprites-Default.mat");
+            trail.startColor = new Color(1f, 0.85f, 0.3f, 0.9f);
+            trail.endColor = new Color(1f, 0.6f, 0.1f, 0f);
+            trail.sortingOrder = 39;
+
+            var projectile = go.AddComponent<Projectile>();
+            SetRefs(projectile, ("trail", trail));
+            var prefab = PrefabUtility.SaveAsPrefabAsset(go, PrefabsDir + "/Projectile.prefab");
+            Object.DestroyImmediate(go);
+            return prefab.GetComponent<Projectile>();
+        }
+
+        private static TurretView CreateTurretView(Transform pivot)
+        {
+            var go = new GameObject("TurretView");
+            go.transform.SetParent(pivot.parent, false);
+            go.transform.position = pivot.position;
+
+            var line = go.AddComponent<LineRenderer>();
+            line.positionCount = 2;
+            line.useWorldSpace = true;
+            line.widthMultiplier = 0.06f;
+            line.sharedMaterial = AssetDatabase.GetBuiltinExtraResource<Material>("Sprites-Default.mat");
+            line.startColor = new Color(0.3f, 0.85f, 1f, 0.9f);
+            line.endColor = new Color(0.3f, 0.85f, 1f, 0f);
+            line.sortingOrder = 35;
+
+            var cross = CreateSprite("Crosshair", go.transform, "/UI/Markers/crosshair.png", Vector2.zero, 1.6f, 50);
+
+            var view = go.AddComponent<TurretView>();
+            SetRefs(view, ("aimLine", line), ("crosshair", cross), ("recoilTarget", pivot.GetChild(0)));
+            return view;
+        }
+
         // ---------- builders ----------
 
-        private static void CreateCamera()
+        private static Camera CreateCamera()
         {
             var go = new GameObject("Main Camera") { tag = "MainCamera" };
             var cam = go.AddComponent<Camera>();
@@ -315,6 +374,7 @@ namespace RoboConvoy.Editor
             cam.clearFlags = CameraClearFlags.SolidColor;
             cam.backgroundColor = Sand;
             go.transform.position = new Vector3(0, 0, -10);
+            return cam;
         }
 
         private static void CreateEventSystem()
