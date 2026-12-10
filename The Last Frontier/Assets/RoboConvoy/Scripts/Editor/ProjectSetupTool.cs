@@ -126,17 +126,30 @@ namespace RoboConvoy.Editor
             var safe = AddSafeArea(canvas);
 
             var hud = AddRect("PlaceholderHud", safe, stretch: true);
-            var label = AddText("Label", hud, "LEVEL 1\n(gameplay placeholder)", 64, Navy);
-            Place(label, new Vector2(0.5f, 0.6f), new Vector2(1000, 300));
-            var home = AddButton("HomeButton", hud, "HOME", "Buttons/secondary.png", new Vector2(520, 160), 56);
-            Place(home.transform, new Vector2(0.5f, 0.35f), new Vector2(520, 160));
+            var label = AddText("Status", hud, "LEVEL 1", 56, Navy);
+            label.anchorMin = label.anchorMax = new Vector2(0.5f, 1f);
+            label.pivot = new Vector2(0.5f, 1f);
+            label.anchoredPosition = new Vector2(0, -30);
+            label.sizeDelta = new Vector2(1000, 160);
+            var retry = AddButton("RetryButton", hud, "RETRY", "Buttons/primary_small.png", new Vector2(300, 110), 40);
+            retry.GetComponent<RectTransform>().anchorMin = retry.GetComponent<RectTransform>().anchorMax = new Vector2(0.3f, 0f);
+            retry.GetComponent<RectTransform>().anchoredPosition = new Vector2(0, 90);
+            var home = AddButton("HomeButton", hud, "HOME", "Buttons/secondary_small.png", new Vector2(300, 110), 40);
+            home.GetComponent<RectTransform>().anchorMin = home.GetComponent<RectTransform>().anchorMax = new Vector2(0.7f, 0f);
+            home.GetComponent<RectTransform>().anchoredPosition = new Vector2(0, 90);
             var view = hud.gameObject.AddComponent<GameplayPlaceholderView>();
-            SetRefs(view, ("home", home));
+            SetRefs(view, ("status", label.GetComponent<TextMeshProUGUI>()), ("retry", retry), ("home", home));
+
+            var level = CreateLevelDefinition();
 
             var contextGo = new GameObject("SceneContext");
             var sceneContext = contextGo.AddComponent<SceneContext>();
             var installer = contextGo.AddComponent<GameplayInstaller>();
-            SetRefs(installer, ("placeholderView", view));
+            SetRefs(installer,
+                ("placeholderView", view),
+                ("levelConfig", GetOrCreateLevelConfig()),
+                ("levelDefinition", level),
+                ("modulePrefab", CreateModulePrefab()));
             sceneContext.Installers = new MonoInstaller[] { installer };
 
             var path = ScenesDir + "/" + SceneNames.Gameplay + ".unity";
@@ -168,6 +181,127 @@ namespace RoboConvoy.Editor
             SetRefs(view, ("music", music), ("sfx", sfx), ("haptics", haptics), ("masterVolume", slider), ("back", back));
             panel.gameObject.SetActive(false);
             return view;
+        }
+
+        // ---------- gameplay ----------
+
+        private const string ConfigsDir = Root + "/Configs";
+        private const string PrefabsDir = Root + "/Prefabs";
+        private const string ArtDir = Root + "/Art";
+        public const string EnemyLayerName = "Enemy";
+
+        private static LevelConfig GetOrCreateLevelConfig()
+        {
+            var path = ConfigsDir + "/Level1.asset";
+            var existing = AssetDatabase.LoadAssetAtPath<LevelConfig>(path);
+            if (existing != null) return existing;
+            Directory.CreateDirectory(ConfigsDir);
+            var config = ScriptableObject.CreateInstance<LevelConfig>();
+            AssetDatabase.CreateAsset(config, path);
+            return config;
+        }
+
+        private static ConvoyModuleView CreateModulePrefab()
+        {
+            Directory.CreateDirectory(PrefabsDir);
+            var layer = EnsureLayer(EnemyLayerName);
+
+            var go = new GameObject("ConvoyModule") { layer = layer };
+            var bodyGo = new GameObject("Body") { layer = layer };
+            bodyGo.transform.SetParent(go.transform, false);
+            var body = bodyGo.AddComponent<SpriteRenderer>();
+            body.sprite = AssetDatabase.LoadAssetAtPath<Sprite>(ArtDir + "/Convoy/Standard/Standard_00.png");
+            body.sortingOrder = 10;
+
+            var markerGo = new GameObject("WeakMarker") { layer = layer };
+            markerGo.transform.SetParent(go.transform, false);
+            markerGo.transform.localPosition = new Vector3(0, 0.7f, 0);
+            markerGo.transform.localScale = Vector3.one * 1.2f;
+            var marker = markerGo.AddComponent<SpriteRenderer>();
+            marker.sprite = AssetDatabase.LoadAssetAtPath<Sprite>(ArtDir + "/UI/Markers/danger.png");
+            marker.color = new Color(1f, 0.85f, 0.1f);
+            marker.sortingOrder = 20;
+
+            var hitbox = go.AddComponent<CircleCollider2D>();
+            hitbox.radius = 0.4f;
+            hitbox.isTrigger = true;
+
+            var view = go.AddComponent<ConvoyModuleView>();
+            SetRefs(view, ("body", body), ("hitbox", hitbox), ("weakMarker", markerGo));
+
+            var prefab = PrefabUtility.SaveAsPrefabAsset(go, PrefabsDir + "/ConvoyModule.prefab");
+            Object.DestroyImmediate(go);
+            return prefab.GetComponent<ConvoyModuleView>();
+        }
+
+        private static LevelDefinition CreateLevelDefinition()
+        {
+            var root = new GameObject("Level");
+            var convoyRoot = new GameObject("Convoy");
+            convoyRoot.transform.SetParent(root.transform, false);
+
+            var reactor = CreateSprite("Reactor", root.transform, "/Reactor/active.png", new Vector2(0f, -6.6f), 2.6f, 5);
+            var turret = CreateSprite("Turret", root.transform, "/Turret/base.png", new Vector2(0f, -8.4f), 2.2f, 30);
+
+            var lineGo = new GameObject("RouteLine");
+            lineGo.transform.SetParent(root.transform, false);
+            var line = lineGo.AddComponent<LineRenderer>();
+            line.useWorldSpace = true;
+            line.widthMultiplier = 1.1f;
+            line.numCornerVertices = 4;
+            line.sharedMaterial = AssetDatabase.GetBuiltinExtraResource<Material>("Sprites-Default.mat");
+            line.startColor = line.endColor = new Color(0.78f, 0.58f, 0.36f);
+            line.sortingOrder = 1;
+
+            var level = root.AddComponent<LevelDefinition>();
+            var so = new SerializedObject(level);
+            var points = so.FindProperty("pathPoints");
+            Vector2[] route =
+            {
+                new Vector2(-3.8f, 10.8f), new Vector2(-3.8f, 7.5f), new Vector2(3.6f, 6.2f),
+                new Vector2(3.6f, 3.2f), new Vector2(-3.6f, 1.8f), new Vector2(-3.6f, -1.2f),
+                new Vector2(3.2f, -2.6f), new Vector2(2.6f, -5.2f), new Vector2(0f, -6.2f),
+            };
+            points.arraySize = route.Length;
+            for (var i = 0; i < route.Length; i++) points.GetArrayElementAtIndex(i).vector2Value = route[i];
+            so.FindProperty("turretPivot").objectReferenceValue = turret;
+            so.FindProperty("reactor").objectReferenceValue = reactor;
+            so.FindProperty("convoyRoot").objectReferenceValue = convoyRoot.transform;
+            so.FindProperty("routeLine").objectReferenceValue = line;
+            so.ApplyModifiedPropertiesWithoutUndo();
+            level.ApplyRouteVisual(level.BuildPath());
+            return level;
+        }
+
+        private static Transform CreateSprite(string name, Transform parent, string artPath, Vector2 pos, float scale, int order)
+        {
+            var go = new GameObject(name);
+            go.transform.SetParent(parent, false);
+            go.transform.localPosition = pos;
+            go.transform.localScale = Vector3.one * scale;
+            var sr = go.AddComponent<SpriteRenderer>();
+            sr.sprite = AssetDatabase.LoadAssetAtPath<Sprite>(ArtDir + artPath);
+            sr.sortingOrder = order;
+            return go.transform;
+        }
+
+        private static int EnsureLayer(string layerName)
+        {
+            var existing = LayerMask.NameToLayer(layerName);
+            if (existing >= 0) return existing;
+
+            var tagManager = new SerializedObject(AssetDatabase.LoadAllAssetsAtPath("ProjectSettings/TagManager.asset")[0]);
+            var layers = tagManager.FindProperty("layers");
+            for (var i = 8; i < layers.arraySize; i++)
+            {
+                var prop = layers.GetArrayElementAtIndex(i);
+                if (!string.IsNullOrEmpty(prop.stringValue)) continue;
+                prop.stringValue = layerName;
+                tagManager.ApplyModifiedPropertiesWithoutUndo();
+                return i;
+            }
+            Debug.LogError("[RoboConvoy] No free user layer for " + layerName);
+            return 0;
         }
 
         // ---------- builders ----------

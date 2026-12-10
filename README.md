@@ -34,13 +34,13 @@ A mobile 2D portrait shooter: a convoy of robots crawls toward a reactor, and yo
 ProjectContext (Resources/ProjectContext.prefab)
 └── AppInstaller: SettingsStorage, SettingsService, AudioService, HapticsService, SceneFlow, AppBootstrap
     ├── MainMenu SceneContext → MainMenuInstaller: MainMenuView, SettingsPanelView, SettingsPresenter, MainMenuPresenter
-    └── Gameplay SceneContext → GameplayInstaller: (stage 2: placeholder HUD with Home)
+    └── Gameplay SceneContext → GameplayInstaller: LevelConfig, LevelDefinition, PathProvider, ConvoyMotion, Convoy, DamageResolver, GameSession, ConvoyModuleView.Factory, ConvoyController, GameplayCoordinator (ITickable), placeholder HUD
 ```
 
 ## Status
 
 - [x] Stage 1–2: Zenject, ProjectContext, scenes, SceneFlow, settings (PlayerPrefs `RoboConvoy.Settings.v1.*`), placeholder UI.
-- [ ] Stage 3: route, convoy, damage, weak point, outcome, EditMode tests.
+- [x] Stage 3: route (PathProvider, arc length), convoy, DamageResolver with weak point, GameSession outcome, 19 EditMode tests.
 - [ ] Stage 4: input, turret, projectile pool, collisions.
 - [ ] Stage 5: sprites, directional mapping, road, VFX, HUD.
 - [ ] Stage 6: Pause, ResultPanel, final menu.

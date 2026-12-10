@@ -5,11 +5,34 @@ namespace RoboConvoy
 {
     public sealed class GameplayInstaller : MonoInstaller
     {
+        [SerializeField] private LevelConfig levelConfig;
+        [SerializeField] private LevelDefinition levelDefinition;
+        [SerializeField] private ConvoyModuleView modulePrefab;
         [SerializeField] private GameplayPlaceholderView placeholderView;
 
         public override void InstallBindings()
         {
+            Container.BindInstance(levelConfig);
+            Container.BindInstance(levelDefinition);
             Container.BindInstance(placeholderView);
+
+            var path = levelDefinition.BuildPath();
+            Container.BindInstance(path);
+            Container.Bind<ConvoyMotion>().FromInstance(new ConvoyMotion(
+                path.Length, path.Length / levelConfig.LeaderTravelTime, levelConfig.ModuleSpacing)).AsSingle();
+
+            Container.Bind<Convoy>().FromMethod(_ => new Convoy(levelConfig.Modules, levelConfig.HpFor)).AsSingle();
+            Container.Bind<DamageResolver>()
+                .FromMethod(ctx => new DamageResolver(ctx.Container.Resolve<Convoy>(), levelConfig.SplashDamage)).AsSingle();
+            Container.BindInterfacesAndSelfTo<GameSession>().AsSingle();
+
+            Container.BindFactory<ConvoyModuleView, ConvoyModuleView.Factory>().FromComponentInNewPrefab(modulePrefab);
+            Container.BindInterfacesAndSelfTo<ConvoyController>().AsSingle();
+
+            Container.BindInterfacesAndSelfTo<GameplayCoordinator>().AsSingle();
+            Container.BindExecutionOrder<ConvoyController>(-10);
+            Container.BindExecutionOrder<GameplayCoordinator>(100);
+
             Container.BindInterfacesAndSelfTo<GameplayPlaceholderPresenter>().AsSingle();
         }
     }
