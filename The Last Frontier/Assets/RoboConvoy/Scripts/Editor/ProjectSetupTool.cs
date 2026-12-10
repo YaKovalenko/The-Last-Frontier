@@ -120,7 +120,7 @@ namespace RoboConvoy.Editor
 
             // Main menu
             var menuRoot = AddRect("MainMenu", safe, stretch: true);
-            var title = AddText("Title", menuRoot, "ROBO\nCONVOY", 150, Color.white);
+            var title = AddText("Title", menuRoot, "THE LAST\nFRONTIER", 130, Color.white);
             Place(title, new Vector2(0.5f, 0.78f), new Vector2(1000, 380));
             var titleText = title.GetComponent<TextMeshProUGUI>();
             titleText.lineSpacing = -20f;

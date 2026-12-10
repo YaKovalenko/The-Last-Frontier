@@ -1,4 +1,4 @@
-# Robo Convoy (The Last Frontier)
+# The Last Frontier
 
 A mobile 2D portrait shooter: a convoy of robots crawls toward a reactor, and you hold your finger down to fire the turret.
 
