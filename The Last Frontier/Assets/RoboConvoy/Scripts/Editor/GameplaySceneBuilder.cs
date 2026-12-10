@@ -35,7 +35,9 @@ namespace RoboConvoy.Editor
             var safe = AddSafeArea(canvas);
 
             var hudView = CreateHud(safe);
-            var placeholder = CreatePlaceholder(safe);
+            var pauseView = CreatePausePanel(canvas);
+            var settingsView = CreateSettingsPanel(canvas);
+            var resultView = CreateResultPanel(canvas);
 
             var level = CreateLevelDefinition();
             CreateEnvironment(level.transform);
@@ -53,7 +55,9 @@ namespace RoboConvoy.Editor
                 ("projectileRoot", new GameObject("Projectiles").transform),
                 ("turretView", CreateTurretView(level.TurretPivot)),
                 ("hudView", hudView),
-                ("placeholderView", placeholder),
+                ("pauseView", pauseView),
+                ("resultView", resultView),
+                ("settingsPanelView", settingsView),
                 ("hitVfx", CreateHitVfx()),
                 ("explosionVfx", CreateExplosionVfx()),
                 ("muzzleVfx", CreateMuzzleVfx()),
@@ -132,22 +136,6 @@ namespace RoboConvoy.Editor
                 ("progressFill", fillImage),
                 ("pause", pauseButton),
                 ("hint", hint.gameObject));
-            return view;
-        }
-
-        private static GameplayPlaceholderView CreatePlaceholder(RectTransform safe)
-        {
-            var root = AddRect("ResultPlaceholder", safe, stretch: true);
-            var label = AddText("Status", root, string.Empty, 72, Navy);
-            Place(label, new Vector2(0.5f, 0.62f), new Vector2(1000, 260));
-
-            var retry = AddButton("RetryButton", root, "RETRY", "Buttons/primary_small.png", new Vector2(300, 110), 40);
-            Place(retry.transform, new Vector2(0.3f, 0.06f), new Vector2(300, 110));
-            var home = AddButton("HomeButton", root, "HOME", "Buttons/secondary_small.png", new Vector2(300, 110), 40);
-            Place(home.transform, new Vector2(0.7f, 0.06f), new Vector2(300, 110));
-
-            var view = root.gameObject.AddComponent<GameplayPlaceholderView>();
-            SetRefs(view, ("status", label.GetComponent<TextMeshProUGUI>()), ("retry", retry), ("home", home));
             return view;
         }
 

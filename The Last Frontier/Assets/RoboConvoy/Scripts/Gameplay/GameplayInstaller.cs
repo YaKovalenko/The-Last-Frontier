@@ -15,7 +15,9 @@ namespace RoboConvoy
         [SerializeField] private Transform projectileRoot;
         [SerializeField] private TurretView turretView;
         [SerializeField] private HudView hudView;
-        [SerializeField] private GameplayPlaceholderView placeholderView;
+        [SerializeField] private PauseView pauseView;
+        [SerializeField] private ResultView resultView;
+        [SerializeField] private SettingsPanelView settingsPanelView;
 
         [Header("VFX")]
         [SerializeField] private VfxBurst hitVfx;
@@ -31,7 +33,9 @@ namespace RoboConvoy
             Container.BindInstance(gameplayCamera);
             Container.BindInstance(turretView);
             Container.BindInstance(hudView);
-            Container.BindInstance(placeholderView);
+            Container.BindInstance(pauseView);
+            Container.BindInstance(resultView);
+            Container.BindInstance(settingsPanelView);
 
             var path = levelDefinition.BuildPath();
             Container.BindInstance(path);
@@ -68,7 +72,9 @@ namespace RoboConvoy
             Container.BindExecutionOrder<GameplayCoordinator>(100);
 
             Container.BindInterfacesAndSelfTo<HudPresenter>().AsSingle();
-            Container.BindInterfacesAndSelfTo<GameplayPlaceholderPresenter>().AsSingle();
+            Container.BindInterfacesAndSelfTo<SettingsPresenter>().AsSingle();
+            Container.BindInterfacesAndSelfTo<PausePresenter>().AsSingle();
+            Container.BindInterfacesAndSelfTo<ResultPresenter>().AsSingle();
         }
 
         private void BindBurst(VfxBurst prefab, string id, int size) =>

@@ -90,12 +90,17 @@ namespace RoboConvoy.Editor
             var canvas = CreateCanvas();
 
             AddImage("Background", canvas, Sand, stretch: true);
+            CreateMenuDecor(canvas);
             var safe = AddSafeArea(canvas);
 
             // Main menu
             var menuRoot = AddRect("MainMenu", safe, stretch: true);
-            var title = AddText("Title", menuRoot, "ROBO CONVOY", 120, Navy);
-            Place(title, new Vector2(0.5f, 0.75f), new Vector2(1000, 200));
+            var title = AddText("Title", menuRoot, "ROBO\nCONVOY", 150, Color.white);
+            Place(title, new Vector2(0.5f, 0.78f), new Vector2(1000, 380));
+            var titleText = title.GetComponent<TextMeshProUGUI>();
+            titleText.lineSpacing = -20f;
+            titleText.outlineWidth = 0.25f;
+            titleText.outlineColor = Navy;
             var play = AddButton("PlayButton", menuRoot, "PLAY", "Buttons/primary.png", new Vector2(640, 200), 80);
             Place(play.transform, new Vector2(0.5f, 0.40f), new Vector2(640, 200));
             var settings = AddButton("SettingsButton", menuRoot, "SETTINGS", "Buttons/secondary.png", new Vector2(520, 160), 56);

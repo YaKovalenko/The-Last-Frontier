@@ -17,6 +17,7 @@ namespace RoboConvoy
         private readonly TurretController _turret;
         private readonly ProjectileSystem _projectiles;
         private readonly SceneFlow _sceneFlow;
+        private bool _leaving;
 
         public GameplayCoordinator(GameSession session, ConvoyMotion motion, ConvoyController convoy,
             TurretInput input, TurretController turret, ProjectileSystem projectiles, SceneFlow sceneFlow)
@@ -45,7 +46,7 @@ namespace RoboConvoy
 
         public void Tick()
         {
-            if (_session.State != GameState.Playing) return;
+            if (_leaving || _session.State != GameState.Playing) return;
 
             var dt = Time.deltaTime;
             _session.AdvanceTime(dt);
@@ -71,6 +72,13 @@ namespace RoboConvoy
             if (_session.IsFinished) _projectiles.Clear();
         }
 
-        private void OnBeforeTransition() => _session.Pause();
+        // Scene is about to be replaced: stop simulating and firing without changing the visible state.
+        private void OnBeforeTransition()
+        {
+            _leaving = true;
+            _input.Reset();
+            _turret.Stop();
+            _projectiles.Clear();
+        }
     }
 }

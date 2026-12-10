@@ -43,7 +43,7 @@ ProjectContext (Resources/ProjectContext.prefab)
 - [x] Stage 3: route (PathProvider, arc length), convoy, DamageResolver with weak point, GameSession outcome, 19 EditMode tests.
 - [x] Stage 4: TurretInput (first touch, UI filter, mouse fallback), TurretController + FireCooldown, Projectile MonoMemoryPool, CircleCast sweep hits, 5 more EditMode tests.
 - [x] Stage 5: DirectionalSpriteSet (frame order checked: offset 180°, clockwise), shadows, weak point marker, road from path polyline, pooled VFX (hit, explosion, muzzle, weak point pulse), HUD + hint, CameraFitter, environment props. 37 EditMode tests.
-- [ ] Stage 6: Pause, ResultPanel, final menu.
+- [x] Stage 6: PausePresenter (HUD button, app background, timeScale 0, no auto-resume), Settings from pause, shared ResultPanel with Victory/Defeat themes, final main menu.
 - [ ] Stage 7: editor tooling, QA, balancing, build.
 
 ## Known gaps in the art pack
