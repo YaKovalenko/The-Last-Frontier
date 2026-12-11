@@ -1,53 +1,53 @@
 # The Last Frontier
 
-A mobile 2D portrait shooter: a convoy of robots crawls toward a reactor, and you hold your finger down to fire the turret.
+A mobile portrait shooter. A convoy of robots winds along a desert road toward your reactor. Hold your finger on the screen to fire the turret and break the convoy apart before it gets there.
 
-## Versions and dependencies
+<p align="center">
+  <img src="Docs/Screenshots/menu.jpg" width="220" alt="Main menu">
+  <img src="Docs/Screenshots/gameplay.jpg" width="220" alt="Chain reaction in battle">
+  <img src="Docs/Screenshots/reactor.jpg" width="220" alt="Reactor destroyed">
+  <img src="Docs/Screenshots/victory.jpg" width="220" alt="Victory screen">
+</p>
 
-| What | Version / source |
+## How to play
+
+- **Hold** anywhere on the screen to shoot. **Drag** to aim; the turret follows your finger.
+- Every hit damages one robot. A destroyed robot drops out, and the rest of the convoy keeps moving.
+- One robot in each convoy is the **weak point**, marked with a yellow frame. When it explodes, it also damages its neighbours and can set off a **chain reaction**.
+- **You win** when every robot in every wave is destroyed.
+- **You lose** the moment any robot reaches the reactor. The reactor blows up and the level is over.
+- After a win or a loss, **Retry** restarts the level instantly.
+
+## Waves and levels
+
+Each level sends several waves, and every new convoy is tougher and faster than the last. The bar at the top shows the current wave.
+
+| Level | Name | Waves |
+|---|---|---|
+| 1 | Desert Outpost | 3 |
+| 2 | Red Canyon | 3 |
+| 3 | Scorched Pass | 4 |
+
+Pick a level in the main menu with the arrows.
+
+## Coins and boosters
+
+Destroying robots earns coins. Spend them during battle on the three cards at the bottom of the screen; each card can be upgraded.
+
+| Booster | What it does |
 |---|---|
-| Unity | 6000.3.15f1 (`The Last Frontier/ProjectSettings/ProjectVersion.txt`) |
-| Render pipeline | URP 2D 17.3.0 |
-| Input | Input System 1.19.0 |
-| UI | uGUI 2.0 + TextMeshPro (part of uGUI) |
-| DI | **Zenject** (package `com.svermeulen.extenject`), installed through UPM git URL from the official repo `modesttree/Zenject`, pinned to commit `31f06cf81043f04301b1072ec81922b64149ea34` (master; the release tags have no `package.json`). The entry is in `Packages/manifest.json`, the lock in `packages-lock.json`. |
+| **Cannon** | Raises the damage of every turret shot. |
+| **Rocket** | Every few seconds, fires a rocket at the convoy. It hits one robot hard and splashes the robots next to it. Upgrades make it hit harder and fire more often. |
+| **Tesla** | Every few seconds, strikes the convoy with lightning. Upgrades make it stronger. |
 
-## Repository layout
+## Tutorial
 
-- `The Last Frontier/` is the Unity project.
-  - `Assets/RoboConvoy/Art` holds the Art Pack v0.2 sprites.
-  - `Assets/RoboConvoy/Scripts` holds the code (asmdef `RoboConvoy`, editor code in `RoboConvoy.Editor`).
-  - `Assets/RoboConvoy/Resources/ProjectContext.prefab` is the Zenject composition root.
-  - `Assets/RoboConvoy/Scenes` holds `Bootstrap` (build index 0, forwards to the menu), `MainMenu` and `Gameplay`.
+On the first run a short tutorial shows how to shoot, points at the reactor you defend, and slows time down to show the weak point.
 
-## First launch
+## Settings
 
-1. Open `The Last Frontier/` in Unity 6000.3.15f1. The packages, Zenject included, download on their own.
-2. If TMP resources have not been imported yet, run `Window > TextMeshPro > Import TMP Essential Resources`.
-3. Scenes, configs and prefabs are already in the repository. To rebuild them, run `RoboConvoy > Setup > Generate Project Context And Scenes`. If the scenes are missing, the generator runs on its own after compilation and imports TMP Essentials if needed.
-4. Open `Bootstrap` and press Play. `MainMenu` and `Gameplay` can also be started directly.
+Music, sound effects, master volume and vibration can be changed from the main menu, during battle and from the result screen. Going to the background pauses the game.
 
-## DI architecture
+## Running the project
 
-```
-ProjectContext (Resources/ProjectContext.prefab)
-└── AppInstaller: SettingsStorage, SettingsService, AudioService, HapticsService, SceneFlow, AppBootstrap
-    ├── MainMenu SceneContext → MainMenuInstaller: MainMenuView, SettingsPanelView, SettingsPresenter, MainMenuPresenter
-    └── Gameplay SceneContext → GameplayInstaller: LevelConfig, LevelDefinition, PathProvider, ConvoyMotion, Convoy, DamageResolver, GameSession, ConvoyModuleView.Factory, ConvoyController, GameplayCoordinator (ITickable), placeholder HUD
-```
-
-## Status
-
-- [x] Stage 1–2: Zenject, ProjectContext, scenes, SceneFlow, settings (PlayerPrefs `RoboConvoy.Settings.v1.*`), placeholder UI.
-- [x] Stage 3: route (PathProvider, arc length), convoy, DamageResolver with weak point, GameSession outcome, 19 EditMode tests.
-- [x] Stage 4: TurretInput (first touch, UI filter, mouse fallback), TurretController + FireCooldown, Projectile MonoMemoryPool, CircleCast sweep hits, 5 more EditMode tests.
-- [x] Stage 5: DirectionalSpriteSet (frame order checked: offset 180°, clockwise), shadows, weak point marker, road from path polyline, pooled VFX (hit, explosion, muzzle, weak point pulse), HUD + hint, CameraFitter, environment props. 37 EditMode tests.
-- [x] Stage 6: PausePresenter (HUD button, app background, timeScale 0, no auto-resume), Settings from pause, shared ResultPanel with Victory/Defeat themes, final main menu.
-- [ ] Stage 7: editor tooling, QA, balancing, build.
-
-## Known gaps in the art pack
-
-- The turret has only `Turret/base.png`. There are no directional frames for the turret head.
-- Standard and WeakPoint atlases checked by eye: 00 = facing the camera (down), 04 = left, 08 = back (up), 12 = right, consistent between the two. Pivots match (centred). Leader/Armored are not used and were not checked.
-- `Combat_VFX.png` (including the 16 turret-head frames) sits on an opaque background, so it cannot be used without masking. Effects are built from particles on generated circles plus the debris sprites.
-- The weak point back view (08) has no yellow, so the marker above the robot is a separate sprite.
+Open the `The Last Frontier/` folder in **Unity 6000.3.15f1**, open the `Bootstrap` scene and press Play. The game is made for portrait phones.
