@@ -89,6 +89,14 @@ namespace RoboConvoy.Editor
             SetRefs(feel,
                 ("wreckStandard", AssetDatabase.LoadAssetAtPath<Sprite>(ArtDir + "/VFX/Wave2/wreck_standard.png")),
                 ("wreckWeak", AssetDatabase.LoadAssetAtPath<Sprite>(ArtDir + "/VFX/Wave2/wreck_weak.png")));
+            Sprite[] Frames(string prefix, int n)
+            {
+                var r = new Sprite[n];
+                for (var i = 0; i < n; i++) r[i] = AssetDatabase.LoadAssetAtPath<Sprite>($"{ArtDir}/VFX/Wave2/{prefix}_{i:00}.png");
+                return r;
+            }
+            SetArray(feel, "chargeFrames", Frames("turret_charge", 4));
+            SetArray(feel, "reactorHitFrames", Frames("reactor_hit", 4));
             SetArray(feel, "scorches",
                 AssetDatabase.LoadAssetAtPath<Sprite>(ArtDir + "/VFX/Wave2/scorch_01.png"),
                 AssetDatabase.LoadAssetAtPath<Sprite>(ArtDir + "/VFX/Wave2/scorch_02.png"),
@@ -301,12 +309,20 @@ namespace RoboConvoy.Editor
             var tipImage = tip.gameObject.AddComponent<Image>();
             var tipArt = AssetDatabase.LoadAssetAtPath<Sprite>(ArtDir + "/UI/Wave3/ftue_tooltip.png");
             tipImage.sprite = tipArt;
+            tipImage.type = tipArt != null ? Image.Type.Sliced : Image.Type.Simple;
+            var iconRt = AddRect("Icon", tip, stretch: false);
+            iconRt.anchorMin = iconRt.anchorMax = new Vector2(0f, 0.5f);
+            iconRt.sizeDelta = new Vector2(130f, 130f);
+            iconRt.anchoredPosition = new Vector2(100f, 0f);
+            var iconImage = iconRt.gameObject.AddComponent<Image>();
+            iconImage.raycastTarget = false;
+            iconImage.preserveAspect = true;
             tipImage.color = tipArt != null ? Color.white : new Color(0.08f, 0.11f, 0.22f, 0.92f);
             tipImage.raycastTarget = false;
             var text = AddText("Text", tip, "", 50, Color.white);
             text.anchorMin = Vector2.zero;
             text.anchorMax = Vector2.one;
-            text.offsetMin = new Vector2(40f, 20f);
+            text.offsetMin = new Vector2(180f, 20f);
             text.offsetMax = new Vector2(-40f, -20f);
             var tmp = text.GetComponent<TextMeshProUGUI>();
             tmp.enableAutoSizing = true;
@@ -321,11 +337,22 @@ namespace RoboConvoy.Editor
             handImage.sprite = AssetDatabase.LoadAssetAtPath<Sprite>(ArtDir + "/UI/Wave2/tap_hand.png");
             handImage.raycastTarget = false;
 
+            var arrow = AddRect("Arrow", root, stretch: false);
+            arrow.sizeDelta = new Vector2(150f, 150f);
+            var arrowImage = arrow.gameObject.AddComponent<Image>();
+            arrowImage.sprite = AssetDatabase.LoadAssetAtPath<Sprite>(ArtDir + "/UI/Wave3/ftue_arrow.png");
+            arrowImage.raycastTarget = false;
+            arrow.gameObject.SetActive(false);
+
             root.gameObject.SetActive(false);
             var director = new GameObject("FtueDirector").AddComponent<FtueDirector>();
             director.transform.SetParent(canvas, false);
             SetRefs(director, ("canvas", canvas), ("root", group), ("dim", dim), ("hand", hand), ("tip", tip),
                 ("tipText", tmp), ("focusRing", ring));
+            Sprite Ui(string f) => AssetDatabase.LoadAssetAtPath<Sprite>(ArtDir + "/UI/" + f);
+            SetRefs(director, ("arrow", arrow), ("handImage", handImage), ("handUp", Ui("Wave2/tap_hand.png")),
+                ("handDown", Ui("Wave3/tap_hand_pressed.png")), ("icon", iconImage));
+            SetArray(director, "icons", Ui("Wave3/ftue_icon_reactor.png"), Ui("Wave3/ftue_icon_hold.png"), Ui("Wave3/ftue_icon_weak.png"));
             return director;
         }
 
@@ -677,7 +704,17 @@ namespace RoboConvoy.Editor
         {
             var path = LevelsDir + "/Level_02.prefab";
             var existing = AssetDatabase.LoadAssetAtPath<LevelDefinition>(path);
-            return existing != null ? existing : SavePrefab<LevelDefinition>(BuildLevel02().gameObject, path);
+            if (existing == null) return SavePrefab<LevelDefinition>(BuildLevel02().gameObject, path);
+            // migrate prefabs built before the seamless canyon road existed
+            var contents = PrefabUtility.LoadPrefabContents(path);
+            var line = contents.transform.Find("Road")?.GetComponent<LineRenderer>();
+            if (line != null && (line.sharedMaterial == null || line.sharedMaterial.name != "Road_Canyon"))
+            {
+                ApplyCanyonRoad(line);
+                PrefabUtility.SaveAsPrefabAsset(contents, path);
+            }
+            PrefabUtility.UnloadPrefabContents(contents);
+            return AssetDatabase.LoadAssetAtPath<LevelDefinition>(path);
         }
 
         /// <summary>
@@ -695,7 +732,7 @@ namespace RoboConvoy.Editor
             if (ground.sprite != null) ground.transform.localScale = Vector3.one * (RefWidth / PixelsPerUnit / ground.sprite.bounds.size.x);
 
             var road = root.Find("Road").GetComponent<LineRenderer>();
-            road.startColor = road.endColor = new Color(1f, 0.86f, 0.8f); // sun-baked canyon dirt
+            ApplyCanyonRoad(road);
 
             // Route: enters from the right under the HUD, two switchbacks, ends on the reactor pad bottom-left.
             var route = root.Find("Route");
@@ -736,6 +773,16 @@ namespace RoboConvoy.Editor
 
             SetRefs(level, ("config", GetOrCreateLevelConfig2()));
             return level;
+        }
+
+        private static void ApplyCanyonRoad(LineRenderer road)
+        {
+            var file = ArtDir + "/Level/road_tile_canyon.png";
+            road.sharedMaterial = ParticleMaterial("Road_Canyon", file);
+            road.startColor = road.endColor = Color.white;
+            var tex = AssetDatabase.LoadAssetAtPath<Texture2D>(file);
+            var tileLength = tex != null ? road.widthMultiplier * tex.width / (float)tex.height : 5f;
+            road.textureScale = new Vector2(1f / tileLength, 1f);
         }
 
         private static LevelConfig GetOrCreateLevelConfig2()

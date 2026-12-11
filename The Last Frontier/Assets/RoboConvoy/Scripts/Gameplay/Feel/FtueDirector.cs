@@ -23,6 +23,13 @@ namespace RoboConvoy
         [SerializeField] private RectTransform tip;
         [SerializeField] private TMP_Text tipText;
         [SerializeField] private RectTransform focusRing;
+        [SerializeField] private RectTransform arrow;
+        [SerializeField] private Image handImage;
+        [SerializeField] private Sprite handUp;
+        [SerializeField] private Sprite handDown;
+        [SerializeField] private Image icon;
+        [Tooltip("Reactor, hold, weak point.")]
+        [SerializeField] private Sprite[] icons = new Sprite[3];
 
         [Header("Tuning")]
         [SerializeField] private float introSeconds = 3f;
@@ -85,10 +92,18 @@ namespace RoboConvoy
             root.gameObject.SetActive(step != Step.WaitWeak && step != Step.Done && step != Step.None);
             switch (step)
             {
-                case Step.Reactor: Show("Stop the robot convoy\nbefore it reaches the <color=#3FD7FF>REACTOR</color>!", 0.55f); break;
-                case Step.Hold: Show("<color=#FFD23F>HOLD</color> anywhere to shoot.\nDrag to aim!", 0.45f); break;
-                case Step.Weak: Show("Hit the <color=#FFD23F>WEAK POINT</color>!\nIts blast damages neighbours", 0.25f); break;
+                case Step.Reactor: SetIcon(0); Show("Stop the robot convoy\nbefore it reaches the <color=#3FD7FF>REACTOR</color>!", 0.55f); break;
+                case Step.Hold: SetIcon(1); Show("<color=#FFD23F>HOLD</color> anywhere to shoot.\nDrag to aim!", 0.45f); break;
+                case Step.Weak: SetIcon(2); Show("Hit the <color=#FFD23F>WEAK POINT</color>!\nIts blast damages neighbours", 0.25f); break;
             }
+        }
+
+        private void SetIcon(int i)
+        {
+            if (icon == null) return;
+            var s = i < icons.Length ? icons[i] : null;
+            icon.enabled = s != null;
+            icon.sprite = s;
         }
 
         private void Show(string text, float dimAlpha)
@@ -163,6 +178,14 @@ namespace RoboConvoy
             var screen = _camera.WorldToScreenPoint(world);
             RectTransformUtility.ScreenPointToLocalPointInRectangle(canvas, screen, null, out var local);
             hand.anchoredPosition = local + new Vector2(40f, -70f);
+            // reactor step: bouncing arrow above the target instead of the hand
+            var useArrow = arrow != null && _step == Step.Reactor;
+            hand.gameObject.SetActive(!useArrow);
+            if (arrow != null)
+            {
+                arrow.gameObject.SetActive(useArrow);
+                arrow.anchoredPosition = local + new Vector2(0f, 150f + Mathf.Abs(Mathf.Sin(Time.unscaledTime * 5f)) * 30f);
+            }
             if (focusRing != null)
             {
                 focusRing.gameObject.SetActive(ring);
@@ -180,6 +203,7 @@ namespace RoboConvoy
             tip.localScale = Vector3.one * PopIn.BackOut(_stepAge / 0.3f);
             var press = Mathf.Abs(Mathf.Sin(Time.unscaledTime * 4f));
             hand.localScale = _handBase * (1f - press * 0.12f);
+            if (handImage != null && handDown != null) handImage.sprite = press > 0.7f ? handDown : handUp;
             if (focusRing != null) focusRing.localScale = Vector3.one * (1f + Mathf.Repeat(Time.unscaledTime, 1f) * 0.35f);
         }
     }

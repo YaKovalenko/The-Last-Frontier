@@ -18,6 +18,13 @@ namespace RoboConvoy
         [SerializeField] private TMP_Text bannerText;
         [SerializeField] private Image dangerVignette;
 
+        [Header("Turret / reactor")]
+        [SerializeField] private Sprite[] chargeFrames = new Sprite[0];
+        [SerializeField] private float chargeWidth = 0.5f;
+        [SerializeField] private Sprite[] reactorHitFrames = new Sprite[0];
+        [SerializeField] private float reactorHitWidth = 3.4f;
+        [SerializeField] private float frameRate = 14f;
+
         [Header("Leftovers")]
         [SerializeField] private Sprite[] scorches = new Sprite[0];
         [SerializeField] private Sprite wreckStandard;
@@ -45,10 +52,21 @@ namespace RoboConvoy
         private float _stopLeft;
         private float _bannerAge = 99f;
         private int _kills;
+        private TurretController _turret;
+        private TurretView _turretView;
+        private TurretInput _input;
+        private LevelDefinition _level;
+        private SpriteRenderer _charge, _reactorHit;
+        private float _reactorHitAge = -1f;
 
         [Inject]
-        public void Construct(DamageResolver damage, GameSession session, ConvoyController convoy, ConvoyMotion motion)
+        public void Construct(DamageResolver damage, GameSession session, ConvoyController convoy, ConvoyMotion motion,
+            TurretController turret, TurretView turretView, TurretInput input, LevelDefinition level)
         {
+            _turret = turret;
+            _turretView = turretView;
+            _input = input;
+            _level = level;
             _damage = damage;
             _session = session;
             _convoy = convoy;
@@ -61,6 +79,13 @@ namespace RoboConvoy
             _damage.ModuleDestroyed += OnDestroyed;
             _damage.ChainReaction += OnChain;
             ShowBanner("DEFEND THE REACTOR!");
+            _session.Finished += OnFinished;
+            if (chargeFrames.Length > 0) _charge = Renderer("TurretCharge", chargeFrames[0], chargeWidth, 2100);
+            if (reactorHitFrames.Length > 0)
+            {
+                _reactorHit = Renderer("ReactorHit", reactorHitFrames[0], reactorHitWidth, 9);
+                _reactorHit.enabled = false;
+            }
             if (dangerVignette != null) dangerVignette.color = new Color(1f, 0f, 0f, 0f);
         }
 
@@ -69,8 +94,28 @@ namespace RoboConvoy
             if (_damage == null) return;
             _damage.ModuleDamaged -= OnDamaged;
             _damage.ModuleDestroyed -= OnDestroyed;
+            _session.Finished -= OnFinished;
             _damage.ChainReaction -= OnChain;
             if (_stopLeft > 0f && Time.timeScale > 0f) Time.timeScale = 1f;
+        }
+
+        private SpriteRenderer Renderer(string name, Sprite sprite, float width, int order)
+        {
+            var go = new GameObject(name);
+            go.transform.SetParent(transform, false);
+            go.transform.localScale = Vector3.one * (width / sprite.bounds.size.x);
+            var sr = go.AddComponent<SpriteRenderer>();
+            sr.sprite = sprite;
+            sr.sortingOrder = order;
+            return sr;
+        }
+
+        private void OnFinished(GameResult result)
+        {
+            if (result.Outcome != Outcome.Defeat || _reactorHit == null) return;
+            _reactorHit.transform.position = _level.Reactor.position + Vector3.up * 0.5f;
+            _reactorHit.enabled = true;
+            _reactorHitAge = 0f;
         }
 
         private Vector2 At(int index) => _convoy.Views[index].Position;
@@ -143,6 +188,22 @@ namespace RoboConvoy
         private void Update()
         {
             var dt = Time.unscaledDeltaTime;
+
+            if (_charge != null)
+            {
+                var on = _input.IsHeld && _session.State == GameState.Playing;
+                _charge.enabled = on;
+                if (on)
+                {
+                    _charge.transform.position = (Vector2)_level.TurretPivot.position + _turret.AimDirection * _turretView.MuzzleDistance;
+                    _charge.sprite = chargeFrames[(int)(Time.time * frameRate) % chargeFrames.Length];
+                }
+            }
+            if (_reactorHitAge >= 0f)
+            {
+                _reactorHitAge += dt;
+                _reactorHit.sprite = reactorHitFrames[(int)(_reactorHitAge * frameRate) % reactorHitFrames.Length];
+            }
 
             if (_stopLeft > 0f)
             {
