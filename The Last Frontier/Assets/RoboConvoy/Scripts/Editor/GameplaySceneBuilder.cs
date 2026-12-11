@@ -773,6 +773,14 @@ namespace RoboConvoy.Editor
                 levels.arraySize++;
                 levels.GetArrayElementAtIndex(levels.arraySize - 1).objectReferenceValue = level2;
             }
+            var level3 = GetOrCreateLevel03();
+            listed = false;
+            for (var i = 0; i < levels.arraySize; i++) listed |= levels.GetArrayElementAtIndex(i).objectReferenceValue == level3;
+            if (!listed)
+            {
+                levels.arraySize++;
+                levels.GetArrayElementAtIndex(levels.arraySize - 1).objectReferenceValue = level3;
+            }
             so.ApplyModifiedPropertiesWithoutUndo();
             EditorUtility.SetDirty(catalog);
             return catalog;
@@ -858,6 +866,83 @@ namespace RoboConvoy.Editor
 
             SetRefs(level, ("config", GetOrCreateLevelConfig2()));
             return level;
+        }
+
+        private static LevelDefinition GetOrCreateLevel03()
+        {
+            var path = LevelsDir + "/Level_03.prefab";
+            var existing = AssetDatabase.LoadAssetAtPath<LevelDefinition>(path);
+            return existing != null ? existing : SavePrefab<LevelDefinition>(BuildLevel03().gameObject, path);
+        }
+
+        /// <summary>
+        /// Level 3 "Scorched Pass": the convoy drops in from the TOP edge and zig-zags down three columns
+        /// (left, right, centre) to a reactor in the middle, so the turret has to swing across the whole field.
+        /// </summary>
+        private static LevelDefinition BuildLevel03()
+        {
+            var level = BuildLevel02();
+            var root = level.transform;
+            root.name = "Level_03";
+            root.Find("Environment").GetComponent<SpriteRenderer>().color = new Color(1f, 0.9f, 0.82f);
+
+            var route = root.Find("Route");
+            for (var i = route.childCount - 1; i >= 0; i--) Object.DestroyImmediate(route.GetChild(i).gameObject);
+            Vector2[] points =
+            {
+                new Vector2(900, -160), new Vector2(900, 330), new Vector2(860, 420), new Vector2(760, 460),
+                new Vector2(320, 470), new Vector2(200, 520), new Vector2(150, 620), new Vector2(150, 760),
+                new Vector2(200, 860), new Vector2(320, 900), new Vector2(760, 900), new Vector2(880, 950),
+                new Vector2(920, 1050), new Vector2(880, 1140), new Vector2(760, 1180), new Vector2(600, 1185),
+                new Vector2(470, 1190),
+            };
+            for (var i = 0; i < points.Length; i++)
+            {
+                var p = new GameObject($"P{i:00}").transform;
+                p.SetParent(route, false);
+                p.localPosition = RefToWorld(points[i].x, points[i].y);
+            }
+            // reactor sits at the end of the road, left of the turret
+            root.Find("Reactor").localPosition = RefToWorld(300, 1150);
+            route.GetChild(route.childCount - 1).localPosition = RefToWorld(300, 1192);
+
+            Object.DestroyImmediate(root.Find("Props").gameObject);
+            var props = new GameObject("Props").transform;
+            props.SetParent(root, false);
+            (string file, float x, float y, float width)[] layout =
+            {
+                ("prop_rock_02", 520, 300, 180), ("prop_cactus_01", 300, 300, 120), ("prop_antenna", 140, 300, 150),
+                ("prop_barrels", 1000, 560, 120), ("prop_rock_03", 520, 690, 160), ("prop_bush_01", 700, 640, 110),
+                ("prop_crates", 1000, 790, 170), ("prop_cactus_02", 560, 1050, 110), ("prop_rock_01", 860, 1480, 250),
+                ("prop_oil_rig", 960, 1260, 190), ("prop_fence_h", 220, 1520, 210), ("prop_bush_03", 120, 1060, 130),
+                ("prop_rock_05", 640, 1800, 220), ("prop_rock_04", 60, 1840, 260), ("prop_cactus_03", 1000, 1800, 150),
+            };
+            foreach (var (file, x, y, width) in layout)
+            {
+                var pos = RefToWorld(x, y);
+                WorldSprite(file, props, $"/Props/{file}.png", pos, width, 1000 - Mathf.RoundToInt(pos.y * 20f));
+            }
+
+            SetRefs(level, ("config", GetOrCreateLevelConfig3()));
+            return level;
+        }
+
+        private static LevelConfig GetOrCreateLevelConfig3()
+        {
+            var path = ConfigsDir + "/Level3.asset";
+            var config = AssetDatabase.LoadAssetAtPath<LevelConfig>(path);
+            if (config != null) return config;
+            AssetDatabase.CopyAsset(AssetDatabase.GetAssetPath(GetOrCreateLevelConfig2()), path);
+            config = AssetDatabase.LoadAssetAtPath<LevelConfig>(path);
+            var so = new SerializedObject(config);
+            so.FindProperty("displayName").stringValue = "LEVEL 3";
+            so.FindProperty("title").stringValue = "Scorched Pass";
+            so.FindProperty("standardHp").intValue = 140;
+            so.FindProperty("leaderTravelTime").floatValue = 28f;
+            var waves = so.FindProperty("waves");
+            if (waves != null) waves.intValue = 4;
+            so.ApplyModifiedPropertiesWithoutUndo();
+            return config;
         }
 
         private static void ApplyCanyonRoad(LineRenderer road)

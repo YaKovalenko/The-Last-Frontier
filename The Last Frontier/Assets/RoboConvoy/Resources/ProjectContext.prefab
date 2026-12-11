@@ -90,3 +90,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: RoboConvoy::RoboConvoy.AppInstaller
   audioMixer: {fileID: 0}
   bootstrap: {fileID: 5212818971019499243}
+  audioLibrary: {fileID: 11400000, guid: e5e9c7ff707471742932eea8c4d9a3bc, type: 2}
