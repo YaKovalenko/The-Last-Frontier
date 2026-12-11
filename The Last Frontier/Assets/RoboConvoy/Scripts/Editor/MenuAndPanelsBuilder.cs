@@ -315,15 +315,15 @@ namespace RoboConvoy.Editor
             var defeat = AddScreen("Defeat", root, "bg_defeat.png");
             var dPanel = AddPic("Panel", defeat, "panel_main.png", 46, 290, 1034, 1750);
             AddPic("Scene", defeat, "defeat_scene.png", 125, 600, 955, 905);
-            AddPic("Emblem", defeat, "emblem_skull_shield.png", 230, 100, 850, 420);
+            AddPic("Emblem", defeat, "emblem_skull_shield.png", 250, 40, 830, 340);
             AddPic("Ribbon", defeat, "ribbon_defeat.png", 125, 390, 955, 590);
-            AddRefText("Title", defeat, "DEFEAT", 110, Color.white, 280, 415, 800, 545, Ink, 0.36f);
+            AddRefText("Title", defeat, "DEFEAT", 96, Color.white, 300, 432, 780, 530, new Color(0.4f, 0.04f, 0.03f), 0.32f); // fits the ribbon band
             InfoRow(defeat, "ReactorRow", 935, "Reactor breached", "icon_breach.png", "/Reactor/critical.png");
             var defeatInfo = InfoRow(defeat, "DestroyedRow", 1070, "Destroyed 0/8", "icon_destroyed.png", "/VFX/Wave2/wreck_standard.png");
-            var dRetry = AddLabeledButton("RetryButton", defeat, "btn_big_red.png", 175, 1215, 905, 1435, "RETRY", 90, Color.white,
+            var dRetry = AddLabeledButton("RetryButton", defeat, "btn_big_red.png", 195, 1215, 885, 1400, "RETRY", 84, Color.white,
                 new Color(0.4f, 0.04f, 0.03f), "icon_restart.png", Cream);
-            var dHome = AddSquareButton("HomeButton", defeat, 215, 1420, 505, 1660, "icon_home.png", "HOME");
-            var dSettings = AddSquareButton("SettingsButton", defeat, 575, 1420, 865, 1660, "icon_settings.png", "SETTINGS");
+            var dHome = AddSquareButton("HomeButton", defeat, 235, 1430, 505, 1640, "icon_home.png", "HOME");
+            var dSettings = AddSquareButton("SettingsButton", defeat, 575, 1430, 845, 1640, "icon_settings.png", "SETTINGS");
             AddPopIn(defeat, dPanel, dRetry, dHome, dSettings);
 
             var view = root.gameObject.AddComponent<ResultView>();
