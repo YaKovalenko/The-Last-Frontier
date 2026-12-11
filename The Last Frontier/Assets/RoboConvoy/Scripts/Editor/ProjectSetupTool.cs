@@ -82,7 +82,7 @@ namespace RoboConvoy.Editor
         }
 
         /// <summary>Bump when the generated scenes/prefabs change so open projects regenerate automatically.</summary>
-        public const int GeneratorVersion = 23;
+        public const int GeneratorVersion = 24;
         private const string VersionStampPath = "ProjectSettings/RoboConvoyGenerator.txt";
 
         public static bool IsUpToDate() =>
@@ -166,14 +166,13 @@ namespace RoboConvoy.Editor
             var frontier = AddRefText("TitleBottom", titlePlate, "FRONTIER", 200, Color.white, 140, 275, 940, 450, Ink, 0.36f).GetComponent<TextMeshProUGUI>();
             frontier.enableVertexGradient = true; // yellow to orange, like the logo in the mock-up
             frontier.colorGradient = new VertexGradient(new Color(1f, 0.88f, 0.25f), new Color(1f, 0.88f, 0.25f), new Color(1f, 0.56f, 0.08f), new Color(1f, 0.56f, 0.08f));
-            frontier.fontStyle = FontStyles.Italic;
             var settings = AddPicButton("SettingsButton", menuRoot, "btn_settings.png", 905, 30, 1050, 170);
             var play = AddLabeledButton("PlayButton", menuRoot, "btn_big_yellow.png", 110, 1120, 970, 1430, null, 0, Cream, Ink, "icon_play.png", IconOnYellow);
             AddPulse(play.transform, 0.035f);
 
             var menuView = menuRoot.gameObject.AddComponent<MainMenuView>();
             var selector = AddPic("LevelSelect", menuRoot, "panel_level_select.png", 75, 1470, 1005, 1745);
-            var levelLabel = AddRefText("LevelLabel", selector, "LEVEL 1\n<size=62%>DESERT OUTPOST</size>", 90, Cream, 300, 1522, 780, 1700, Ink, 0.32f);
+            var levelLabel = AddRefText("LevelLabel", selector, "LEVEL 1\n<size=50%>DESERT OUTPOST</size>", 90, Cream, 300, 1522, 780, 1700, Ink, 0.32f);
             levelLabel.GetComponent<TextMeshProUGUI>().lineSpacing = -10f;
             var prev = AddLabeledButton("PrevLevel", menuRoot, "btn_square_blue.png", 120, 1520, 300, 1695, null, 0, Cream, Ink, "icon_play.png", Cream);
             prev.transform.Find("Icon").localRotation = Quaternion.Euler(0f, 0f, 180f);
