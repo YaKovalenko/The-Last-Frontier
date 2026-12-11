@@ -82,7 +82,7 @@ namespace RoboConvoy.Editor
         }
 
         /// <summary>Bump when the generated scenes/prefabs change so open projects regenerate automatically.</summary>
-        public const int GeneratorVersion = 24;
+        public const int GeneratorVersion = 26;
         private const string VersionStampPath = "ProjectSettings/RoboConvoyGenerator.txt";
 
         public static bool IsUpToDate() =>
@@ -165,7 +165,7 @@ namespace RoboConvoy.Editor
             AddRefText("TitleTop", titlePlate, "THE LAST", 124, Cream, 210, 165, 870, 295, Ink, 0.36f);
             var frontier = AddRefText("TitleBottom", titlePlate, "FRONTIER", 200, Color.white, 140, 275, 940, 450, Ink, 0.36f).GetComponent<TextMeshProUGUI>();
             frontier.enableVertexGradient = true; // yellow to orange, like the logo in the mock-up
-            frontier.colorGradient = new VertexGradient(new Color(1f, 0.88f, 0.25f), new Color(1f, 0.88f, 0.25f), new Color(1f, 0.56f, 0.08f), new Color(1f, 0.56f, 0.08f));
+            frontier.colorGradient = new VertexGradient(new Color(1f, 0.96f, 0.45f), new Color(1f, 0.96f, 0.45f), new Color(0.98f, 0.4f, 0.02f), new Color(0.98f, 0.4f, 0.02f));
             var settings = AddPicButton("SettingsButton", menuRoot, "btn_settings.png", 905, 30, 1050, 170);
             var play = AddLabeledButton("PlayButton", menuRoot, "btn_big_yellow.png", 110, 1120, 970, 1430, null, 0, Cream, Ink, "icon_play.png", IconOnYellow);
             AddPulse(play.transform, 0.035f);
@@ -229,7 +229,7 @@ namespace RoboConvoy.Editor
             var scaler = go.AddComponent<CanvasScaler>();
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scaler.referenceResolution = new Vector2(1080, 1920);
-            scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.MatchWidthOrHeight;
+            scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand; // whole 1080x1920 layout always fits: tall phones by width, wide screens by height
             scaler.matchWidthOrHeight = 0f;
             go.AddComponent<GraphicRaycaster>();
             return (RectTransform)go.transform;

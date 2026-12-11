@@ -19,6 +19,9 @@ namespace RoboConvoy
         private Vector3 _targetBase;
         private float _age;
         private bool _captured;
+        private RectTransform[] _followers = new RectTransform[0];
+        private Vector2[] _followPos;
+        private Vector3[] _followScale;
 
         private void Capture()
         {
@@ -29,6 +32,20 @@ namespace RoboConvoy
             if (target != null) _targetBase = target.localScale;
             _base = new Vector3[stagger.Length];
             for (var i = 0; i < stagger.Length; i++) _base[i] = stagger[i] != null ? stagger[i].localScale : Vector3.one;
+            // Everything else on the screen that belongs to the panel (rows, titles, badges, icons) is a sibling of it:
+            // scale those around the panel centre too, or they drift against the panel while it pops.
+            var list = new System.Collections.Generic.List<RectTransform>();
+            foreach (Transform c in transform)
+            {
+                if (!(c is RectTransform rt) || rt == target || System.Array.IndexOf(stagger, rt) >= 0) continue;
+                if (rt.anchorMin != rt.anchorMax) continue; // full-screen backgrounds / dims
+                if (rt.name == "BackFill") continue;
+                list.Add(rt);
+            }
+            _followers = list.ToArray();
+            _followPos = new Vector2[_followers.Length];
+            _followScale = new Vector3[_followers.Length];
+            for (var i = 0; i < _followers.Length; i++) { _followPos[i] = _followers[i].anchoredPosition; _followScale[i] = _followers[i].localScale; }
         }
 
         private void OnEnable()
@@ -48,7 +65,17 @@ namespace RoboConvoy
         private void Apply()
         {
             _group.alpha = Mathf.Clamp01(_age / (duration * 0.6f));
-            if (target != null) target.localScale = _targetBase * Mathf.LerpUnclamped(fromScale, 1f, BackOut(_age / duration));
+            var s = Mathf.LerpUnclamped(fromScale, 1f, BackOut(_age / duration));
+            if (target != null) target.localScale = _targetBase * s;
+            if (target != null)
+            {
+                var centre = target.anchoredPosition;
+                for (var i = 0; i < _followers.Length; i++)
+                {
+                    _followers[i].anchoredPosition = centre + (_followPos[i] - centre) * s;
+                    _followers[i].localScale = _followScale[i] * s;
+                }
+            }
             for (var i = 0; i < stagger.Length; i++)
             {
                 if (stagger[i] == null) continue;

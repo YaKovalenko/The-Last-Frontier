@@ -40,6 +40,8 @@ namespace RoboConvoy.Editor
             vignette.raycastTarget = false;
             var hudView = CreateHud(canvas);
             var upgradeCards = CreateUpgradeBar(canvas);
+            PinChildren((RectTransform)hudView.transform, top: true);
+            PinChildren((RectTransform)upgradeCards[0].transform.parent, top: false);
             // Banner: ribbon + text under one root that scales around the ribbon centre (y = 390 ref px).
             var banner = AddRect("Banner", canvas, stretch: true);
             banner.pivot = new Vector2(0.5f, 1f - 390f / RefHeight);
@@ -203,6 +205,25 @@ namespace RoboConvoy.Editor
             img.raycastTarget = false;
             if (img.sprite == null) Debug.LogWarning($"[RoboConvoy] Sprite not found: {path}");
             return rt;
+        }
+
+        /// <summary>
+        /// Adaptive layout: the HUD sticks to the top edge and the upgrade bar to the bottom edge of the safe area
+        /// (notches, rounded corners), whatever the phone aspect; the 1080x1920 positions are converted to edge anchors.
+        /// </summary>
+        private static void PinChildren(RectTransform root, bool top)
+        {
+            root.gameObject.AddComponent<SafeAreaFitter>();
+            foreach (Transform c in root)
+            {
+                var rt = (RectTransform)c;
+                if (rt.anchorMin != rt.anchorMax) continue;
+                var y = top ? 1f : 0f;
+                var p = rt.anchoredPosition;
+                p.y += RefHeight * (rt.anchorMin.y - y);
+                rt.anchorMin = rt.anchorMax = new Vector2(rt.anchorMin.x, y);
+                rt.anchoredPosition = p;
+            }
         }
 
         /// <summary>Bottom bar with the four upgrade cards (mock-up: cannon, rocket, tesla, shield/repair).</summary>

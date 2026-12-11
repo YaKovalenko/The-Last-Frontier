@@ -49,8 +49,8 @@ namespace RoboConvoy.Editor
         {
             var font = Font;
             if (font == null) return null;
-            width = Mathf.Min(width, 0.2f); // style guide: outline 0.20
-            var key = $"v2_{ColorUtility.ToHtmlStringRGB(outline)}_{Mathf.RoundToInt(width * 100)}{(shadow ? "_s" : "")}";
+            width = Mathf.Clamp(width, 0.26f, 0.32f); // thick ink outline like the mock-ups
+            var key = $"v3_{ColorUtility.ToHtmlStringRGB(outline)}_{Mathf.RoundToInt(width * 100)}{(shadow ? "_s" : "")}";
             var path = $"{Dir}/LilitaOne {key}.mat";
             var mat = AssetDatabase.LoadAssetAtPath<Material>(path);
             if (mat != null) return mat;
