@@ -217,6 +217,24 @@ namespace RoboConvoy.Editor
             so.ApplyModifiedPropertiesWithoutUndo();
         }
 
+        /// <summary>FTUE arrow art (points down) rotated into a left/right button.</summary>
+        private static Button AddArrowButton(string name, Transform parent, float x0, float y0, float x1, float y1, float angle)
+        {
+            var rt = AddRect(name, parent, stretch: false);
+            PlaceRef(rt, x0, y0, x1, y1);
+            rt.localRotation = Quaternion.Euler(0f, 0f, angle);
+            var img = rt.gameObject.AddComponent<Image>();
+            img.sprite = AssetDatabase.LoadAssetAtPath<Sprite>(ArtDir + "/UI/Wave3/ftue_arrow.png");
+            img.preserveAspect = true;
+            var button = rt.gameObject.AddComponent<Button>();
+            button.targetGraphic = img;
+            var colors = button.colors;
+            colors.pressedColor = PressedTint;
+            button.colors = colors;
+            rt.gameObject.AddComponent<PressScale>();
+            return button;
+        }
+
         private static void SetArray(Object target, string field, params Object[] values)
         {
             var so = new SerializedObject(target);

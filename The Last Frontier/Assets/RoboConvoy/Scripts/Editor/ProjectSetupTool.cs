@@ -68,7 +68,7 @@ namespace RoboConvoy.Editor
         }
 
         /// <summary>Bump when the generated scenes/prefabs change so open projects regenerate automatically.</summary>
-        public const int GeneratorVersion = 10;
+        public const int GeneratorVersion = 11;
         private const string VersionStampPath = "ProjectSettings/RoboConvoyGenerator.txt";
 
         public static bool IsUpToDate() =>
@@ -131,14 +131,20 @@ namespace RoboConvoy.Editor
             AddPopIn(menuRoot, menuRoot.Find("Title"), play, settings);
 
             var menuView = menuRoot.gameObject.AddComponent<MainMenuView>();
-            SetRefs(menuView, ("play", play), ("settings", settings), ("root", menuRoot.gameObject));
+            // Level selector in the panel under Play (the reference had a shop row there; cut per spec).
+            var levelLabel = AddRefText("LevelLabel", menuRoot, "LEVEL 1", 64, Color.white, 240, 1560, 840, 1740, Navy, 0.25f);
+            levelLabel.GetComponent<TextMeshProUGUI>().lineSpacing = -8f;
+            var prev = AddArrowButton("PrevLevel", menuRoot, 80, 1580, 220, 1720, -90f);
+            var next = AddArrowButton("NextLevel", menuRoot, 860, 1580, 1000, 1720, 90f);
+            SetRefs(menuView, ("play", play), ("settings", settings), ("root", menuRoot.gameObject),
+                ("prevLevel", prev), ("nextLevel", next), ("levelLabel", levelLabel.GetComponent<TextMeshProUGUI>()));
 
             var settingsView = CreateSettingsPanel(canvas);
 
             var contextGo = new GameObject("SceneContext");
             var sceneContext = contextGo.AddComponent<SceneContext>();
             var installer = contextGo.AddComponent<MainMenuInstaller>();
-            SetRefs(installer, ("mainMenuView", menuView), ("settingsPanelView", settingsView));
+            SetRefs(installer, ("mainMenuView", menuView), ("settingsPanelView", settingsView), ("levelCatalog", GetOrCreateCatalog()));
             sceneContext.Installers = new MonoInstaller[] { installer };
 
             var path = ScenesDir + "/" + SceneNames.MainMenu + ".unity";

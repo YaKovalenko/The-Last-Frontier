@@ -152,6 +152,9 @@ namespace RoboConvoy.Editor
             so.FindProperty("standardSprites").objectReferenceValue = GetOrCreateSpriteSet("Standard");
             so.FindProperty("weakPointSprites").objectReferenceValue = GetOrCreateSpriteSet("WeakPoint");
             so.FindProperty("moduleSpacing").floatValue = 1.45f; // robots ~125 ref px with a small gap
+            // tuned with the QA capture stats: ~10 s of pure fire vs ~35 s until the leader arrives
+            var travel = so.FindProperty("leaderTravelTime");
+            if (Mathf.Approximately(travel.floatValue, 50f)) travel.floatValue = 34f;
             so.ApplyModifiedPropertiesWithoutUndo();
             return config;
         }
@@ -383,7 +386,7 @@ namespace RoboConvoy.Editor
             var px = unit != null ? unit.bounds.size.x : 1f;
             var root = new GameObject("HealthBar");
             root.transform.SetParent(parent, false);
-            root.transform.localPosition = new Vector3(0f, 0.95f, 0f);
+            root.transform.localPosition = new Vector3(0f, 0.85f, 0f);
 
             var frameSprite = AssetDatabase.LoadAssetAtPath<Sprite>(ArtDir + "/UI/Wave2/hp_bar_frame.png");
             var fillSprite = AssetDatabase.LoadAssetAtPath<Sprite>(ArtDir + "/UI/Wave2/hp_bar_fill.png");
@@ -404,7 +407,7 @@ namespace RoboConvoy.Editor
             }
 
             // dark trough, fill, then the (hollow) frame on top
-            Bar("Back", root.transform, Vector2.zero, new Vector2(w + border * 2f, h + border * 2f) * 0.94f, new Color(0.07f, 0.1f, 0.18f, 0.9f), OrderMarker - 3);
+            Bar("Back", root.transform, Vector2.zero, new Vector2(w, h) * 0.92f, new Color(0.07f, 0.1f, 0.18f, 0.9f), OrderMarker - 3);
             if (frameSprite != null) Bar("Frame", root.transform, Vector2.zero, new Vector2(w + border * 2f, h + border * 2f), Color.white, OrderMarker - 1, frameSprite);
             var pivot = new GameObject("Fill").transform;
             pivot.SetParent(root.transform, false);
@@ -757,10 +760,10 @@ namespace RoboConvoy.Editor
             props.SetParent(root, false);
             (string file, float x, float y, float width)[] layout =
             {
-                ("prop_oil_rig", 930, 285, 180), ("prop_fence_h", 330, 290, 210), ("prop_bush_02", 620, 300, 110),
+                ("prop_oil_rig", 960, 1720, 190), ("prop_fence_h", 560, 1640, 210), ("prop_bush_02", 620, 300, 100),
                 ("prop_rock_02", 850, 562, 170), ("prop_cactus_01", 570, 560, 120), ("prop_bush_01", 350, 565, 110),
                 ("prop_rock_03", 480, 830, 150), ("prop_barrels", 260, 830, 120), ("prop_cactus_02", 700, 830, 110),
-                ("prop_crates", 830, 1150, 190), ("prop_rock_01", 900, 1560, 300), ("prop_antenna", 980, 1350, 170),
+                ("prop_crates", 830, 1150, 190), ("prop_rock_01", 820, 1480, 250), ("prop_antenna", 1000, 1250, 150),
                 ("prop_cactus_03", 170, 1560, 160), ("prop_bush_03", 300, 1760, 140), ("prop_rock_05", 700, 1800, 220),
                 ("prop_rock_04", 60, 1840, 260), ("prop_bush_02", 1010, 1020, 120),
             };
@@ -794,8 +797,9 @@ namespace RoboConvoy.Editor
             config = AssetDatabase.LoadAssetAtPath<LevelConfig>(path);
             var so = new SerializedObject(config);
             so.FindProperty("displayName").stringValue = "LEVEL 2";
+            so.FindProperty("title").stringValue = "Red Canyon";
             so.FindProperty("standardHp").intValue = 120;  // tougher robots
-            so.FindProperty("leaderTravelTime").floatValue = 58f; // longer route, slightly faster convoy
+            so.FindProperty("leaderTravelTime").floatValue = 30f; // faster and tougher than level 1
             so.ApplyModifiedPropertiesWithoutUndo();
             return config;
         }

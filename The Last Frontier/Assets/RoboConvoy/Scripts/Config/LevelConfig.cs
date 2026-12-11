@@ -8,6 +8,7 @@ namespace RoboConvoy
     public sealed class LevelConfig : ScriptableObject
     {
         [SerializeField] private string displayName = "LEVEL 1";
+        [SerializeField] private string title = "Desert Outpost";
         [SerializeField] private List<ModuleKind> modules = new List<ModuleKind>
         {
             ModuleKind.Standard, ModuleKind.Standard, ModuleKind.Standard, ModuleKind.WeakPoint,
@@ -34,6 +35,7 @@ namespace RoboConvoy
         [Min(1f)] [SerializeField] private float leaderTravelTime = 50f;
 
         public string DisplayName => displayName;
+        public string Title => title;
         public IReadOnlyList<ModuleKind> Modules => modules;
         public int ProjectileDamage => projectileDamage;
         public int SplashDamage => splashDamage;
