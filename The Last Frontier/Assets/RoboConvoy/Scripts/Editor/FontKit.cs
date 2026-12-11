@@ -49,7 +49,8 @@ namespace RoboConvoy.Editor
         {
             var font = Font;
             if (font == null) return null;
-            var key = $"{ColorUtility.ToHtmlStringRGB(outline)}_{Mathf.RoundToInt(width * 100)}{(shadow ? "_s" : "")}";
+            width = Mathf.Min(width, 0.2f); // style guide: outline 0.20
+            var key = $"v2_{ColorUtility.ToHtmlStringRGB(outline)}_{Mathf.RoundToInt(width * 100)}{(shadow ? "_s" : "")}";
             var path = $"{Dir}/LilitaOne {key}.mat";
             var mat = AssetDatabase.LoadAssetAtPath<Material>(path);
             if (mat != null) return mat;
@@ -61,12 +62,12 @@ namespace RoboConvoy.Editor
             if (shadow)
             {
                 mat.EnableKeyword(ShaderUtilities.Keyword_Underlay);
-                var c = outline; c.a = 0.85f;
+                var c = new Color(0.063f, 0.082f, 0.133f, 1f); // #101522
                 mat.SetColor(ShaderUtilities.ID_UnderlayColor, c);
                 mat.SetFloat(ShaderUtilities.ID_UnderlayOffsetX, 0f);
-                mat.SetFloat(ShaderUtilities.ID_UnderlayOffsetY, -0.9f);
-                mat.SetFloat(ShaderUtilities.ID_UnderlayDilate, width * 1.4f);
-                mat.SetFloat(ShaderUtilities.ID_UnderlaySoftness, 0.05f);
+                mat.SetFloat(ShaderUtilities.ID_UnderlayOffsetY, -0.35f);
+                mat.SetFloat(ShaderUtilities.ID_UnderlayDilate, width);
+                mat.SetFloat(ShaderUtilities.ID_UnderlaySoftness, 0.1f);
             }
             Directory.CreateDirectory(Dir);
             AssetDatabase.CreateAsset(mat, path);

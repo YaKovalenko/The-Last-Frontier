@@ -130,7 +130,7 @@ namespace RoboConvoy.Editor
             var settings = AddPicButton("SettingsButton", hud, "btn_settings.png", 946, 22, 1066, 136);
 
             AddArt("TopBar", hud, W5 + "hud_topbar.png", 140, 14, 940, 146);
-            var wave = AddRefText("WaveLabel", hud, "WAVE 1/3", 44, Cream, 182, 50, 396, 108, Ink, 0.28f);
+            var wave = AddRefText("WaveLabel", hud, "WAVE 1/3", 36, Cream, 182, 50, 396, 108, Ink, 0.28f);
             // Wave track: one dot per wave before the last, then the skull (final wave), laid out by a layout group.
             var track = AddRect("WaveTrack", hud, stretch: false);
             PlaceRef(track, 400, 44, 744, 112);
@@ -162,7 +162,7 @@ namespace RoboConvoy.Editor
             skullImage.preserveAspect = true;
             skullImage.raycastTarget = false;
             AddArt("Coin", hud, W5 + "icon_coin.png", 752, 48, 812, 108);
-            var coins = AddRefText("CoinsLabel", hud, "100", 48, Cream, 818, 46, 914, 110, Ink, 0.3f);
+            var coins = AddRefText("CoinsLabel", hud, "100", 34, Cream, 818, 46, 914, 110, Ink, 0.3f);
             coins.GetComponent<TextMeshProUGUI>().alignment = TextAlignmentOptions.Left;
 
             AddArt("ReactorBar", hud, W5 + "hud_hp_track.png", 330, 150, 790, 211);
@@ -175,7 +175,7 @@ namespace RoboConvoy.Editor
             AddArt("Heart", hud, W5 + "icon_heart.png", 262, 136, 362, 226);
             var reactorRoot = AddRect("ReactorText", hud, stretch: false);
             PlaceRef(reactorRoot, 352, 156, 768, 204);
-            var reactorLabel = AddRefText("ReactorLabel", reactorRoot, "1000 / 1000", 34, Color.white, 352, 158, 768, 202, Ink, 0.3f);
+            var reactorLabel = AddRefText("ReactorLabel", reactorRoot, "1000 / 1000", 30, Color.white, 352, 158, 768, 202, Ink, 0.3f);
 
             var view = hud.gameObject.AddComponent<HudView>();
             SetArray(view, "waveDots", dots);
@@ -239,9 +239,9 @@ namespace RoboConvoy.Editor
                 rt.gameObject.AddComponent<PressScale>();
                 UiSound.Add(rt.gameObject, "");
                 AddArt("Icon", rt, W5 + defs[i].icon, x0 + 34, y0 + 26, x1 - 34, y0 + 140);
-                var lvl = AddRefText("Level", rt, "Lv.1", 30, Cream, x0 + 30, y0 + 118, x1 - 30, y0 + 150, Ink, 0.3f);
+                var lvl = AddRefText("Level", rt, "Lv.1", 28, Cream, x0 + 30, y0 + 118, x1 - 30, y0 + 150, Ink, 0.3f);
                 AddArt("Coin", rt, W5 + "icon_coin.png", x0 + 34, y0 + 168, x0 + 70, y0 + 204);
-                var cost = AddRefText("Cost", rt, "120", 34, new Color(1f, 0.85f, 0.3f), x0 + 74, y0 + 166, x1 - 26, y0 + 206, Ink, 0.3f);
+                var cost = AddRefText("Cost", rt, "120", 30, new Color(1f, 0.85f, 0.3f), x0 + 74, y0 + 166, x1 - 26, y0 + 206, Ink, 0.3f);
                 var card = rt.gameObject.AddComponent<UpgradeCardView>();
                 var group = rt.gameObject.AddComponent<CanvasGroup>();
                 SetRefs(card, ("button", button), ("levelLabel", lvl.GetComponent<TextMeshProUGUI>()),
