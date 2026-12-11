@@ -315,12 +315,30 @@ namespace RoboConvoy
         {
             if (scorches.Length > 0)
                 Decal("Scorch", scorches[Random.Range(0, scorches.Length)], at + Vector2.down * 0.2f, scorchWidth, scorchOrder,
-                    Random.Range(0f, 360f));
+                    Random.Range(0f, 360f), scorchLife);
             var wreck = kind == ModuleKind.WeakPoint && wreckWeak != null ? wreckWeak : wreckStandard;
-            if (wreck != null) Decal("Wreck", wreck, at, wreckWidth, 1000 - Mathf.RoundToInt(at.y * 20f) - 5, 0f);
+            if (wreck != null) Decal("Wreck", wreck, at, wreckWidth, 1000 - Mathf.RoundToInt(at.y * 20f) - 5, 0f, wreckLife);
         }
 
-        private void Decal(string name, Sprite sprite, Vector2 at, float width, int order, float angle)
+        // Wrecks and scorch marks fade away so the road never fills up with piles of junk across waves.
+        private readonly List<(SpriteRenderer sr, float age, float life)> _decals = new List<(SpriteRenderer, float, float)>();
+        [SerializeField] private float wreckLife = 2.2f;
+        [SerializeField] private float scorchLife = 4f;
+
+        private void UpdateDecals(float dt)
+        {
+            for (var i = _decals.Count - 1; i >= 0; i--)
+            {
+                var (sr, age, life) = _decals[i];
+                age += dt;
+                if (sr == null || age >= life) { if (sr != null) Destroy(sr.gameObject); _decals.RemoveAt(i); continue; }
+                var fade = Mathf.Clamp01((life - age) / 0.6f);
+                var c = sr.color; c.a = fade; sr.color = c;
+                _decals[i] = (sr, age, life);
+            }
+        }
+
+        private void Decal(string name, Sprite sprite, Vector2 at, float width, int order, float angle, float life = 3f)
         {
             var go = new GameObject(name);
             go.transform.SetParent(transform, false);
@@ -329,6 +347,7 @@ namespace RoboConvoy
             var sr = go.AddComponent<SpriteRenderer>();
             sr.sprite = sprite;
             sr.sortingOrder = order;
+            _decals.Add((sr, 0f, life));
         }
 
         private void HitStop()
@@ -366,6 +385,7 @@ namespace RoboConvoy
             var dt = Time.unscaledDeltaTime;
             UpdateAbilities(Time.deltaTime);
             UpdateAnims(Time.deltaTime);
+            UpdateDecals(Time.deltaTime);
 
             if (_charge != null)
             {

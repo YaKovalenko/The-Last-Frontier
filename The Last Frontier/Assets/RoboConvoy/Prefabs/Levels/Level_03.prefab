@@ -2986,7 +2986,7 @@ MonoBehaviour:
   beamGlow: {r: 0.2, g: 0.9, b: 1, a: 0.8}
   beamCoreWidth: 0.08
   beamGlowWidth: 0.7
-  beamMaxLength: 9
+  beamMaxLength: 18
 --- !u!1 &7569068041466210962
 GameObject:
   m_ObjectHideFlags: 0

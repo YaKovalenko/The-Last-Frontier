@@ -44,7 +44,7 @@ namespace RoboConvoy
         [SerializeField] private Color beamGlow = new Color(0.2f, 0.9f, 1f, 0.8f);
         [SerializeField] private float beamCoreWidth = 0.08f;
         [SerializeField] private float beamGlowWidth = 0.7f;
-        [SerializeField] private float beamMaxLength = 9f;
+        [SerializeField] private float beamMaxLength = 18f;
 
         private LineRenderer _glow;
         private static Material _glowMaterial;
@@ -131,7 +131,7 @@ namespace RoboConvoy
                 if (held)
                 {
                     // to the finger (along the aim ray), at least aimLineLength, at most beamMaxLength
-                    var reach = Mathf.Clamp(Vector2.Dot(target - muzzle, _dir), aimLineLength, beamMaxLength);
+                    var reach = beamMaxLength; // full beam to the screen edge, not cut at the finger
                     var end = muzzle + _dir * reach;
                     aimLine.SetPosition(0, muzzle);
                     aimLine.SetPosition(1, end);
@@ -145,7 +145,7 @@ namespace RoboConvoy
             }
             if (crosshair != null)
             {
-                crosshair.gameObject.SetActive(held);
+                crosshair.gameObject.SetActive(false); // reticle removed: the beam alone shows the aim
                 if (held) crosshair.position = target;
             }
         }

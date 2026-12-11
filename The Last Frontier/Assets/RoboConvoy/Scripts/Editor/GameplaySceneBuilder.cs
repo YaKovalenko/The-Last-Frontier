@@ -174,7 +174,7 @@ namespace RoboConvoy.Editor
             rf.type = Image.Type.Filled;
             rf.fillMethod = Image.FillMethod.Horizontal;
             rf.fillAmount = 1f;
-            AddArt("Heart", hud, W5 + "icon_heart.png", 262, 136, 362, 226);
+            AddArt("ReactorIcon", hud, "/UI/Wave4/icon_reactor.png", 258, 128, 366, 230);
             var reactorRoot = AddRect("ReactorText", hud, stretch: false);
             PlaceRef(reactorRoot, 352, 156, 768, 204);
             var reactorLabel = AddRefText("ReactorLabel", reactorRoot, "1000 / 1000", 30, Color.white, 352, 158, 768, 202, Ink, 0.3f);
@@ -387,7 +387,7 @@ namespace RoboConvoy.Editor
 
             var shadowGo = new GameObject("Shadow");
             shadowGo.transform.SetParent(go.transform, false);
-            shadowGo.transform.localPosition = new Vector3(0f, -0.5f, 0f);
+            shadowGo.transform.localPosition = new Vector3(0f, -0.6f, 0f);
             shadowGo.transform.localScale = new Vector3(5.2f, 1.8f, 1f); // soft_circle is 64px @256ppu = 0.25u
             var shadow = shadowGo.AddComponent<SpriteRenderer>();
             shadow.sprite = GeneratedSprite("soft_circle");
@@ -397,6 +397,7 @@ namespace RoboConvoy.Editor
             var bodyGo = new GameObject("Body");
             bodyGo.transform.SetParent(go.transform, false);
             bodyGo.transform.localScale = Vector3.one * 2.2f; // 256 px cell at 256 PPU, robot ~57% of the cell => ~125 ref px
+            bodyGo.transform.localPosition = new Vector3(0f, -0.14f, 0f); // robot art sits high in its cell: centre the body on the road line
             var bodyRenderer = bodyGo.AddComponent<SpriteRenderer>();
             bodyRenderer.sprite = AssetDatabase.LoadAssetAtPath<Sprite>(ArtDir + "/Convoy/Standard/Standard_00.png");
             var body = bodyGo.AddComponent<DirectionalSpriteView>();
