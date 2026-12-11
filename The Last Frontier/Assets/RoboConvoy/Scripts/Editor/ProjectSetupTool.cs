@@ -68,7 +68,7 @@ namespace RoboConvoy.Editor
         }
 
         /// <summary>Bump when the generated scenes/prefabs change so open projects regenerate automatically.</summary>
-        public const int GeneratorVersion = 6;
+        public const int GeneratorVersion = 7;
         private const string VersionStampPath = "ProjectSettings/RoboConvoyGenerator.txt";
 
         public static bool IsUpToDate() =>

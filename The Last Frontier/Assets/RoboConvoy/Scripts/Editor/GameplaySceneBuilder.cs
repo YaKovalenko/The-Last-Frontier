@@ -35,7 +35,12 @@ namespace RoboConvoy.Editor
             CreateEventSystem();
             var canvas = CreateCanvas();
 
+            var vignette = AddImage("DangerVignette", canvas, new Color(1f, 0f, 0f, 0f), stretch: true).GetComponent<Image>();
+            vignette.sprite = GeneratedSprite("vignette");
+            vignette.raycastTarget = false;
             var hudView = CreateHud(canvas);
+            var banner = AddRefText("Banner", canvas, "DEFEND THE REACTOR!", 82, Color.white, 20, 330, 1060, 450, new Color(0.42f, 0.1f, 0.03f), 0.32f);
+            banner.gameObject.SetActive(false);
             var pauseView = CreatePausePanel(canvas);
             var resultView = CreateResultPanel(canvas);
             var settingsView = CreateSettingsPanel(canvas); // last: drawn over pause and result
@@ -63,6 +68,13 @@ namespace RoboConvoy.Editor
                 ("muzzleVfx", CreateMuzzleVfx()),
                 ("pulseVfx", CreatePulseVfx()),
                 ("vfxRoot", vfxRoot));
+            var feel = new GameObject("Feel").AddComponent<FeelDirector>();
+            SetRefs(feel,
+                ("shake", camera.gameObject.AddComponent<CameraShake>()),
+                ("numberPrefab", CreateFloatingNumberPrefab()),
+                ("banner", banner),
+                ("bannerText", banner.GetComponent<TextMeshProUGUI>()),
+                ("dangerVignette", vignette));
             sceneContext.Installers = new MonoInstaller[] { installer };
 
             var path = ScenesDir + "/" + SceneNames.Gameplay + ".unity";
@@ -154,6 +166,8 @@ namespace RoboConvoy.Editor
             Directory.CreateDirectory(GeneratedArtDir);
             WriteTexture("soft_circle", 64, (d) => Mathf.Clamp01(1f - d) * Mathf.Clamp01(1f - d));
             WriteTexture("ring", 128, (d) => Mathf.Clamp01(1f - Mathf.Abs(d - 0.85f) / 0.12f));
+            WriteTexture("white", 8, (d) => 1f);
+            WriteTexture("vignette", 256, (d) => Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.55f, 1.15f, d)));
             AssetDatabase.ImportAsset(GeneratedArtDir, ImportAssetOptions.ImportRecursive | ImportAssetOptions.ForceUpdate);
         }
 
@@ -231,10 +245,64 @@ namespace RoboConvoy.Editor
             hitbox.radius = 0.7f;
             hitbox.isTrigger = true;
 
+            var (hpRoot, hpFill) = CreateHealthBar(go.transform);
+
             var view = go.AddComponent<ConvoyModuleView>();
             SetRefs(view, ("body", body), ("shadow", shadow), ("hitbox", hitbox), ("weakMarker", markerGo.transform));
+            SetRefs(view, ("hpRoot", hpRoot), ("hpFill", hpFill));
 
             return SavePrefab<ConvoyModuleView>(go, PrefabsDir + "/ConvoyModule.prefab");
+        }
+
+        private static FloatingText CreateFloatingNumberPrefab()
+        {
+            var go = new GameObject("FloatingNumber");
+            var tmp = go.AddComponent<TextMeshPro>();
+            tmp.font = FontKit.Font;
+            var mat = FontKit.Style(new Color(0.1f, 0.05f, 0.03f), 0.28f);
+            if (mat != null) tmp.fontSharedMaterial = mat;
+            tmp.fontSize = 5.5f;
+            tmp.alignment = TextAlignmentOptions.Center;
+            tmp.textWrappingMode = TextWrappingModes.NoWrap;
+            tmp.rectTransform.sizeDelta = new Vector2(4f, 1.5f);
+            tmp.sortingOrder = OrderVfx + 50;
+            tmp.text = "20";
+            var ft = go.AddComponent<FloatingText>();
+            SetRefs(ft, ("text", tmp));
+            go.SetActive(false);
+            return SavePrefab<FloatingText>(go, PrefabsDir + "/FloatingNumber.prefab");
+        }
+
+        /// <summary>Small bar over a robot, shown once it is damaged. Fill scales from its left edge.</summary>
+        private static (GameObject, Transform) CreateHealthBar(Transform parent)
+        {
+            const float w = 1.05f, h = 0.15f, border = 0.035f;
+            var unit = GeneratedSprite("white");
+            var px = unit != null ? unit.bounds.size.x : 1f;
+            var root = new GameObject("HealthBar");
+            root.transform.SetParent(parent, false);
+            root.transform.localPosition = new Vector3(0f, 0.95f, 0f);
+
+            SpriteRenderer Bar(string name, Transform p, Vector2 pos, Vector2 size, Color c, int order)
+            {
+                var g = new GameObject(name);
+                g.transform.SetParent(p, false);
+                g.transform.localPosition = pos;
+                g.transform.localScale = new Vector3(size.x / px, size.y / px, 1f);
+                var sr = g.AddComponent<SpriteRenderer>();
+                sr.sprite = unit;
+                sr.color = c;
+                sr.sortingOrder = order;
+                return sr;
+            }
+
+            Bar("Back", root.transform, Vector2.zero, new Vector2(w + border * 2f, h + border * 2f), new Color(0.07f, 0.1f, 0.18f, 0.9f), OrderMarker - 2);
+            var pivot = new GameObject("Fill").transform;
+            pivot.SetParent(root.transform, false);
+            pivot.localPosition = new Vector3(-w * 0.5f, 0f, 0f);
+            Bar("Bar", pivot, new Vector2(w * 0.5f, 0f), new Vector2(w, h), new Color(1f, 0.32f, 0.22f), OrderMarker - 1);
+            root.SetActive(false);
+            return (root, pivot);
         }
 
         private static Projectile CreateProjectilePrefab()
