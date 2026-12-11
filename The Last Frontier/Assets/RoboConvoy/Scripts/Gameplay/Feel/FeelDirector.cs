@@ -44,6 +44,35 @@ namespace RoboConvoy
         [SerializeField] private Sprite rocketSprite;
         [SerializeField] private float rocketWidth = 0.55f;
         [SerializeField] private Color boltColor = new Color(0.55f, 0.9f, 1f, 1f);
+        [SerializeField] private Material boltMaterial;
+        [SerializeField] private Sprite[] rocketExplosion = new Sprite[0];
+        [SerializeField] private float rocketExplosionWidth = 1.6f;
+        [SerializeField] private Sprite coinPop;
+        [SerializeField] private Sprite shieldCap;
+        private readonly List<(SpriteRenderer sr, Sprite[] frames, float age, float life, Vector2 rise)> _anims = new List<(SpriteRenderer, Sprite[], float, float, Vector2)>();
+
+        private void Spawn(string name, Sprite[] frames, Vector2 at, float width, float life, Vector2 rise, int order = 2300)
+        {
+            if (frames == null || frames.Length == 0 || frames[0] == null) return;
+            var sr = Renderer(name, frames[0], width, order);
+            sr.transform.position = at;
+            _anims.Add((sr, frames, 0f, life, rise));
+        }
+
+        private void UpdateAnims(float dt)
+        {
+            for (var i = _anims.Count - 1; i >= 0; i--)
+            {
+                var (sr, frames, age, life, rise) = _anims[i];
+                age += dt;
+                if (age >= life) { Destroy(sr.gameObject); _anims.RemoveAt(i); continue; }
+                var k = age / life;
+                sr.sprite = frames[Mathf.Min(frames.Length - 1, (int)(k * frames.Length))];
+                sr.transform.position += (Vector3)(rise * dt);
+                if (frames.Length == 1) { var c = sr.color; c.a = 1f - k * k; sr.color = c; sr.transform.localScale *= 1f + dt * 0.4f; }
+                _anims[i] = (sr, frames, age, life, rise);
+            }
+        }
         private static readonly Color CoinColor = new Color(1f, 0.82f, 0.2f);
         private static readonly Color ReactorDamageColor = new Color(1f, 0.25f, 0.2f);
         private static readonly Color RepairColor = new Color(0.45f, 1f, 0.5f);
@@ -179,10 +208,15 @@ namespace RoboConvoy
 
         private void OnCoins(int coins, int delta)
         {
+            if (delta > 0 && coinPop != null) Spawn("CoinPop", new[] { coinPop }, _lastKillAt + Vector2.up * 0.3f, 0.7f, 0.7f, Vector2.up * 1.2f);
             if (delta > 0) Number(_lastKillAt + Vector2.up * 0.5f, $"+{delta}", CoinColor, 0.9f);
         }
 
-        private void OnRepaired(int amount) => Number(ReactorAt, $"+{amount}", RepairColor, 1.5f);
+        private void OnRepaired(int amount)
+        {
+            Number(ReactorAt, $"+{amount}", RepairColor, 1.5f);
+            if (shieldCap != null) Spawn("Shield", new[] { shieldCap }, (Vector2)_level.Reactor.position + Vector2.up * 0.75f, 2.6f, 1.1f, Vector2.zero, 20);
+        }
 
         private void OnRocket(int target)
         {
@@ -206,7 +240,8 @@ namespace RoboConvoy
                 _bolt.numCapVertices = 2;
                 _bolt.sortingOrder = 2150;
                 var aim = _turretView.GetComponentInChildren<LineRenderer>(true);
-                if (aim != null) _bolt.sharedMaterial = aim.sharedMaterial;
+                if (boltMaterial != null) { _bolt.sharedMaterial = boltMaterial; _bolt.textureMode = LineTextureMode.Stretch; _bolt.widthMultiplier = 0.45f; }
+                else if (aim != null) _bolt.sharedMaterial = aim.sharedMaterial;
                 _bolt.startColor = _bolt.endColor = boltColor;
             }
             _boltPoints.Clear();
@@ -232,6 +267,7 @@ namespace RoboConvoy
                 if (k < 1f) { _rockets[i] = (t, from, target, age); continue; }
                 _rockets.RemoveAt(i);
                 Destroy(t.gameObject);
+                Spawn("RocketBoom", rocketExplosion, t.position, rocketExplosionWidth, 0.5f, Vector2.zero);
                 if (shake != null) shake.Add(killShake);
             }
 
@@ -327,6 +363,7 @@ namespace RoboConvoy
         {
             var dt = Time.unscaledDeltaTime;
             UpdateAbilities(Time.deltaTime);
+            UpdateAnims(Time.deltaTime);
 
             if (_charge != null)
             {
