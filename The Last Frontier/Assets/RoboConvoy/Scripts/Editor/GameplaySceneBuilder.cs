@@ -36,11 +36,22 @@ namespace RoboConvoy.Editor
             var canvas = CreateCanvas();
 
             var vignette = AddImage("DangerVignette", canvas, new Color(1f, 0f, 0f, 0f), stretch: true).GetComponent<Image>();
-            vignette.sprite = GeneratedSprite("vignette");
+            vignette.sprite = AssetDatabase.LoadAssetAtPath<Sprite>(ArtDir + "/UI/Wave2/danger_vignette.png") ?? GeneratedSprite("vignette");
             vignette.raycastTarget = false;
             var hudView = CreateHud(canvas);
-            var banner = AddRefText("Banner", canvas, "DEFEND THE REACTOR!", 82, Color.white, 20, 330, 1060, 450, new Color(0.42f, 0.1f, 0.03f), 0.32f);
+            // Banner: ribbon + text under one root that scales around the ribbon centre (y = 390 ref px).
+            var banner = AddRect("Banner", canvas, stretch: true);
+            banner.pivot = new Vector2(0.5f, 1f - 390f / RefHeight);
+            var ribbon = AddRect("Ribbon", banner, stretch: false);
+            PlaceRef(ribbon, 40, 300, 1040, 480);
+            var ribbonImage = ribbon.gameObject.AddComponent<Image>();
+            ribbonImage.sprite = AssetDatabase.LoadAssetAtPath<Sprite>(ArtDir + "/UI/Wave2/banner_ribbon.png");
+            ribbonImage.raycastTarget = false;
+            var bannerLabel = AddRefText("Text", banner, "DEFEND THE REACTOR!", 64, Color.white, 150, 335, 930, 435, new Color(0.42f, 0.1f, 0.03f), 0.3f);
+            bannerLabel.GetComponent<TextMeshProUGUI>().enableAutoSizing = true;
+            bannerLabel.GetComponent<TextMeshProUGUI>().fontSizeMax = 64;
             banner.gameObject.SetActive(false);
+            var ftue = CreateFtue(canvas);
             var pauseView = CreatePausePanel(canvas);
             var resultView = CreateResultPanel(canvas);
             var settingsView = CreateSettingsPanel(canvas); // last: drawn over pause and result
@@ -73,8 +84,15 @@ namespace RoboConvoy.Editor
                 ("shake", camera.gameObject.AddComponent<CameraShake>()),
                 ("numberPrefab", CreateFloatingNumberPrefab()),
                 ("banner", banner),
-                ("bannerText", banner.GetComponent<TextMeshProUGUI>()),
+                ("bannerText", bannerLabel.GetComponent<TextMeshProUGUI>()),
                 ("dangerVignette", vignette));
+            SetRefs(feel,
+                ("wreckStandard", AssetDatabase.LoadAssetAtPath<Sprite>(ArtDir + "/VFX/Wave2/wreck_standard.png")),
+                ("wreckWeak", AssetDatabase.LoadAssetAtPath<Sprite>(ArtDir + "/VFX/Wave2/wreck_weak.png")));
+            SetArray(feel, "scorches",
+                AssetDatabase.LoadAssetAtPath<Sprite>(ArtDir + "/VFX/Wave2/scorch_01.png"),
+                AssetDatabase.LoadAssetAtPath<Sprite>(ArtDir + "/VFX/Wave2/scorch_02.png"),
+                AssetDatabase.LoadAssetAtPath<Sprite>(ArtDir + "/VFX/Wave2/scorch_03.png"));
             sceneContext.Installers = new MonoInstaller[] { installer };
 
             var path = ScenesDir + "/" + SceneNames.Gameplay + ".unity";
@@ -254,6 +272,63 @@ namespace RoboConvoy.Editor
             return SavePrefab<ConvoyModuleView>(go, PrefabsDir + "/ConvoyModule.prefab");
         }
 
+        [MenuItem("RoboConvoy/Reset FTUE (show tutorial again)")]
+        public static void ResetFtue()
+        {
+            PlayerPrefs.DeleteKey(FtueDirector.DoneKey);
+            Debug.Log("[RoboConvoy] FTUE will show on the next Play.");
+        }
+
+        /// <summary>FTUE overlay: dim, pulsing focus ring, tapping hand and a tooltip. Logic in FtueDirector.</summary>
+        private static FtueDirector CreateFtue(RectTransform canvas)
+        {
+            var root = AddRect("Ftue", canvas, stretch: true);
+            var group = root.gameObject.AddComponent<CanvasGroup>();
+            group.blocksRaycasts = false; // never steals the hold from the turret
+            group.interactable = false;
+            var dim = AddImage("Dim", root, new Color(0.02f, 0.03f, 0.08f, 0.5f), stretch: true).GetComponent<Image>();
+            dim.raycastTarget = false;
+
+            var ring = AddRect("FocusRing", root, stretch: false);
+            ring.sizeDelta = new Vector2(240f, 240f);
+            var ringImage = ring.gameObject.AddComponent<Image>();
+            ringImage.sprite = AssetDatabase.LoadAssetAtPath<Sprite>(ArtDir + "/UI/Wave3/ftue_focus_ring.png") ?? GeneratedSprite("ring");
+            ringImage.color = new Color(1f, 0.85f, 0.25f, 0.95f);
+            ringImage.raycastTarget = false;
+
+            var tip = AddRect("Tip", root, stretch: false);
+            tip.sizeDelta = new Vector2(820f, 230f);
+            var tipImage = tip.gameObject.AddComponent<Image>();
+            var tipArt = AssetDatabase.LoadAssetAtPath<Sprite>(ArtDir + "/UI/Wave3/ftue_tooltip.png");
+            tipImage.sprite = tipArt;
+            tipImage.color = tipArt != null ? Color.white : new Color(0.08f, 0.11f, 0.22f, 0.92f);
+            tipImage.raycastTarget = false;
+            var text = AddText("Text", tip, "", 50, Color.white);
+            text.anchorMin = Vector2.zero;
+            text.anchorMax = Vector2.one;
+            text.offsetMin = new Vector2(40f, 20f);
+            text.offsetMax = new Vector2(-40f, -20f);
+            var tmp = text.GetComponent<TextMeshProUGUI>();
+            tmp.enableAutoSizing = true;
+            tmp.fontSizeMax = 50;
+            tmp.fontSizeMin = 30;
+            FontKit.Apply(tmp, new Color(0.05f, 0.07f, 0.16f), 0.22f);
+
+            var hand = AddRect("Hand", root, stretch: false);
+            hand.sizeDelta = new Vector2(200f, 250f);
+            hand.pivot = new Vector2(0.3f, 0.95f); // fingertip
+            var handImage = hand.gameObject.AddComponent<Image>();
+            handImage.sprite = AssetDatabase.LoadAssetAtPath<Sprite>(ArtDir + "/UI/Wave2/tap_hand.png");
+            handImage.raycastTarget = false;
+
+            root.gameObject.SetActive(false);
+            var director = new GameObject("FtueDirector").AddComponent<FtueDirector>();
+            director.transform.SetParent(canvas, false);
+            SetRefs(director, ("canvas", canvas), ("root", group), ("dim", dim), ("hand", hand), ("tip", tip),
+                ("tipText", tmp), ("focusRing", ring));
+            return director;
+        }
+
         private static FloatingText CreateFloatingNumberPrefab()
         {
             var go = new GameObject("FloatingNumber");
@@ -283,24 +358,31 @@ namespace RoboConvoy.Editor
             root.transform.SetParent(parent, false);
             root.transform.localPosition = new Vector3(0f, 0.95f, 0f);
 
-            SpriteRenderer Bar(string name, Transform p, Vector2 pos, Vector2 size, Color c, int order)
+            var frameSprite = AssetDatabase.LoadAssetAtPath<Sprite>(ArtDir + "/UI/Wave2/hp_bar_frame.png");
+            var fillSprite = AssetDatabase.LoadAssetAtPath<Sprite>(ArtDir + "/UI/Wave2/hp_bar_fill.png");
+
+            SpriteRenderer Bar(string name, Transform p, Vector2 pos, Vector2 size, Color c, int order, Sprite art = null)
             {
+                var s = art != null ? art : unit;
+                var sz = s != null ? (Vector2)s.bounds.size : Vector2.one;
                 var g = new GameObject(name);
                 g.transform.SetParent(p, false);
                 g.transform.localPosition = pos;
-                g.transform.localScale = new Vector3(size.x / px, size.y / px, 1f);
+                g.transform.localScale = new Vector3(size.x / sz.x, size.y / sz.y, 1f);
                 var sr = g.AddComponent<SpriteRenderer>();
-                sr.sprite = unit;
+                sr.sprite = s;
                 sr.color = c;
                 sr.sortingOrder = order;
                 return sr;
             }
 
-            Bar("Back", root.transform, Vector2.zero, new Vector2(w + border * 2f, h + border * 2f), new Color(0.07f, 0.1f, 0.18f, 0.9f), OrderMarker - 2);
+            // dark trough, fill, then the (hollow) frame on top
+            Bar("Back", root.transform, Vector2.zero, new Vector2(w + border * 2f, h + border * 2f) * 0.94f, new Color(0.07f, 0.1f, 0.18f, 0.9f), OrderMarker - 3);
+            if (frameSprite != null) Bar("Frame", root.transform, Vector2.zero, new Vector2(w + border * 2f, h + border * 2f), Color.white, OrderMarker - 1, frameSprite);
             var pivot = new GameObject("Fill").transform;
             pivot.SetParent(root.transform, false);
             pivot.localPosition = new Vector3(-w * 0.5f, 0f, 0f);
-            Bar("Bar", pivot, new Vector2(w * 0.5f, 0f), new Vector2(w, h), new Color(1f, 0.32f, 0.22f), OrderMarker - 1);
+            Bar("Bar", pivot, new Vector2(w * 0.5f, 0f), new Vector2(w, h), fillSprite != null ? Color.white : new Color(1f, 0.32f, 0.22f), OrderMarker - 2, fillSprite);
             root.SetActive(false);
             return (root, pivot);
         }
@@ -366,12 +448,15 @@ namespace RoboConvoy.Editor
         private static VfxBurst CreateExplosionVfx()
         {
             var go = new GameObject("Vfx_Explosion");
+            var smoke = Flipbook(go.transform, "Smoke", "Wave2/smoke", 8, 260f, 12f);
+            smoke.transform.localPosition = new Vector3(0f, 0.25f, 0f);
+            smoke.GetComponent<SpriteRenderer>().sortingOrder = OrderVfx - 1;
             var boom = Flipbook(go.transform, "Explosion", "explosion", 8, 230f, 16f);
-            var debrisA = Particles(go.transform, "DebrisA", ParticleMaterial("Vfx_DebrisA", ArtDir + "/Convoy/Debris/debris_00.png"),
+            var debrisA = Particles(go.transform, "DebrisA", ParticleMaterial("Vfx_DebrisA", ArtDir + "/VFX/Wave2/debris_01.png"),
                 4, 0.5f, 0.8f, 3f, 6f, 0.25f, 0.4f, Color.white, Color.white, 6f);
-            var debrisB = Particles(go.transform, "DebrisB", ParticleMaterial("Vfx_DebrisB", ArtDir + "/Convoy/Debris/debris_06.png"),
+            var debrisB = Particles(go.transform, "DebrisB", ParticleMaterial("Vfx_DebrisB", ArtDir + "/VFX/Wave2/debris_03.png"),
                 4, 0.5f, 0.8f, 3f, 6f, 0.2f, 0.35f, Color.white, Color.white, 6f);
-            return SaveBurst(go, "Vfx_Explosion", new[] { debrisA, debrisB }, boom);
+            return SaveBurst(go, "Vfx_Explosion", new[] { debrisA, debrisB }, boom, smoke);
         }
 
         private static VfxBurst CreateMuzzleVfx()
@@ -392,7 +477,7 @@ namespace RoboConvoy.Editor
             sr.enabled = false;
             var frames = new Sprite[count];
             for (var i = 0; i < count; i++)
-                frames[i] = AssetDatabase.LoadAssetAtPath<Sprite>($"{ArtDir}/VFX/Gen/{prefix}_{i:00}.png");
+                frames[i] = AssetDatabase.LoadAssetAtPath<Sprite>($"{ArtDir}/VFX/{(prefix.Contains("/") ? prefix : "Gen/" + prefix)}_{i:00}.png");
             sr.sprite = frames[0];
             if (frames[0] != null) go.transform.localScale = Vector3.one * (widthPx / PixelsPerUnit / frames[0].bounds.size.x);
             var fb = go.AddComponent<SpriteFlipbook>();
@@ -434,6 +519,20 @@ namespace RoboConvoy.Editor
                 zaps[i] = line;
             }
 
+            var arcs = new Object[VfxPulse.MaxTargets];
+            for (var i = 0; i < arcs.Length; i++)
+            {
+                var arcGo = new GameObject("Arc" + i);
+                arcGo.transform.SetParent(go.transform, false);
+                var arc = arcGo.AddComponent<SpriteRenderer>();
+                arc.sortingOrder = OrderVfx + 7;
+                arc.enabled = false;
+                arcs[i] = arc;
+            }
+            var arcFrames = new Object[8];
+            for (var i = 0; i < arcFrames.Length; i++)
+                arcFrames[i] = AssetDatabase.LoadAssetAtPath<Sprite>($"{ArtDir}/VFX/Wave2/chain_arc_{i:00}.png");
+
             var pulse = go.AddComponent<VfxPulse>();
             var so = new SerializedObject(pulse);
             so.FindProperty("ring").objectReferenceValue = ring;
@@ -446,7 +545,10 @@ namespace RoboConvoy.Editor
             var zapProp = so.FindProperty("zaps");
             zapProp.arraySize = zaps.Length;
             for (var i = 0; i < zaps.Length; i++) zapProp.GetArrayElementAtIndex(i).objectReferenceValue = zaps[i];
+            so.FindProperty("arcThickness").floatValue = 0.9f;
             so.ApplyModifiedPropertiesWithoutUndo();
+            SetArray(pulse, "arcs", arcs);
+            SetArray(pulse, "arcFrames", arcFrames);
             return SavePrefab<VfxPulse>(go, VfxPrefabsDir + "/Vfx_WeakPulse.prefab");
         }
 

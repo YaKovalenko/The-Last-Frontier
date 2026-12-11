@@ -18,6 +18,14 @@ namespace RoboConvoy
         [SerializeField] private TMP_Text bannerText;
         [SerializeField] private Image dangerVignette;
 
+        [Header("Leftovers")]
+        [SerializeField] private Sprite[] scorches = new Sprite[0];
+        [SerializeField] private Sprite wreckStandard;
+        [SerializeField] private Sprite wreckWeak;
+        [SerializeField] private float wreckWidth = 1.35f;
+        [SerializeField] private float scorchWidth = 1.7f;
+        [SerializeField] private int scorchOrder = 3;
+
         [Header("Tuning")]
         [SerializeField] private float killShake = 0.35f;
         [SerializeField] private float chainShake = 0.8f;
@@ -76,11 +84,33 @@ namespace RoboConvoy
             _kills++;
             if (shake != null) shake.Add(m.Kind == ModuleKind.WeakPoint ? chainShake : killShake);
             if (m.Kind == ModuleKind.WeakPoint) HitStop();
+            Leftovers(At(m.Index), m.Kind);
             if (_session.Destroyed == _session.Total) ShowBanner("CONVOY DESTROYED!");
             else if (_kills >= 2 && cause == DamageCause.Splash) Number(At(m.Index), "KO!", KillColor, 1.6f);
         }
 
         private void OnChain(ConvoyModule source, int hits) => ShowBanner(hits > 1 ? $"CHAIN REACTION x{hits}!" : "CHAIN REACTION!");
+
+        /// <summary>Scorch on the road and a smoking wreck stay where a robot died.</summary>
+        private void Leftovers(Vector2 at, ModuleKind kind)
+        {
+            if (scorches.Length > 0)
+                Decal("Scorch", scorches[Random.Range(0, scorches.Length)], at + Vector2.down * 0.2f, scorchWidth, scorchOrder,
+                    Random.Range(0f, 360f));
+            var wreck = kind == ModuleKind.WeakPoint && wreckWeak != null ? wreckWeak : wreckStandard;
+            if (wreck != null) Decal("Wreck", wreck, at, wreckWidth, 1000 - Mathf.RoundToInt(at.y * 20f) - 5, 0f);
+        }
+
+        private void Decal(string name, Sprite sprite, Vector2 at, float width, int order, float angle)
+        {
+            var go = new GameObject(name);
+            go.transform.SetParent(transform, false);
+            go.transform.SetPositionAndRotation(at, Quaternion.Euler(0f, 0f, angle));
+            go.transform.localScale = Vector3.one * (width / sprite.bounds.size.x);
+            var sr = go.AddComponent<SpriteRenderer>();
+            sr.sprite = sprite;
+            sr.sortingOrder = order;
+        }
 
         private void HitStop()
         {
@@ -140,7 +170,7 @@ namespace RoboConvoy
                 var progress = _motion.PathLength > 0f ? lead / _motion.PathLength : 0f;
                 var danger = _session.State == GameState.Playing ? Mathf.InverseLerp(dangerFrom, 1f, progress) : 0f;
                 var pulse = 0.55f + 0.45f * Mathf.Sin(Time.unscaledTime * (4f + danger * 6f));
-                dangerVignette.color = new Color(1f, 0.05f, 0.05f, danger * 0.55f * pulse);
+                dangerVignette.color = new Color(1f, 1f, 1f, danger * 0.85f * pulse);
             }
         }
     }

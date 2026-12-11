@@ -19,6 +19,11 @@ namespace RoboConvoy
         [SerializeField] private float endScale = 4f;
         [SerializeField] private int zapSegments = 7;
         [SerializeField] private float zapJitter = 0.18f;
+        [Tooltip("Optional sprite arcs (stretched between source and target); when set, line zaps are hidden.")]
+        [SerializeField] private SpriteRenderer[] arcs = new SpriteRenderer[0];
+        [SerializeField] private Sprite[] arcFrames = new Sprite[0];
+        [SerializeField] private float arcThickness = 1f;
+        [SerializeField] private float arcFps = 24f;
 
         private float _age;
         private Color _ringColor;
@@ -43,7 +48,24 @@ namespace RoboConvoy
                 zaps[i].enabled = has;
                 if (has) BuildZap(zaps[i], args.Source, i == 0 ? args.TargetA : args.TargetB);
             }
+            for (var i = 0; i < arcs.Length; i++)
+            {
+                var has = i < args.TargetCount && arcFrames.Length > 0;
+                arcs[i].enabled = has;
+                if (has) PlaceArc(arcs[i], args.Source, i == 0 ? args.TargetA : args.TargetB);
+            }
+            if (arcs.Length > 0 && arcFrames.Length > 0) foreach (var z in zaps) z.enabled = false;
             Apply(0f);
+        }
+
+        private void PlaceArc(SpriteRenderer arc, Vector2 from, Vector2 to)
+        {
+            var d = to - from;
+            arc.sprite = arcFrames[0];
+            var size = arcFrames[0].bounds.size;
+            arc.transform.position = (from + to) * 0.5f;
+            arc.transform.rotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(d.y, d.x) * Mathf.Rad2Deg);
+            arc.transform.localScale = new Vector3(d.magnitude / size.x, arcThickness / size.y, 1f);
         }
 
         private void BuildZap(LineRenderer line, Vector2 from, Vector2 to)
@@ -76,6 +98,16 @@ namespace RoboConvoy
             var z = _zapColor;
             z.a *= 1f - t;
             foreach (var zap in zaps) zap.startColor = zap.endColor = z;
+            if (arcFrames.Length == 0) return;
+            var frame = arcFrames[(int)(_age * arcFps) % arcFrames.Length];
+            var ac = Color.white;
+            ac.a = t < 0.7f ? 1f : 1f - (t - 0.7f) / 0.3f;
+            foreach (var arc in arcs)
+            {
+                if (!arc.enabled) continue;
+                arc.sprite = frame;
+                arc.color = ac;
+            }
         }
 
         public readonly struct PulseArgs
