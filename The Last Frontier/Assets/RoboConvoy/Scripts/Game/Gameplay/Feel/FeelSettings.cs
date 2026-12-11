@@ -41,7 +41,6 @@ namespace RoboConvoy
         [SerializeField] private Sprite[] rocketExplosion = new Sprite[0];
         [SerializeField] private float rocketExplosionWidth = 1.6f;
         [SerializeField] private Sprite coinPop;
-        [SerializeField] private Sprite shieldCap;
 
         public Transform Root => transform;
         public CameraShake Shake => shake;
@@ -71,6 +70,5 @@ namespace RoboConvoy
         public Sprite[] RocketExplosion => rocketExplosion;
         public float RocketExplosionWidth => rocketExplosionWidth;
         public Sprite CoinPop => coinPop;
-        public Sprite ShieldCap => shieldCap;
     }
 }

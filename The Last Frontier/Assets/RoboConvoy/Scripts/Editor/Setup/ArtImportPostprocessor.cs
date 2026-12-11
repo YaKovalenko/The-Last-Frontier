@@ -33,18 +33,28 @@ namespace RoboConvoy.Editor
         {
             if (!assetPath.StartsWith(ArtRoot)) return;
             var importer = (TextureImporter)assetImporter;
+            ConfigureSprite(importer);
+            ApplyBorders(importer);
+            importer.textureCompression = assetPath.Contains("/UI/Wave4/") || assetPath.Contains("/Branding/")
+                ? TextureImporterCompression.CompressedHQ
+                : TextureImporterCompression.Compressed;
+        }
+
+        private void ConfigureSprite(TextureImporter importer)
+        {
             importer.textureType = TextureImporterType.Sprite;
             importer.spriteImportMode = SpriteImportMode.Single;
             importer.alphaIsTransparency = true;
             importer.mipmapEnabled = false;
             importer.spritePixelsPerUnit = 256;
             importer.wrapMode = System.IO.Path.GetFileName(assetPath).StartsWith("road_tile") ? TextureWrapMode.Repeat : TextureWrapMode.Clamp;
+        }
+
+        private void ApplyBorders(TextureImporter importer)
+        {
             var name = System.IO.Path.GetFileNameWithoutExtension(assetPath);
             if (assetPath.Contains("/UI/Wave4/") && UiKitBorders.TryGetValue(name, out var b)) importer.spriteBorder = new Vector4(b, b, b, b);
             if (assetPath.EndsWith("ftue_tooltip.png")) importer.spriteBorder = new Vector4(40f, 40f, 40f, 40f);
-            importer.textureCompression = assetPath.Contains("/UI/Wave4/") || assetPath.Contains("/Branding/")
-                ? TextureImporterCompression.CompressedHQ
-                : TextureImporterCompression.Compressed;
         }
     }
 }

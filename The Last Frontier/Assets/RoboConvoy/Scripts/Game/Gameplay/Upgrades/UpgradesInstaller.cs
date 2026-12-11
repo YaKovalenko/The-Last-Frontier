@@ -13,7 +13,6 @@ namespace RoboConvoy
             Container.Bind<AbilityTargets>().AsSingle();
             Container.BindInterfacesAndSelfTo<RocketAbility>().AsSingle();
             Container.BindInterfacesAndSelfTo<TeslaAbility>().AsSingle();
-            Container.BindInterfacesAndSelfTo<ReactorRepair>().AsSingle().NonLazy();
             Container.BindInterfacesAndSelfTo<UpgradeBarPresenter>().AsSingle();
         }
     }

@@ -18,8 +18,6 @@ namespace RoboConvoy
         [SerializeField] private Sprite dotEmpty;
         [SerializeField] private GameObject waveSkull;
         [SerializeField] private TMP_Text coinsLabel;
-        [SerializeField] private Image reactorFill;
-        [SerializeField] private TMP_Text reactorLabel;
 
         public Button Pause => pause;
         public Button Settings => settings;
@@ -64,7 +62,7 @@ namespace RoboConvoy
             if (waveSkull != null) waveSkull.transform.localScale = Vector3.one * (index == count - 1 ? 1.15f : 1f);
         }
 
-        private float _coinPunch, _reactorTarget = 1f, _reactorShake;
+        private float _coinPunch;
 
         public void SetCoins(int coins, bool punch)
         {
@@ -73,34 +71,13 @@ namespace RoboConvoy
             if (punch) _coinPunch = 1f;
         }
 
-        public void SetReactor(int hp, int max, bool hit)
-        {
-            if (reactorLabel != null) reactorLabel.text = $"{hp} / {max}";
-            _reactorTarget = max > 0 ? hp / (float)max : 0f;
-            if (hit) _reactorShake = 1f;
-        }
-
-        private void LateUpdate()
-        {
-            var dt = Time.unscaledDeltaTime;
-            if (reactorFill != null) reactorFill.fillAmount = Mathf.MoveTowards(reactorFill.fillAmount, _reactorTarget, dt * 1.5f);
-            AnimateCoins(dt);
-            AnimateReactorShake(dt);
-        }
+        private void LateUpdate() => AnimateCoins(Time.unscaledDeltaTime);
 
         private void AnimateCoins(float dt)
         {
             if (coinsLabel == null || _coinPunch <= 0f) return;
             _coinPunch = Mathf.Max(0f, _coinPunch - dt * 5f);
             coinsLabel.transform.localScale = Vector3.one * (1f + Mathf.Sin(_coinPunch * Mathf.PI) * 0.3f);
-        }
-
-        private void AnimateReactorShake(float dt)
-        {
-            if (reactorLabel == null || _reactorShake <= 0f) return;
-            _reactorShake = Mathf.Max(0f, _reactorShake - dt * 3f);
-            var p = reactorLabel.transform.parent;
-            if (p != null) p.localRotation = Quaternion.Euler(0f, 0f, Mathf.Sin(Time.unscaledTime * 60f) * 3f * _reactorShake);
         }
 
         public void SetHintVisible(bool visible) { if (hint != null) hint.SetActive(visible); }

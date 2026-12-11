@@ -1,4 +1,4 @@
 namespace RoboConvoy
 {
-    public enum UpgradeKind { Cannon, Rocket, Tesla, Repair }
+    public enum UpgradeKind { Cannon, Rocket, Tesla }
 }

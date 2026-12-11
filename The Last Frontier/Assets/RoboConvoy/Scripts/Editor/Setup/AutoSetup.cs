@@ -27,17 +27,16 @@ namespace RoboConvoy.Editor
         private static void Run()
         {
             if (EditorApplication.isPlayingOrWillChangePlaymode) return;
-            if (ProjectSetupTool.IsUpToDate()) { ResumePlay(); return; }
-
-            if (TMP_Settings.defaultFontAsset == null && !Directory.Exists("Assets/TextMesh Pro"))
-            {
-                AssetDatabase.importPackageCompleted += OnImported;
-                TMP_PackageResourceImporter.ImportResources(true, false, false);
-                return;
-            }
-
-            ProjectSetupTool.Generate();
+            if (!ProjectSetupTool.IsUpToDate() && !ImportTmpIfMissing()) ProjectSetupTool.Generate();
             ResumePlay();
+        }
+
+        private static bool ImportTmpIfMissing()
+        {
+            if (TMP_Settings.defaultFontAsset != null || Directory.Exists("Assets/TextMesh Pro")) return false;
+            AssetDatabase.importPackageCompleted += OnImported;
+            TMP_PackageResourceImporter.ImportResources(true, false, false);
+            return true;
         }
 
         private static void ResumePlay()

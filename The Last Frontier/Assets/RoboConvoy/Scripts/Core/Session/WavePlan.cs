@@ -8,15 +8,13 @@ namespace RoboConvoy
         public float HpGrowth { get; }
         public float SpeedGrowth { get; }
         public float Gap { get; }
-        public int ReactorDamagePerModule { get; }
 
-        public WavePlan(int count, float hpGrowth, float speedGrowth, float gap, int reactorDamagePerModule)
+        public WavePlan(int count, float hpGrowth, float speedGrowth, float gap)
         {
             Count = Math.Max(1, count);
             HpGrowth = Math.Max(0f, hpGrowth);
             SpeedGrowth = Math.Max(0f, speedGrowth);
             Gap = Math.Max(0f, gap);
-            ReactorDamagePerModule = Math.Max(1, reactorDamagePerModule);
         }
 
         public float HpMultiplier(int wave) => 1f + HpGrowth * wave;

@@ -44,7 +44,7 @@ namespace RoboConvoy
             foreach (var card in _cards)
             {
                 var k = card.Kind;
-                card.Set(_service.Level(k), _service.Cost(k), _service.CanBuy(k), _service.IsMaxed(k), k == UpgradeKind.Repair);
+                card.Set(_service.Level(k), _service.Cost(k), _service.CanBuy(k), _service.IsMaxed(k));
             }
         }
     }

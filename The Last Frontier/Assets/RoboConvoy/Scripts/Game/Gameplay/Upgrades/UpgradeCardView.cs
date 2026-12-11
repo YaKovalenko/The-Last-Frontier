@@ -19,10 +19,10 @@ namespace RoboConvoy
         public UpgradeKind Kind => kind;
         public Button Button => button;
 
-        public void Set(int level, int cost, bool canBuy, bool maxed, bool repeatable)
+        public void Set(int level, int cost, bool canBuy, bool maxed)
         {
-            if (levelLabel != null) levelLabel.text = repeatable ? "" : level > 0 ? $"Lv.{level}" : "";
-            if (costLabel != null) costLabel.text = maxed ? (repeatable ? "FULL" : "MAX") : cost.ToString();
+            if (levelLabel != null) levelLabel.text = level > 0 ? $"Lv.{level}" : "";
+            if (costLabel != null) costLabel.text = maxed ? "MAX" : cost.ToString();
             if (frame != null && frameDisabled != null) frame.sprite = canBuy || maxed ? frameNormal : frameDisabled;
             if (group != null) group.alpha = canBuy || maxed ? 1f : 0.8f;
             button.interactable = canBuy;

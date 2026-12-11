@@ -66,7 +66,6 @@ namespace RoboConvoy
             Container.Bind<Convoy>().FromMethod(_ => new Convoy(config.Modules, config.HpFor)).AsSingle();
             Container.Bind<DamageResolver>()
                 .FromMethod(ctx => new DamageResolver(ctx.Container.Resolve<Convoy>(), config.SplashDamage)).AsSingle();
-            Container.BindInstance(new Reactor(config.ReactorHp));
             Container.BindInstance(config.Waves);
             Container.BindInstance(new Wallet(config.StartCoins));
             Container.BindInterfacesAndSelfTo<GameSession>().AsSingle();

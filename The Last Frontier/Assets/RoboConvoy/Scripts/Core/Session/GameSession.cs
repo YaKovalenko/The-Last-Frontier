@@ -7,7 +7,6 @@ namespace RoboConvoy
     {
         private readonly Convoy _convoy;
         private readonly DamageResolver _damage;
-        private readonly Reactor _reactor;
         private readonly WavePlan _waves;
         private readonly ConvoyMotion _motion;
         private readonly int[] _baseHp;
@@ -24,7 +23,6 @@ namespace RoboConvoy
         public bool BetweenWaves => _gapLeft >= 0f;
         public int Destroyed => _killedBefore + _convoy.KilledCount;
         public int Total => _convoy.Total * WaveCount;
-        public Reactor Reactor => _reactor;
 
         public event Action<GameState> StateChanged;
         public event Action<int, int> ProgressChanged;
@@ -33,11 +31,10 @@ namespace RoboConvoy
         public event Action<int> WaveCleared;
         public event Action<int> WaveStarted;
 
-        public GameSession(Convoy convoy, DamageResolver damage, Reactor reactor = null, WavePlan waves = null, ConvoyMotion motion = null)
+        public GameSession(Convoy convoy, DamageResolver damage, WavePlan waves = null, ConvoyMotion motion = null)
         {
             _convoy = convoy;
             _damage = damage;
-            _reactor = reactor;
             _waves = waves;
             _motion = motion;
             _baseHp = new int[convoy.Total];
@@ -77,26 +74,26 @@ namespace RoboConvoy
             var breached = State == GameState.Playing && ResolveEscapes();
             _reachedThisTick.Clear();
             if (State != GameState.Playing) return;
-            if (breached || (_reactor != null && _reactor.IsDestroyed)) { TryFinish(Outcome.Defeat); return; }
+            if (breached) { TryFinish(Outcome.Defeat); return; }
             if (_convoy.AliveCount == 0 && !BetweenWaves) CompleteWave();
         }
 
         private bool ResolveEscapes()
         {
+            var breached = false;
             foreach (var i in _reachedThisTick)
             {
                 if (!_convoy[i].IsAlive) continue;
-                if (_reactor == null) return true;
                 Escape(i);
+                breached = true;
             }
-            return false;
+            return breached;
         }
 
         private void Escape(int index)
         {
             var module = _convoy[index];
             _convoy.Escape(index);
-            _reactor.Damage(_waves?.ReactorDamagePerModule ?? _reactor.MaxHp);
             ModuleEscaped?.Invoke(module);
         }
 

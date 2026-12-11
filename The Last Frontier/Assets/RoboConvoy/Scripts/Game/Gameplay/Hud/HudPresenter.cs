@@ -10,17 +10,15 @@ namespace RoboConvoy
         private readonly TurretController _turret;
         private readonly LevelConfig _config;
         private readonly Wallet _wallet;
-        private readonly Reactor _reactor;
 
         public HudPresenter(HudView view, GameSession session, TurretController turret, LevelConfig config,
-            Wallet wallet = null, Reactor reactor = null)
+            Wallet wallet = null)
         {
             _view = view;
             _session = session;
             _turret = turret;
             _config = config;
             _wallet = wallet;
-            _reactor = reactor;
         }
 
         public void Initialize()
@@ -34,7 +32,6 @@ namespace RoboConvoy
             _session.Finished += OnFinished;
             _turret.Fired += OnFirstShot;
             if (_wallet != null) { _view.SetCoins(_wallet.Coins, false); _wallet.Changed += OnCoins; }
-            if (_reactor != null) { _view.SetReactor(_reactor.Hp, _reactor.MaxHp, false); _reactor.Changed += OnReactor; }
         }
 
         public void Dispose()
@@ -44,12 +41,10 @@ namespace RoboConvoy
             _session.Finished -= OnFinished;
             _turret.Fired -= OnFirstShot;
             if (_wallet != null) _wallet.Changed -= OnCoins;
-            if (_reactor != null) _reactor.Changed -= OnReactor;
         }
 
         private void OnWave(int index) => _view.SetWave(index, _session.WaveCount);
         private void OnCoins(int coins, int delta) => _view.SetCoins(coins, delta > 0);
-        private void OnReactor(int hp, int max, int delta) => _view.SetReactor(hp, max, delta < 0);
 
         private void OnFirstShot()
         {

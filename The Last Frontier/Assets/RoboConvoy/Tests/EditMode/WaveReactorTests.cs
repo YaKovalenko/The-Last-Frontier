@@ -6,7 +6,6 @@ namespace RoboConvoy.Tests
     {
         private Convoy _convoy;
         private DamageResolver _resolver;
-        private Reactor _reactor;
         private ConvoyMotion _motion;
         private GameSession _session;
 
@@ -17,9 +16,8 @@ namespace RoboConvoy.Tests
             kinds[3] = ModuleKind.WeakPoint;
             _convoy = new Convoy(kinds, k => k == ModuleKind.WeakPoint ? 80 : 100);
             _resolver = new DamageResolver(_convoy, 60);
-            _reactor = new Reactor(1000);
             _motion = new ConvoyMotion(10f, 1f, 1f);
-            _session = new GameSession(_convoy, _resolver, _reactor, new WavePlan(3, 0.5f, 0.1f, 1f, 250), _motion);
+            _session = new GameSession(_convoy, _resolver, new WavePlan(3, 0.5f, 0.1f, 1f), _motion);
             _session.Begin();
         }
 
@@ -29,22 +27,23 @@ namespace RoboConvoy.Tests
         private void KillAll() { for (var i = 0; i < 8; i++) _resolver.ApplyHit(i, 10000); }
 
         [Test]
-        public void ArrivingModule_DamagesReactorAndLeaves_NoDefeat()
+        public void AnyModuleReachingReactor_DefeatImmediately()
         {
+            ConvoyModule escaped = null;
+            _session.ModuleEscaped += m => escaped = m;
             _session.ReportReachedReactor(0);
             _session.ResolveTick();
-            Assert.AreEqual(750, _reactor.Hp);
-            Assert.IsFalse(_convoy[0].IsAlive);
-            Assert.IsTrue(_convoy[0].Escaped);
-            Assert.AreEqual(GameState.Playing, _session.State);
+            Assert.AreEqual(GameState.Defeat, _session.State);
+            Assert.AreSame(_convoy[0], escaped);
         }
 
         [Test]
-        public void ReactorAtZero_Defeat()
+        public void DestroyedModuleReportedAtReactor_NoDefeat()
         {
-            for (var i = 0; i < 4; i++) _session.ReportReachedReactor(i);
+            _resolver.ApplyHit(0, 10000);
+            _session.ReportReachedReactor(0);
             _session.ResolveTick();
-            Assert.AreEqual(GameState.Defeat, _session.State);
+            Assert.AreEqual(GameState.Playing, _session.State);
         }
 
         [Test]
@@ -84,12 +83,5 @@ namespace RoboConvoy.Tests
             Assert.AreEqual(0, w.Coins);
         }
 
-        [Test]
-        public void Reactor_RepairCapsAtMax()
-        {
-            _reactor.Damage(300);
-            _reactor.Repair(1000);
-            Assert.AreEqual(1000, _reactor.Hp);
-        }
     }
 }
