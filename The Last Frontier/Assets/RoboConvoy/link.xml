@@ -1,0 +1,11 @@
+<linker>
+  <assembly fullname="Zenject" preserve="all" />
+  <assembly fullname="Zenject-usage" preserve="all" />
+  <assembly fullname="RoboConvoy" preserve="all" />
+  <assembly fullname="RoboConvoy.Core" preserve="all" />
+  <assembly fullname="RoboConvoy.Settings" preserve="all" />
+  <assembly fullname="RoboConvoy.Audio" preserve="all" />
+  <assembly fullname="RoboConvoy.Haptics" preserve="all" />
+  <assembly fullname="RoboConvoy.UI.Animation" preserve="all" />
+  <assembly fullname="RoboConvoy.DirectionalSprites" preserve="all" />
+</linker>
