@@ -82,7 +82,7 @@ namespace RoboConvoy.Editor
         }
 
         /// <summary>Bump when the generated scenes/prefabs change so open projects regenerate automatically.</summary>
-        public const int GeneratorVersion = 16;
+        public const int GeneratorVersion = 18;
         private const string VersionStampPath = "ProjectSettings/RoboConvoyGenerator.txt";
 
         public static bool IsUpToDate() =>
@@ -111,6 +111,28 @@ namespace RoboConvoy.Editor
             return path;
         }
 
+        private const string AudioDir = "Assets/RoboConvoy/Audio";
+
+        /// <summary>Collects every clip under Audio/ into one library asset (rebuilt each generation).</summary>
+        private static AudioLibrary CreateAudioLibrary()
+        {
+            var path = AudioDir + "/AudioLibrary.asset";
+            var lib = AssetDatabase.LoadAssetAtPath<AudioLibrary>(path);
+            if (lib == null)
+            {
+                lib = ScriptableObject.CreateInstance<AudioLibrary>();
+                AssetDatabase.CreateAsset(lib, path);
+            }
+            var guids = AssetDatabase.FindAssets("t:AudioClip", new[] { AudioDir });
+            var so = new SerializedObject(lib);
+            var arr = so.FindProperty("clips");
+            arr.arraySize = guids.Length;
+            for (var i = 0; i < guids.Length; i++)
+                arr.GetArrayElementAtIndex(i).objectReferenceValue = AssetDatabase.LoadAssetAtPath<AudioClip>(AssetDatabase.GUIDToAssetPath(guids[i]));
+            so.ApplyModifiedPropertiesWithoutUndo();
+            return lib;
+        }
+
         private static void CreateProjectContext()
         {
             var go = new GameObject("ProjectContext");
@@ -120,6 +142,7 @@ namespace RoboConvoy.Editor
 
             var so = new SerializedObject(installer);
             so.FindProperty("bootstrap").objectReferenceValue = bootstrap;
+            so.FindProperty("audioLibrary").objectReferenceValue = CreateAudioLibrary();
             so.ApplyModifiedPropertiesWithoutUndo();
 
             context.Installers = new MonoInstaller[] { installer };
@@ -131,6 +154,7 @@ namespace RoboConvoy.Editor
         private static string CreateMainMenuScene()
         {
             var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+            new GameObject("Music").AddComponent<MusicCue>();
             CreateCamera();
             CreateEventSystem();
             var canvas = CreateCanvas();

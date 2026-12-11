@@ -39,6 +39,7 @@ namespace RoboConvoy.Editor
             vignette.sprite = AssetDatabase.LoadAssetAtPath<Sprite>(ArtDir + "/UI/Wave2/danger_vignette.png") ?? GeneratedSprite("vignette");
             vignette.raycastTarget = false;
             var hudView = CreateHud(canvas);
+            var upgradeCards = CreateUpgradeBar(canvas);
             // Banner: ribbon + text under one root that scales around the ribbon centre (y = 390 ref px).
             var banner = AddRect("Banner", canvas, stretch: true);
             banner.pivot = new Vector2(0.5f, 1f - 390f / RefHeight);
@@ -79,6 +80,7 @@ namespace RoboConvoy.Editor
                 ("muzzleVfx", CreateMuzzleVfx()),
                 ("pulseVfx", CreatePulseVfx()),
                 ("vfxRoot", vfxRoot));
+            SetArray(installer, "upgradeCards", upgradeCards);
             var feel = new GameObject("Feel").AddComponent<FeelDirector>();
             SetRefs(feel,
                 ("shake", camera.gameObject.AddComponent<CameraShake>()),
@@ -88,7 +90,8 @@ namespace RoboConvoy.Editor
                 ("dangerVignette", vignette));
             SetRefs(feel,
                 ("wreckStandard", AssetDatabase.LoadAssetAtPath<Sprite>(ArtDir + "/VFX/Wave2/wreck_standard.png")),
-                ("wreckWeak", AssetDatabase.LoadAssetAtPath<Sprite>(ArtDir + "/VFX/Wave2/wreck_weak.png")));
+                ("wreckWeak", AssetDatabase.LoadAssetAtPath<Sprite>(ArtDir + "/VFX/Wave2/wreck_weak.png")),
+                ("rocketSprite", AssetDatabase.LoadAssetAtPath<Sprite>(ArtDir + "/VFX/Projectile/projectile_00.png")));
             Sprite[] Frames(string prefix, int n)
             {
                 var r = new Sprite[n];
@@ -115,29 +118,103 @@ namespace RoboConvoy.Editor
         {
             var hud = AddRect("Hud", canvas, stretch: true);
 
-            var settings = AddPicButton("SettingsButton", hud, "btn_settings.png", 18, 18, 138, 132);
-            var pause = AddPicButton("PauseButton", hud, "btn_pause.png", 942, 18, 1062, 132);
+            // Layout of the HUD mock-up: pause | WAVE n/N · kills track · coins | settings, reactor HP under it.
+            var pause = AddPicButton("PauseButton", hud, "btn_pause.png", 14, 18, 134, 132);
+            var settings = AddPicButton("SettingsButton", hud, "btn_settings.png", 946, 18, 1066, 132);
 
-            AddPic("ProgressFrame", hud, "progress_track.png", 150, 32, 930, 118);
-            var fill = AddPic("ProgressFill", hud, "progress_fill.png", 232, 50, 912, 100);
+            AddPic("TopBar", hud, "panel_hud_level.png", 146, 24, 934, 126);
+            var wave = AddRefText("WaveLabel", hud, "WAVE 1/3", 46, Cream, 172, 46, 390, 106, Ink, 0.28f);
+            AddPic("ProgressFrame", hud, "progress_track.png", 398, 56, 690, 96);
+            var fill = AddPic("ProgressFill", hud, "progress_fill.png", 408, 62, 680, 90);
             var fillImage = fill.GetComponent<Image>();
             fillImage.type = Image.Type.Filled;
             fillImage.preserveAspect = false;
             fillImage.fillMethod = Image.FillMethod.Horizontal;
             fillImage.fillAmount = 0f;
-            AddPic("Robot", hud, "btn_robot.png", 132, 14, 252, 136);
-            var progress = AddRefText("ProgressLabel", hud, "0 / 8", 60, Cream, 690, 40, 900, 112, Ink, 0.3f);
-            AddPic("LevelPlate", hud, "panel_hud_level.png", 400, 128, 680, 194);
-            var level = AddRefText("LevelLabel", hud, "LEVEL 1", 46, Cream, 420, 134, 660, 188, Ink, 0.25f);
+            AddArt("Skull", hud, "/UI/Wave4/icon_destroyed.png", 672, 40, 736, 112);
+            var progress = AddRefText("ProgressLabel", hud, "0 / 8", 30, Cream, 470, 60, 620, 94, Ink, 0.3f);
+            AddArt("Coin", hud, "/UI/Wave4/icon_coin.png", 750, 44, 812, 106);
+            var coins = AddRefText("CoinsLabel", hud, "100", 50, Cream, 818, 44, 922, 108, Ink, 0.3f);
+            coins.GetComponent<TextMeshProUGUI>().alignment = TextAlignmentOptions.Left;
+
+            var reactorBar = AddPic("ReactorBar", hud, "panel_hud_level.png", 300, 136, 790, 204);
+            var reactorTrack = AddImage("ReactorTrack", hud, new Color(0.05f, 0.06f, 0.1f, 1f), stretch: false);
+            PlaceRef(reactorTrack, 360, 152, 770, 188);
+            var reactorFill = AddImage("ReactorFill", hud, new Color(0.35f, 0.85f, 0.25f), stretch: false);
+            PlaceRef(reactorFill, 360, 152, 770, 188);
+            var rf = reactorFill.GetComponent<Image>();
+            rf.sprite = AssetDatabase.LoadAssetAtPath<Sprite>(ArtDir + "/Generated/white.png");
+            rf.type = Image.Type.Filled;
+            rf.fillMethod = Image.FillMethod.Horizontal;
+            rf.fillAmount = 1f;
+            AddArt("Heart", hud, "/UI/Wave4/icon_heart.png", 276, 124, 360, 214);
+            var reactorRoot = AddRect("ReactorText", hud, stretch: false);
+            PlaceRef(reactorRoot, 360, 146, 770, 194);
+            var reactorLabel = AddRefText("ReactorLabel", reactorRoot, "1000 / 1000", 36, Color.white, 360, 148, 770, 192, Ink, 0.3f);
+            _ = reactorBar;
 
             var view = hud.gameObject.AddComponent<HudView>();
             SetRefs(view,
                 ("progressLabel", progress.GetComponent<TextMeshProUGUI>()),
-                ("levelLabel", level.GetComponent<TextMeshProUGUI>()),
+                ("waveLabel", wave.GetComponent<TextMeshProUGUI>()),
+                ("coinsLabel", coins.GetComponent<TextMeshProUGUI>()),
+                ("reactorFill", rf),
+                ("reactorLabel", reactorLabel.GetComponent<TextMeshProUGUI>()),
                 ("progressFill", fillImage),
                 ("pause", pause),
                 ("settings", settings));
             return view;
+        }
+
+        private static RectTransform AddArt(string name, Transform parent, string path, float x0, float y0, float x1, float y1)
+        {
+            var rt = AddRect(name, parent, stretch: false);
+            PlaceRef(rt, x0, y0, x1, y1);
+            if (parent is RectTransform prt && prt.anchorMin == prt.anchorMax) Rebase(rt, prt);
+            var img = rt.gameObject.AddComponent<Image>();
+            img.sprite = AssetDatabase.LoadAssetAtPath<Sprite>(ArtDir + path);
+            img.preserveAspect = true;
+            img.raycastTarget = false;
+            if (img.sprite == null) Debug.LogWarning($"[RoboConvoy] Sprite not found: {path}");
+            return rt;
+        }
+
+        /// <summary>Bottom bar with the four upgrade cards (mock-up: cannon, rocket, tesla, repair).</summary>
+        private static UpgradeCardView[] CreateUpgradeBar(RectTransform canvas)
+        {
+            var bar = AddRect("UpgradeBar", canvas, stretch: true);
+            AddPic("Panel", bar, "panel_level_select.png", 16, 1652, 1064, 1908);
+            var defs = new (UpgradeKind kind, string icon, float rot)[]
+            {
+                (UpgradeKind.Cannon, "/Turret/Directions/turret_04.png", 0f),
+                (UpgradeKind.Rocket, "/VFX/Projectile/projectile_00.png", -45f),
+                (UpgradeKind.Tesla, "/VFX/Wave2/chain_arc_02.png", 0f),
+                (UpgradeKind.Repair, "/UI/Wave4/icon_reactor.png", 0f),
+            };
+            var cards = new UpgradeCardView[defs.Length];
+            for (var i = 0; i < defs.Length; i++)
+            {
+                float x0 = 52 + i * 247, x1 = x0 + 232, y0 = 1676, y1 = 1884;
+                var button = AddPicButton(defs[i].kind + "Card", bar, "btn_square_blue.png", x0, y0, x1, y1);
+                var rt = (RectTransform)button.transform;
+                var icon = AddArt("Icon", rt, defs[i].icon, x0 + 40, y0 + 14, x1 - 40, y0 + 130);
+                icon.localRotation = Quaternion.Euler(0f, 0f, defs[i].rot);
+                var lvl = AddRefText("Level", rt, "Lv.1", 34, Cream, x0 + 20, y0 + 112, x1 - 20, y0 + 146, Ink, 0.3f);
+                var strip = AddImage("PriceStrip", rt, new Color(0.06f, 0.07f, 0.12f, 0.85f), stretch: false);
+                PlaceRef(strip, x0 + 18, y0 + 150, x1 - 18, y1 - 14);
+                Rebase(strip, rt);
+                AddArt("Coin", rt, "/UI/Wave4/icon_coin.png", x0 + 36, y0 + 152, x0 + 76, y1 - 16);
+                var cost = AddRefText("Cost", rt, "120", 38, new Color(1f, 0.85f, 0.3f), x0 + 82, y0 + 150, x1 - 24, y1 - 14, Ink, 0.3f);
+                var card = rt.gameObject.AddComponent<UpgradeCardView>();
+                var group = rt.gameObject.AddComponent<CanvasGroup>();
+                SetRefs(card, ("button", button), ("levelLabel", lvl.GetComponent<TextMeshProUGUI>()),
+                    ("costLabel", cost.GetComponent<TextMeshProUGUI>()), ("group", group));
+                var so = new SerializedObject(card);
+                so.FindProperty("kind").enumValueIndex = (int)defs[i].kind;
+                so.ApplyModifiedPropertiesWithoutUndo();
+                cards[i] = card;
+            }
+            return cards;
         }
 
         // ---------- config / sprite sets ----------

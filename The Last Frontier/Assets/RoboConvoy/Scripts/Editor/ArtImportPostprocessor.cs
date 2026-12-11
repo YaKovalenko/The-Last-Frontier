@@ -17,6 +17,20 @@ namespace RoboConvoy.Editor
             { "progress_track", 46 }, { "slider_track", 45 }, { "slider_fill", 30 },
         };
 
+        private void OnPreprocessAudio()
+        {
+            if (!assetPath.Contains("/RoboConvoy/Audio/")) return;
+            var importer = (AudioImporter)assetImporter;
+            var name = System.IO.Path.GetFileNameWithoutExtension(assetPath);
+            var s = importer.defaultSampleSettings;
+            var music = name.StartsWith("music_");
+            s.loadType = music ? AudioClipLoadType.Streaming : AudioClipLoadType.DecompressOnLoad;
+            s.compressionFormat = AudioCompressionFormat.Vorbis;
+            s.quality = music ? 0.5f : 0.7f;
+            importer.defaultSampleSettings = s;
+            importer.forceToMono = !music;
+        }
+
         private void OnPreprocessTexture()
         {
             if (!assetPath.StartsWith(ArtRoot)) return;

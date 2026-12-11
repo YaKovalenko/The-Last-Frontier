@@ -73,6 +73,7 @@ namespace RoboConvoy.Editor
                 colors.disabledColor = Color.white;
                 button.colors = colors;
             }
+            UiSound.Add(rt.gameObject, art.StartsWith("btn_play") ? "ui_play" : "ui_click");
             rt.gameObject.AddComponent<PressScale>();
             return button;
         }
@@ -210,6 +211,7 @@ namespace RoboConvoy.Editor
             handle.GetComponent<Image>().preserveAspect = true;
             handle.sizeDelta = new Vector2(92, 92);
             var sliderComp = slider.gameObject.AddComponent<Slider>();
+            UiSound.Add(slider.gameObject);
             sliderComp.fillRect = fill;
             sliderComp.handleRect = handle;
             sliderComp.targetGraphic = handle.GetComponent<Image>();
@@ -247,6 +249,7 @@ namespace RoboConvoy.Editor
             onImage.preserveAspect = true;
             onImage.raycastTarget = false;
             var toggle = off.gameObject.AddComponent<Toggle>();
+            UiSound.Add(off.gameObject);
             toggle.targetGraphic = offImage;
             toggle.graphic = onImage;
             toggle.toggleTransition = Toggle.ToggleTransition.None;

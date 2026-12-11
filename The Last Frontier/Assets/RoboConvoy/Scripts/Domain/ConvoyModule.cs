@@ -5,7 +5,9 @@ namespace RoboConvoy
     {
         public int Index { get; }
         public ModuleKind Kind { get; }
-        public int MaxHp { get; }
+        public int MaxHp { get; private set; }
+        /// <summary>Reached the reactor and left the field (not a kill).</summary>
+        public bool Escaped { get; private set; }
         public int Hp { get; private set; }
         public bool IsAlive => Hp > 0;
 
@@ -15,6 +17,19 @@ namespace RoboConvoy
             Kind = kind;
             MaxHp = maxHp;
             Hp = maxHp;
+        }
+
+        internal void Revive(int maxHp)
+        {
+            MaxHp = maxHp;
+            Hp = maxHp;
+            Escaped = false;
+        }
+
+        internal void Escape()
+        {
+            Hp = 0;
+            Escaped = true;
         }
 
         /// <summary>Clamps HP. Returns true only on the call that kills the module.</summary>

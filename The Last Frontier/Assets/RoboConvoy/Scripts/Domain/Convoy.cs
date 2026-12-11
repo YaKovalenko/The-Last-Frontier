@@ -12,6 +12,8 @@ namespace RoboConvoy
         public int Total => _modules.Length;
         public int AliveCount { get; private set; }
         public int DestroyedCount => Total - AliveCount;
+        public int KilledCount { get; private set; }
+        public int EscapedCount { get; private set; }
 
         public Convoy(IReadOnlyList<ModuleKind> kinds, Func<ModuleKind, int> hpForKind)
         {
@@ -29,6 +31,25 @@ namespace RoboConvoy
             return module != null;
         }
 
-        internal void OnModuleKilled() => AliveCount--;
+        internal void OnModuleKilled() { AliveCount--; KilledCount++; }
+
+        /// <summary>Alive module leaves through the reactor. Returns false if it was not alive.</summary>
+        public bool Escape(int index)
+        {
+            if (!TryGet(index, out var m) || !m.IsAlive) return false;
+            m.Escape();
+            AliveCount--;
+            EscapedCount++;
+            return true;
+        }
+
+        /// <summary>Same modules come back for the next wave with new HP.</summary>
+        public void Revive(Func<ModuleKind, int> hpForKind)
+        {
+            foreach (var m in _modules) m.Revive(hpForKind(m.Kind));
+            AliveCount = _modules.Length;
+            KilledCount = 0;
+            EscapedCount = 0;
+        }
     }
 }

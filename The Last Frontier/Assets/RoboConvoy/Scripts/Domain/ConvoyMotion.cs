@@ -4,7 +4,9 @@ namespace RoboConvoy
     public sealed class ConvoyMotion
     {
         public float HeadDistance { get; private set; }
-        public float Speed { get; }
+        public float Speed { get; private set; }
+        private readonly float _baseSpeed;
+        private readonly float _startHead;
         public float Spacing { get; }
         public float PathLength { get; }
 
@@ -14,6 +16,15 @@ namespace RoboConvoy
             Speed = speed;
             Spacing = spacing;
             HeadDistance = startHeadDistance;
+            _baseSpeed = speed;
+            _startHead = startHeadDistance;
+        }
+
+        /// <summary>Next wave: back to the entry, optionally faster.</summary>
+        public void Restart(float speedMultiplier = 1f)
+        {
+            HeadDistance = _startHead;
+            Speed = _baseSpeed * speedMultiplier;
         }
 
         public void Tick(float dt) => HeadDistance += Speed * dt;

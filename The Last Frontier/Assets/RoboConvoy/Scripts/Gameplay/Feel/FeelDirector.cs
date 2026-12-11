@@ -40,6 +40,22 @@ namespace RoboConvoy
         [SerializeField] private float dangerFrom = 0.72f; // share of the path the leader has covered
         [SerializeField] private float bannerTime = 1.3f;
 
+        [Header("Waves / abilities")]
+        [SerializeField] private Sprite rocketSprite;
+        [SerializeField] private float rocketWidth = 0.55f;
+        [SerializeField] private Color boltColor = new Color(0.55f, 0.9f, 1f, 1f);
+        private static readonly Color CoinColor = new Color(1f, 0.82f, 0.2f);
+        private static readonly Color ReactorDamageColor = new Color(1f, 0.25f, 0.2f);
+        private static readonly Color RepairColor = new Color(0.45f, 1f, 0.5f);
+
+        [InjectOptional] private UpgradeService _upgrades;
+        [InjectOptional] private Wallet _wallet;
+        private readonly List<(Transform t, Vector2 from, int target, float age)> _rockets = new List<(Transform, Vector2, int, float)>();
+        private readonly List<Vector2> _boltPoints = new List<Vector2>();
+        private LineRenderer _bolt;
+        private float _boltLeft, _reactorHitStop = -1f;
+        private Vector2 _lastKillAt;
+
         private static readonly Color HitColor = new Color(1f, 0.93f, 0.55f);
         private static readonly Color SplashColor = new Color(1f, 0.45f, 0.25f);
         private static readonly Color KillColor = new Color(1f, 0.3f, 0.2f);
@@ -80,6 +96,15 @@ namespace RoboConvoy
             _damage.ModuleDestroyed += OnDestroyed;
             _damage.ChainReaction += OnChain;
             ShowBanner("DEFEND THE REACTOR!");
+            _session.ModuleEscaped += OnEscaped;
+            _session.WaveStarted += OnWaveStarted;
+            if (_wallet != null) _wallet.Changed += OnCoins;
+            if (_upgrades != null)
+            {
+                _upgrades.RocketLaunched += OnRocket;
+                _upgrades.TeslaZapped += OnTesla;
+                _upgrades.Repaired += OnRepaired;
+            }
             _session.Finished += OnFinished;
             if (chargeFrames.Length > 0) _charge = Renderer("TurretCharge", chargeFrames[0], chargeWidth, 2100);
             if (reactorHitFrames.Length > 0)
@@ -97,6 +122,15 @@ namespace RoboConvoy
             _damage.ModuleDestroyed -= OnDestroyed;
             _session.Finished -= OnFinished;
             _damage.ChainReaction -= OnChain;
+            _session.ModuleEscaped -= OnEscaped;
+            _session.WaveStarted -= OnWaveStarted;
+            if (_wallet != null) _wallet.Changed -= OnCoins;
+            if (_upgrades != null)
+            {
+                _upgrades.RocketLaunched -= OnRocket;
+                _upgrades.TeslaZapped -= OnTesla;
+                _upgrades.Repaired -= OnRepaired;
+            }
             if (_stopLeft > 0f && Time.timeScale > 0f) Time.timeScale = 1f;
         }
 
@@ -118,8 +152,106 @@ namespace RoboConvoy
             _haptics?.Play(result.Outcome == Outcome.Defeat ? HapticKind.Heavy : HapticKind.Success);
             if (result.Outcome != Outcome.Defeat || _reactorHit == null) return;
             _reactorHit.transform.position = _level.Reactor.position + Vector3.up * 0.5f;
+            _reactorHitStop = -1f;
             _reactorHit.enabled = true;
             _reactorHitAge = 0f;
+        }
+
+        private Vector2 ReactorAt => (Vector2)_level.Reactor.position + Vector2.up * 0.6f;
+
+        private void OnEscaped(ConvoyModule m)
+        {
+            if (shake != null) shake.Add(chainShake);
+            _haptics?.Play(HapticKind.Heavy);
+            Number(ReactorAt, "REACTOR HIT!", ReactorDamageColor, 1.4f);
+            if (_reactorHit == null) return;
+            _reactorHit.transform.position = _level.Reactor.position + Vector3.up * 0.5f;
+            _reactorHit.enabled = true;
+            _reactorHitAge = 0f;
+            _reactorHitStop = 0.6f;
+        }
+
+        private void OnWaveStarted(int wave)
+        {
+            if (wave == 0) return;
+            ShowBanner(wave + 1 == _session.WaveCount ? "FINAL WAVE!" : $"WAVE {wave + 1}!");
+        }
+
+        private void OnCoins(int coins, int delta)
+        {
+            if (delta > 0) Number(_lastKillAt + Vector2.up * 0.5f, $"+{delta}", CoinColor, 0.9f);
+        }
+
+        private void OnRepaired(int amount) => Number(ReactorAt, $"+{amount}", RepairColor, 1.5f);
+
+        private void OnRocket(int target)
+        {
+            if (rocketSprite == null) return;
+            var from = _turretView.MuzzlePosition(_level.TurretPivot.position);
+            var sr = Renderer("Rocket", rocketSprite, rocketWidth, 2200);
+            sr.color = new Color(1f, 0.75f, 0.4f);
+            sr.transform.position = from;
+            _rockets.Add((sr.transform, from, target, 0f));
+        }
+
+        private void OnTesla(IReadOnlyList<int> targets)
+        {
+            if (_bolt == null)
+            {
+                var go = new GameObject("TeslaBolt");
+                go.transform.SetParent(transform, false);
+                _bolt = go.AddComponent<LineRenderer>();
+                _bolt.useWorldSpace = true;
+                _bolt.widthMultiplier = 0.12f;
+                _bolt.numCapVertices = 2;
+                _bolt.sortingOrder = 2150;
+                var aim = _turretView.GetComponentInChildren<LineRenderer>(true);
+                if (aim != null) _bolt.sharedMaterial = aim.sharedMaterial;
+                _bolt.startColor = _bolt.endColor = boltColor;
+            }
+            _boltPoints.Clear();
+            _boltPoints.Add(_turretView.MuzzlePosition(_level.TurretPivot.position));
+            foreach (var i in targets) _boltPoints.Add(At(i));
+            _boltLeft = 0.28f;
+            if (shake != null) shake.Add(killShake * 0.5f);
+        }
+
+        private void UpdateAbilities(float dt)
+        {
+            var flight = _upgrades != null ? _upgrades.RocketFlightTime : 0.35f;
+            for (var i = _rockets.Count - 1; i >= 0; i--)
+            {
+                var (t, from, target, age) = _rockets[i];
+                age += dt;
+                var k = Mathf.Clamp01(age / flight);
+                var to = target < _convoy.Views.Count ? At(target) : from;
+                var p = Vector2.Lerp(from, to, k) + Vector2.up * Mathf.Sin(k * Mathf.PI) * 1.2f;
+                var dir = p - (Vector2)t.position;
+                if (dir.sqrMagnitude > 1e-6f) t.rotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg - 90f);
+                t.position = p;
+                if (k < 1f) { _rockets[i] = (t, from, target, age); continue; }
+                _rockets.RemoveAt(i);
+                Destroy(t.gameObject);
+                if (shake != null) shake.Add(killShake);
+            }
+
+            if (_bolt == null) return;
+            _boltLeft -= dt;
+            _bolt.enabled = _boltLeft > 0f;
+            if (!_bolt.enabled) return;
+            const int seg = 6;
+            _bolt.positionCount = (_boltPoints.Count - 1) * seg + 1;
+            var n = 0;
+            for (var s = 0; s < _boltPoints.Count - 1; s++)
+            for (var j = 0; j < seg; j++)
+            {
+                var a = _boltPoints[s]; var b = _boltPoints[s + 1];
+                var q = Vector2.Lerp(a, b, j / (float)seg);
+                var nrm = Vector2.Perpendicular((b - a).normalized);
+                if (j > 0) q += nrm * Random.Range(-0.18f, 0.18f);
+                _bolt.SetPosition(n++, q);
+            }
+            _bolt.SetPosition(n, _boltPoints[_boltPoints.Count - 1]);
         }
 
         private Vector2 At(int index) => _convoy.Views[index].Position;
@@ -131,6 +263,7 @@ namespace RoboConvoy
         private void OnDestroyed(ConvoyModule m, DamageCause cause)
         {
             _kills++;
+            _lastKillAt = At(m.Index);
             if (shake != null) shake.Add(m.Kind == ModuleKind.WeakPoint ? chainShake : killShake);
             if (m.Kind == ModuleKind.WeakPoint) HitStop();
             Leftovers(At(m.Index), m.Kind);
@@ -185,6 +318,7 @@ namespace RoboConvoy
         {
             if (banner == null) return;
             bannerText.text = text;
+            AudioService.Instance?.Play("sfx_banner", 0.5f, 0f, 0.3f);
             _bannerAge = 0f;
             banner.gameObject.SetActive(true);
         }
@@ -192,6 +326,7 @@ namespace RoboConvoy
         private void Update()
         {
             var dt = Time.unscaledDeltaTime;
+            UpdateAbilities(Time.deltaTime);
 
             if (_charge != null)
             {
@@ -207,6 +342,7 @@ namespace RoboConvoy
             {
                 _reactorHitAge += dt;
                 _reactorHit.sprite = reactorHitFrames[(int)(_reactorHitAge * frameRate) % reactorHitFrames.Length];
+                if (_reactorHitStop > 0f && _reactorHitAge >= _reactorHitStop) { _reactorHitAge = -1f; _reactorHit.enabled = false; }
             }
 
             if (_stopLeft > 0f)
@@ -236,6 +372,7 @@ namespace RoboConvoy
                 var danger = _session.State == GameState.Playing ? Mathf.InverseLerp(dangerFrom, 1f, progress) : 0f;
                 var pulse = 0.55f + 0.45f * Mathf.Sin(Time.unscaledTime * (4f + danger * 6f));
                 dangerVignette.color = new Color(1f, 1f, 1f, danger * 0.85f * pulse);
+                AudioService.Instance?.Loop("sfx_danger_alarm", danger > 0.35f, 0.3f);
             }
         }
     }

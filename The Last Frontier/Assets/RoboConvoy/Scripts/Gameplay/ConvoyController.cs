@@ -14,10 +14,11 @@ namespace RoboConvoy
         private readonly ConvoyModuleView.Factory _factory;
         private readonly LevelDefinition _level;
         private readonly LevelConfig _config;
+        private readonly GameSession _session;
         private readonly List<ConvoyModuleView> _views = new List<ConvoyModuleView>(8);
 
         public ConvoyController(Convoy convoy, ConvoyMotion motion, PathProvider path, DamageResolver damage,
-            ConvoyModuleView.Factory factory, LevelDefinition level, LevelConfig config)
+            ConvoyModuleView.Factory factory, LevelDefinition level, LevelConfig config, GameSession session = null)
         {
             _convoy = convoy;
             _motion = motion;
@@ -25,6 +26,7 @@ namespace RoboConvoy
             _damage = damage;
             _factory = factory;
             _level = level;
+            _session = session;
             _config = config;
         }
 
@@ -43,6 +45,7 @@ namespace RoboConvoy
 
             _damage.ModuleDamaged += OnDamaged;
             _damage.ModuleDestroyed += OnDestroyed;
+            if (_session != null) { _session.ModuleEscaped += OnEscaped; _session.WaveStarted += OnWaveStarted; }
             Sync(null);
         }
 
@@ -50,6 +53,7 @@ namespace RoboConvoy
         {
             _damage.ModuleDamaged -= OnDamaged;
             _damage.ModuleDestroyed -= OnDestroyed;
+            if (_session != null) { _session.ModuleEscaped -= OnEscaped; _session.WaveStarted -= OnWaveStarted; }
         }
 
         /// <summary>Positions alive modules and reports the ones that reached the reactor.</summary>
@@ -66,5 +70,13 @@ namespace RoboConvoy
 
         private void OnDamaged(ConvoyModule module, int amount, DamageCause cause) => _views[module.Index].Flash();
         private void OnDestroyed(ConvoyModule module, DamageCause cause) => _views[module.Index].ShowDestroyed();
+        private void OnEscaped(ConvoyModule module) => _views[module.Index].ShowDestroyed();
+
+        private void OnWaveStarted(int wave)
+        {
+            if (wave == 0) return;
+            foreach (var module in _convoy.Modules) _views[module.Index].Init(module, _damage, _config.SpritesFor(module.Kind));
+            Sync(null);
+        }
     }
 }

@@ -26,6 +26,20 @@ namespace RoboConvoy
         [Min(0.1f)] [SerializeField] private float projectileSpeed = 18f;
         [Min(0.1f)] [SerializeField] private float projectileLifetime = 2f;
 
+        [Header("Waves / reactor")]
+        [Min(1)] [SerializeField] private int waves = 3;
+        [Min(0f)] [SerializeField] private float waveHpGrowth = 0.35f;
+        [Min(0f)] [SerializeField] private float waveSpeedGrowth = 0.08f;
+        [Min(0f)] [SerializeField] private float waveGap = 2.5f;
+        [Min(1)] [SerializeField] private int reactorHp = 1000;
+        [Min(1)] [SerializeField] private int reactorDamagePerModule = 250;
+
+        [Header("Economy")]
+        [Min(0)] [SerializeField] private int startCoins = 100;
+        [Min(0)] [SerializeField] private int coinsPerKill = 10;
+        [Min(0)] [SerializeField] private int coinsPerWeakPoint = 30;
+        [Min(0)] [SerializeField] private int coinsPerWave = 60;
+
         [Header("Visuals")]
         [SerializeField] private DirectionalSpriteSet standardSprites;
         [SerializeField] private DirectionalSpriteSet weakPointSprites;
@@ -44,6 +58,13 @@ namespace RoboConvoy
         public float ProjectileLifetime => projectileLifetime;
         public float ModuleSpacing => moduleSpacing;
         public float LeaderTravelTime => leaderTravelTime;
+
+        public WavePlan Waves => new WavePlan(waves, waveHpGrowth, waveSpeedGrowth, waveGap, reactorDamagePerModule);
+        public int ReactorHp => reactorHp;
+        public int StartCoins => startCoins;
+        public int CoinsPerKill => coinsPerKill;
+        public int CoinsPerWeakPoint => coinsPerWeakPoint;
+        public int CoinsPerWave => coinsPerWave;
 
         public int HpFor(ModuleKind kind) => kind == ModuleKind.WeakPoint ? weakHp : standardHp;
 

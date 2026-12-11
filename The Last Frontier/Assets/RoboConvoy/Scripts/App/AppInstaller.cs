@@ -9,10 +9,12 @@ namespace RoboConvoy
     {
         [SerializeField] private AudioMixer audioMixer;
         [SerializeField] private AppBootstrap bootstrap;
+        [SerializeField] private AudioLibrary audioLibrary;
 
         public override void InstallBindings()
         {
             if (audioMixer != null) Container.BindInstance(audioMixer);
+            if (audioLibrary != null) Container.BindInstance(audioLibrary);
 
             Container.Bind<SettingsStorage>().AsSingle();
             Container.Bind<SettingsService>().AsSingle();

@@ -17,10 +17,11 @@ namespace RoboConvoy
         private readonly TurretController _turret;
         private readonly ProjectileSystem _projectiles;
         private readonly SceneFlow _sceneFlow;
+        private readonly UpgradeService _upgrades;
         private bool _leaving;
 
         public GameplayCoordinator(GameSession session, ConvoyMotion motion, ConvoyController convoy,
-            TurretInput input, TurretController turret, ProjectileSystem projectiles, SceneFlow sceneFlow)
+            TurretInput input, TurretController turret, ProjectileSystem projectiles, SceneFlow sceneFlow, UpgradeService upgrades = null)
         {
             _session = session;
             _motion = motion;
@@ -29,6 +30,7 @@ namespace RoboConvoy
             _turret = turret;
             _projectiles = projectiles;
             _sceneFlow = sceneFlow;
+            _upgrades = upgrades;
         }
 
         public void Initialize()
@@ -59,6 +61,7 @@ namespace RoboConvoy
 
             Physics2D.SyncTransforms();
             _projectiles.Tick(dt);
+            _upgrades?.Tick(dt);
 
             _session.ResolveTick();
         }

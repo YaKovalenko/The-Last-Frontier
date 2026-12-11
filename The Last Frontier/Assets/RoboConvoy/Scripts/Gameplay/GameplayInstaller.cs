@@ -17,6 +17,7 @@ namespace RoboConvoy
         [SerializeField] private PauseView pauseView;
         [SerializeField] private ResultView resultView;
         [SerializeField] private SettingsPanelView settingsPanelView;
+        [SerializeField] private UpgradeCardView[] upgradeCards = new UpgradeCardView[0];
 
         [Header("VFX")]
         [SerializeField] private VfxBurst hitVfx;
@@ -51,7 +52,14 @@ namespace RoboConvoy
             Container.Bind<Convoy>().FromMethod(_ => new Convoy(levelConfig.Modules, levelConfig.HpFor)).AsSingle();
             Container.Bind<DamageResolver>()
                 .FromMethod(ctx => new DamageResolver(ctx.Container.Resolve<Convoy>(), levelConfig.SplashDamage)).AsSingle();
+            Container.BindInstance(new Reactor(levelConfig.ReactorHp));
+            Container.BindInstance(levelConfig.Waves);
+            Container.BindInstance(new Wallet(levelConfig.StartCoins));
             Container.BindInterfacesAndSelfTo<GameSession>().AsSingle();
+            Container.BindInterfacesAndSelfTo<UpgradeService>().AsSingle();
+            Container.BindInstance(upgradeCards);
+            Container.BindInterfacesAndSelfTo<UpgradeBarPresenter>().AsSingle();
+            Container.BindInterfacesTo<GameAudio>().AsSingle();
 
             Container.BindFactory<ConvoyModuleView, ConvoyModuleView.Factory>().FromComponentInNewPrefab(modulePrefab);
             Container.BindInterfacesAndSelfTo<ConvoyController>().AsSingle();
