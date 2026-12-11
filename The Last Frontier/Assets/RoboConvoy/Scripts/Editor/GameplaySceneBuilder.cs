@@ -115,20 +115,25 @@ namespace RoboConvoy.Editor
         {
             var hud = AddRect("Hud", canvas, stretch: true);
 
-            var settings = AddPicButton("SettingsButton", hud, "Gameplay/btn_settings.png", 38, 22, 152, 128);
-            var pause = AddPicButton("PauseButton", hud, "Gameplay/btn_pause.png", 928, 22, 1044, 130);
+            var settings = AddPicButton("SettingsButton", hud, "btn_settings.png", 18, 18, 138, 132);
+            var pause = AddPicButton("PauseButton", hud, "btn_pause.png", 942, 18, 1062, 132);
 
-            AddPic("ProgressFrame", hud, "Gameplay/progress_frame.png", 194, 132, 884, 222);
-            var fill = AddPic("ProgressFill", hud, "Gameplay/progress_fill.png", 292, 151, 868, 203);
+            AddPic("ProgressFrame", hud, "progress_track.png", 150, 32, 930, 118);
+            var fill = AddPic("ProgressFill", hud, "progress_fill.png", 232, 50, 912, 100);
             var fillImage = fill.GetComponent<Image>();
             fillImage.type = Image.Type.Filled;
+            fillImage.preserveAspect = false;
             fillImage.fillMethod = Image.FillMethod.Horizontal;
             fillImage.fillAmount = 0f;
-            var progress = AddRefText("ProgressLabel", hud, "0 / 8", 52, Color.white, 480, 145, 680, 210, new Color(0.06f, 0.1f, 0.16f), 0.25f);
+            AddPic("Robot", hud, "btn_robot.png", 132, 14, 252, 136);
+            var progress = AddRefText("ProgressLabel", hud, "0 / 8", 60, Cream, 690, 40, 900, 112, Ink, 0.3f);
+            AddPic("LevelPlate", hud, "panel_hud_level.png", 400, 128, 680, 194);
+            var level = AddRefText("LevelLabel", hud, "LEVEL 1", 46, Cream, 420, 134, 660, 188, Ink, 0.25f);
 
             var view = hud.gameObject.AddComponent<HudView>();
             SetRefs(view,
                 ("progressLabel", progress.GetComponent<TextMeshProUGUI>()),
+                ("levelLabel", level.GetComponent<TextMeshProUGUI>()),
                 ("progressFill", fillImage),
                 ("pause", pause),
                 ("settings", settings));

@@ -36,8 +36,8 @@ namespace RoboConvoy
             victoryRoot.SetActive(victory);
             defeatRoot.SetActive(!victory);
             var info = $"Destroyed {result.Destroyed}/{result.Total}";
-            if (victoryInfo != null) victoryInfo.text = "Reactor secured\n" + info;
-            if (defeatInfo != null) defeatInfo.text = "Reactor breached  ·  " + info;
+            if (victoryInfo != null) victoryInfo.text = info;
+            if (defeatInfo != null) defeatInfo.text = info;
             SetInteractable(true);
             gameObject.SetActive(true);
             _popTarget = victory ? victoryPop : defeatPop;

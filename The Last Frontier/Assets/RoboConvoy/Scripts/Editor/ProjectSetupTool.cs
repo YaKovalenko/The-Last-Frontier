@@ -68,7 +68,7 @@ namespace RoboConvoy.Editor
         }
 
         /// <summary>Bump when the generated scenes/prefabs change so open projects regenerate automatically.</summary>
-        public const int GeneratorVersion = 12;
+        public const int GeneratorVersion = 13;
         private const string VersionStampPath = "ProjectSettings/RoboConvoyGenerator.txt";
 
         public static bool IsUpToDate() =>
@@ -121,21 +121,22 @@ namespace RoboConvoy.Editor
             CreateEventSystem();
             var canvas = CreateCanvas();
 
-            // Main menu: MainMenu_Portrait 1:1 (profile, currencies, stats and shop row removed per spec §4).
-            var menuRoot = AddScreen("MainMenu", canvas, "Menu/background.png");
-            AddRefText("Title", menuRoot, "THE LAST\nFRONTIER", 92, Color.white, 60, 28, 870, 222, Navy, 0.28f)
-                .GetComponent<TextMeshProUGUI>().lineSpacing = -12f;
-            var settings = AddPicButton("SettingsButton", menuRoot, "Menu/btn_settings.png", 890, 162, 1046, 312);
-            var play = AddPicButton("PlayButton", menuRoot, "Menu/btn_play.png", 148, 1205, 934, 1502);
+            // Main menu from the UI kit, laid out like ArtSource/Generated/Wave4 (no currencies / shop / profile per spec §4).
+            var menuRoot = AddScreen("MainMenu", canvas, "bg_menu.png");
+            var titlePlate = AddPic("TitlePlate", menuRoot, "panel_level_select.png", 100, 110, 980, 470);
+            AddRefText("TitleTop", titlePlate, "THE LAST", 120, Cream, 200, 160, 880, 290, Ink, 0.3f);
+            AddRefText("TitleBottom", titlePlate, "FRONTIER", 190, new Color(1f, 0.74f, 0.1f), 150, 270, 930, 440, new Color(0.35f, 0.16f, 0.02f), 0.3f);
+            var settings = AddPicButton("SettingsButton", menuRoot, "btn_settings.png", 905, 30, 1050, 170);
+            var play = AddLabeledButton("PlayButton", menuRoot, "btn_big_yellow.png", 150, 1140, 930, 1410, null, 0, Cream, Ink, "icon_play.png", IconOnYellow);
             AddPulse(play.transform, 0.035f);
-            AddPopIn(menuRoot, menuRoot.Find("Title"), play, settings);
 
             var menuView = menuRoot.gameObject.AddComponent<MainMenuView>();
-            // Level selector in the panel under Play (the reference had a shop row there; cut per spec).
-            var levelLabel = AddRefText("LevelLabel", menuRoot, "LEVEL 1", 64, Color.white, 240, 1560, 840, 1740, Navy, 0.25f);
-            levelLabel.GetComponent<TextMeshProUGUI>().lineSpacing = -8f;
-            var prev = AddArrowButton("PrevLevel", menuRoot, 80, 1580, 220, 1720, -90f);
-            var next = AddArrowButton("NextLevel", menuRoot, 860, 1580, 1000, 1720, 90f);
+            var selector = AddPic("LevelSelect", menuRoot, "panel_level_select.png", 75, 1470, 1005, 1745);
+            var levelLabel = AddRefText("LevelLabel", selector, "LEVEL 1", 84, Cream, 320, 1530, 760, 1690, Ink, 0.28f);
+            levelLabel.GetComponent<TextMeshProUGUI>().lineSpacing = -10f;
+            var prev = AddPicButton("PrevLevel", menuRoot, "btn_left.png", 125, 1525, 295, 1690);
+            var next = AddPicButton("NextLevel", menuRoot, "btn_right.png", 785, 1525, 955, 1690);
+            AddPopIn(menuRoot, titlePlate, play, selector, settings);
             SetRefs(menuView, ("play", play), ("settings", settings), ("root", menuRoot.gameObject),
                 ("prevLevel", prev), ("nextLevel", next), ("levelLabel", levelLabel.GetComponent<TextMeshProUGUI>()));
 
