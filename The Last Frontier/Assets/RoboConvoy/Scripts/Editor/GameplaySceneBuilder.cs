@@ -652,6 +652,15 @@ namespace RoboConvoy.Editor
                 levels.arraySize = 1;
                 levels.GetArrayElementAtIndex(0).objectReferenceValue = GetOrCreateFirstLevel();
             }
+            // Shipped second level (Red Canyon); added once if the catalog does not list it yet.
+            var level2 = GetOrCreateLevel02();
+            var listed = false;
+            for (var i = 0; i < levels.arraySize; i++) listed |= levels.GetArrayElementAtIndex(i).objectReferenceValue == level2;
+            if (!listed)
+            {
+                levels.arraySize++;
+                levels.GetArrayElementAtIndex(levels.arraySize - 1).objectReferenceValue = level2;
+            }
             so.ApplyModifiedPropertiesWithoutUndo();
             EditorUtility.SetDirty(catalog);
             return catalog;
@@ -662,6 +671,86 @@ namespace RoboConvoy.Editor
             var path = LevelsDir + "/Level_01.prefab";
             var existing = AssetDatabase.LoadAssetAtPath<LevelDefinition>(path);
             return existing != null ? existing : SavePrefab<LevelDefinition>(BuildLevel01().gameObject, path);
+        }
+
+        private static LevelDefinition GetOrCreateLevel02()
+        {
+            var path = LevelsDir + "/Level_02.prefab";
+            var existing = AssetDatabase.LoadAssetAtPath<LevelDefinition>(path);
+            return existing != null ? existing : SavePrefab<LevelDefinition>(BuildLevel02().gameObject, path);
+        }
+
+        /// <summary>
+        /// Level 2 "Red Canyon": built from the Level 1 layout (same turret, road, VFX setup), then re-skinned with the
+        /// canyon ground and separate props, a longer double-switchback route and a reactor in the bottom-left.
+        /// </summary>
+        private static LevelDefinition BuildLevel02()
+        {
+            var level = BuildLevel01();
+            var root = level.transform;
+            root.name = "Level_02";
+
+            var ground = root.Find("Environment").GetComponent<SpriteRenderer>();
+            ground.sprite = AssetDatabase.LoadAssetAtPath<Sprite>(ArtDir + "/Level/ground_canyon.png");
+            if (ground.sprite != null) ground.transform.localScale = Vector3.one * (RefWidth / PixelsPerUnit / ground.sprite.bounds.size.x);
+
+            var road = root.Find("Road").GetComponent<LineRenderer>();
+            road.startColor = road.endColor = new Color(1f, 0.86f, 0.8f); // sun-baked canyon dirt
+
+            // Route: enters from the right under the HUD, two switchbacks, ends on the reactor pad bottom-left.
+            var route = root.Find("Route");
+            for (var i = route.childCount - 1; i >= 0; i--) Object.DestroyImmediate(route.GetChild(i).gameObject);
+            Vector2[] points =
+            {
+                new Vector2(1230, 420), new Vector2(850, 420), new Vector2(260, 425), new Vector2(150, 500),
+                new Vector2(140, 610), new Vector2(240, 690), new Vector2(830, 700), new Vector2(940, 770),
+                new Vector2(950, 880), new Vector2(850, 950), new Vector2(260, 960), new Vector2(150, 1030),
+                new Vector2(140, 1130), new Vector2(150, 1205),
+            };
+            for (var i = 0; i < points.Length; i++)
+            {
+                var p = new GameObject($"P{i:00}").transform;
+                p.SetParent(route, false);
+                p.localPosition = RefToWorld(points[i].x, points[i].y);
+            }
+
+            root.Find("Reactor").localPosition = RefToWorld(150, 1205);
+
+            var props = new GameObject("Props").transform;
+            props.SetParent(root, false);
+            (string file, float x, float y, float width)[] layout =
+            {
+                ("prop_oil_rig", 930, 285, 180), ("prop_fence_h", 330, 290, 210), ("prop_bush_02", 620, 300, 110),
+                ("prop_rock_02", 850, 562, 170), ("prop_cactus_01", 570, 560, 120), ("prop_bush_01", 350, 565, 110),
+                ("prop_rock_03", 480, 830, 150), ("prop_barrels", 260, 830, 120), ("prop_cactus_02", 700, 830, 110),
+                ("prop_crates", 830, 1150, 190), ("prop_rock_01", 900, 1560, 300), ("prop_antenna", 980, 1350, 170),
+                ("prop_cactus_03", 170, 1560, 160), ("prop_bush_03", 300, 1760, 140), ("prop_rock_05", 700, 1800, 220),
+                ("prop_rock_04", 60, 1840, 260), ("prop_bush_02", 1010, 1020, 120),
+            };
+            foreach (var (file, x, y, width) in layout)
+            {
+                var pos = RefToWorld(x, y);
+                // same depth rule as robots: lower on screen is drawn on top
+                WorldSprite(file, props, $"/Props/{file}.png", pos, width, 1000 - Mathf.RoundToInt(pos.y * 20f));
+            }
+
+            SetRefs(level, ("config", GetOrCreateLevelConfig2()));
+            return level;
+        }
+
+        private static LevelConfig GetOrCreateLevelConfig2()
+        {
+            var path = ConfigsDir + "/Level2.asset";
+            var config = AssetDatabase.LoadAssetAtPath<LevelConfig>(path);
+            if (config != null) return config;
+            AssetDatabase.CopyAsset(AssetDatabase.GetAssetPath(GetOrCreateLevelConfig()), path);
+            config = AssetDatabase.LoadAssetAtPath<LevelConfig>(path);
+            var so = new SerializedObject(config);
+            so.FindProperty("displayName").stringValue = "LEVEL 2";
+            so.FindProperty("standardHp").intValue = 120;  // tougher robots
+            so.FindProperty("leaderTravelTime").floatValue = 58f; // longer route, slightly faster convoy
+            so.ApplyModifiedPropertiesWithoutUndo();
+            return config;
         }
 
         /// <summary>Copies the last level prefab and its config into Level_NN and appends it to the catalog.</summary>
