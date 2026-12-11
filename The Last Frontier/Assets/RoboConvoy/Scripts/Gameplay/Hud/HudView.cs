@@ -13,6 +13,10 @@ namespace RoboConvoy
         [SerializeField] private Button settings;
         [SerializeField] private GameObject hint;
         [SerializeField] private TMP_Text waveLabel;
+        [SerializeField] private Image[] waveDots = new Image[0];
+        [SerializeField] private Sprite dotDone;
+        [SerializeField] private Sprite dotEmpty;
+        [SerializeField] private GameObject waveSkull;
         [SerializeField] private TMP_Text coinsLabel;
         [SerializeField] private Image reactorFill;
         [SerializeField] private TMP_Text reactorLabel;
@@ -31,6 +35,7 @@ namespace RoboConvoy
 
         public void SetProgress(int destroyed, int total)
         {
+            if (progressLabel == null || progressFill == null) return;
             progressLabel.text = $"{destroyed} / {total}";
             _fillTarget = total > 0 ? destroyed / (float)total : 0f;
             if (_lastDestroyed < 0) progressFill.fillAmount = _fillTarget;      // first set: no animation
@@ -41,13 +46,24 @@ namespace RoboConvoy
         private void Update()
         {
             var dt = Time.unscaledDeltaTime;
-            progressFill.fillAmount = Mathf.MoveTowards(progressFill.fillAmount, _fillTarget, fillSpeed * dt);
+            if (progressFill != null) progressFill.fillAmount = Mathf.MoveTowards(progressFill.fillAmount, _fillTarget, fillSpeed * dt);
             if (_punch <= 0f) return;
             _punch = Mathf.Max(0f, _punch - dt * 4f);
             progressLabel.transform.localScale = Vector3.one * (1f + Mathf.Sin(_punch * Mathf.PI) * labelPunch);
         }
 
-        public void SetWave(int index, int count) { if (waveLabel != null) waveLabel.text = $"WAVE {index + 1}/{count}"; }
+        /// <summary>"WAVE n/N" plus one dot per wave before the last (done = yellow) and a skull for the final wave.</summary>
+        public void SetWave(int index, int count)
+        {
+            if (waveLabel != null) waveLabel.text = $"WAVE {index + 1}/{count}";
+            for (var i = 0; i < waveDots.Length; i++)
+            {
+                var on = i < count - 1;
+                waveDots[i].gameObject.SetActive(on);
+                if (on) waveDots[i].sprite = i < index ? dotDone : dotEmpty;
+            }
+            if (waveSkull != null) waveSkull.transform.localScale = Vector3.one * (index == count - 1 ? 1.15f : 1f);
+        }
 
         private float _coinPunch, _reactorTarget = 1f, _reactorShake;
 

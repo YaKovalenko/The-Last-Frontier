@@ -131,15 +131,36 @@ namespace RoboConvoy.Editor
 
             AddArt("TopBar", hud, W5 + "hud_topbar.png", 140, 14, 940, 146);
             var wave = AddRefText("WaveLabel", hud, "WAVE 1/3", 44, Cream, 182, 50, 396, 108, Ink, 0.28f);
-            AddArt("ProgressFrame", hud, W5 + "hud_hp_track.png", 398, 58, 676, 98);
-            var fill = AddArt("ProgressFill", hud, "/UI/Wave4/progress_fill.png", 410, 66, 664, 90);
-            var fillImage = fill.GetComponent<Image>();
-            fillImage.type = Image.Type.Filled;
-            fillImage.preserveAspect = false;
-            fillImage.fillMethod = Image.FillMethod.Horizontal;
-            fillImage.fillAmount = 0f;
-            AddArt("Skull", hud, W5 + "hud_wave_skull.png", 650, 44, 750, 112);
-            var progress = AddRefText("ProgressLabel", hud, "0 / 8", 28, Cream, 460, 60, 620, 96, Ink, 0.3f);
+            // Wave track: one dot per wave before the last, then the skull (final wave), laid out by a layout group.
+            var track = AddRect("WaveTrack", hud, stretch: false);
+            PlaceRef(track, 400, 44, 744, 112);
+            var line = AddImage("Line", track, new Color(0.05f, 0.06f, 0.1f, 0.9f), stretch: false);
+            line.anchorMin = new Vector2(0.04f, 0.46f);
+            line.anchorMax = new Vector2(0.9f, 0.54f);
+            line.offsetMin = line.offsetMax = Vector2.zero;
+            line.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
+            var layout = track.gameObject.AddComponent<HorizontalLayoutGroup>();
+            layout.childAlignment = TextAnchor.MiddleCenter;
+            layout.spacing = 22f;
+            layout.childControlWidth = layout.childControlHeight = false;
+            layout.childForceExpandWidth = layout.childForceExpandHeight = false;
+            var dotEmpty = AssetDatabase.LoadAssetAtPath<Sprite>(ArtDir + W5 + "hud_wave_dot_empty.png");
+            var dotDone = AssetDatabase.LoadAssetAtPath<Sprite>(ArtDir + W5 + "hud_wave_dot_done.png");
+            var dots = new Image[6];
+            for (var i = 0; i < dots.Length; i++)
+            {
+                var d = AddRect($"Dot{i}", track, stretch: false);
+                d.sizeDelta = new Vector2(34, 34);
+                dots[i] = d.gameObject.AddComponent<Image>();
+                dots[i].sprite = dotEmpty;
+                dots[i].raycastTarget = false;
+            }
+            var skull = AddRect("Skull", track, stretch: false);
+            skull.sizeDelta = new Vector2(100, 66);
+            var skullImage = skull.gameObject.AddComponent<Image>();
+            skullImage.sprite = AssetDatabase.LoadAssetAtPath<Sprite>(ArtDir + W5 + "hud_wave_skull.png");
+            skullImage.preserveAspect = true;
+            skullImage.raycastTarget = false;
             AddArt("Coin", hud, W5 + "icon_coin.png", 752, 48, 812, 108);
             var coins = AddRefText("CoinsLabel", hud, "100", 48, Cream, 818, 46, 914, 110, Ink, 0.3f);
             coins.GetComponent<TextMeshProUGUI>().alignment = TextAlignmentOptions.Left;
@@ -157,13 +178,15 @@ namespace RoboConvoy.Editor
             var reactorLabel = AddRefText("ReactorLabel", reactorRoot, "1000 / 1000", 34, Color.white, 352, 158, 768, 202, Ink, 0.3f);
 
             var view = hud.gameObject.AddComponent<HudView>();
+            SetArray(view, "waveDots", dots);
             SetRefs(view,
-                ("progressLabel", progress.GetComponent<TextMeshProUGUI>()),
                 ("waveLabel", wave.GetComponent<TextMeshProUGUI>()),
+                ("dotDone", dotDone),
+                ("dotEmpty", dotEmpty),
+                ("waveSkull", skull.gameObject),
                 ("coinsLabel", coins.GetComponent<TextMeshProUGUI>()),
                 ("reactorFill", rf),
                 ("reactorLabel", reactorLabel.GetComponent<TextMeshProUGUI>()),
-                ("progressFill", fillImage),
                 ("pause", pause),
                 ("settings", settings));
             return view;
