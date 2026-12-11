@@ -67,17 +67,17 @@ namespace RoboConvoy
             if (cp.Count == 2) return new[] { cp[0], cp[1] };
 
             var result = new List<Vector2>((cp.Count - 1) * samples + 1);
-            for (var i = 0; i < cp.Count - 1; i++)
-            {
-                var p0 = cp[Mathf.Max(i - 1, 0)];
-                var p1 = cp[i];
-                var p2 = cp[i + 1];
-                var p3 = cp[Mathf.Min(i + 2, cp.Count - 1)];
-                for (var s = 0; s < samples; s++)
-                    result.Add(CatmullRom(p0, p1, p2, p3, s / (float)samples));
-            }
+            for (var i = 0; i < cp.Count - 1; i++) AddSegment(result, cp, i, samples);
             result.Add(cp[cp.Count - 1]);
             return result.ToArray();
+        }
+
+        private static void AddSegment(List<Vector2> result, IReadOnlyList<Vector2> cp, int i, int samples)
+        {
+            var p0 = cp[Mathf.Max(i - 1, 0)];
+            var p3 = cp[Mathf.Min(i + 2, cp.Count - 1)];
+            for (var s = 0; s < samples; s++)
+                result.Add(CatmullRom(p0, cp[i], cp[i + 1], p3, s / (float)samples));
         }
 
         private static Vector2 CatmullRom(Vector2 p0, Vector2 p1, Vector2 p2, Vector2 p3, float t)

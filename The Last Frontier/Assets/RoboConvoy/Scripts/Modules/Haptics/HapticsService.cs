@@ -2,11 +2,10 @@ using UnityEngine;
 
 namespace RoboConvoy
 {
-    public enum HapticKind { Light, Medium, Heavy, Success }
-
     public class HapticsService
     {
         private const float MinInterval = 0.06f;
+
         private readonly SettingsService _settings;
         private float _lastTime = -1f;
 
@@ -23,55 +22,22 @@ namespace RoboConvoy
 
         public void Play(HapticKind kind)
         {
-            if (!IsSupported || !_settings.HapticsEnabled) return;
-            var now = Time.unscaledTime;
-            if (kind != HapticKind.Heavy && kind != HapticKind.Success && now - _lastTime < MinInterval) return;
-            _lastTime = now;
+            if (!IsSupported || !_settings.HapticsEnabled || IsThrottled(kind)) return;
+            _lastTime = Time.unscaledTime;
+            Vibrate(kind);
+        }
+
+        private bool IsThrottled(HapticKind kind) =>
+            kind != HapticKind.Heavy && kind != HapticKind.Success && Time.unscaledTime - _lastTime < MinInterval;
+
+        private static void Vibrate(HapticKind kind)
+        {
 #if UNITY_ANDROID && !UNITY_EDITOR
-            switch (kind)
-            {
-                case HapticKind.Light: Android(new long[] { 0, 25 }, new[] { 0, 90 }); break;
-                case HapticKind.Medium: Android(new long[] { 0, 45 }, new[] { 0, 180 }); break;
-                case HapticKind.Heavy: Android(new long[] { 0, 120, 60, 220 }, new[] { 0, 255, 0, 200 }); break;
-                case HapticKind.Success: Android(new long[] { 0, 40, 70, 40 }, new[] { 0, 160, 0, 220 }); break;
-            }
+            var pattern = HapticPatterns.For(kind);
+            AndroidVibrator.Vibrate(pattern.Timings, pattern.Amplitudes);
 #elif UNITY_IOS && !UNITY_EDITOR
             if (kind != HapticKind.Light) Handheld.Vibrate();
 #endif
         }
-
-#if UNITY_ANDROID && !UNITY_EDITOR
-        private static AndroidJavaObject _vibrator;
-        private static int _sdk = -1;
-
-        private static void Android(long[] timings, int[] amplitudes)
-        {
-            try
-            {
-                if (_vibrator == null)
-                {
-                    using var player = new AndroidJavaClass("com.unity3d.player.UnityPlayer");
-                    using var activity = player.GetStatic<AndroidJavaObject>("currentActivity");
-                    _vibrator = activity.Call<AndroidJavaObject>("getSystemService", "vibrator");
-                    using var version = new AndroidJavaClass("android.os.Build$VERSION");
-                    _sdk = version.GetStatic<int>("SDK_INT");
-                }
-                if (_vibrator == null) { Handheld.Vibrate(); return; }
-                if (_sdk >= 26)
-                {
-                    using var effectClass = new AndroidJavaClass("android.os.VibrationEffect");
-                    using var effect = effectClass.CallStatic<AndroidJavaObject>("createWaveform", timings, amplitudes, -1);
-                    _vibrator.Call("vibrate", effect);
-                }
-                else
-                {
-                    long total = 0;
-                    foreach (var t in timings) total += t;
-                    _vibrator.Call("vibrate", total);
-                }
-            }
-            catch (System.Exception) { Handheld.Vibrate(); }
-        }
-#endif
     }
 }

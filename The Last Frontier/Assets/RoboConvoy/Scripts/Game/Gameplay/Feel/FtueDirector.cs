@@ -122,36 +122,50 @@ namespace RoboConvoy
             if (_session.State != GameState.Playing) return;
             var dt = Time.unscaledDeltaTime;
             _stepAge += dt;
+            RunStep();
+            AnimateUi(dt);
+        }
 
+        private void RunStep()
+        {
             switch (_step)
             {
-                case Step.Reactor:
-                    Time.timeScale = 0f;
-                    PointAt(_level.Reactor.position, new Vector2(-150f, 160f));
-                    if (_stepAge > introSeconds || (_stepAge > 0.6f && _input.IsHeld)) Go(Step.Hold);
-                    break;
-
-                case Step.Hold:
-                    Time.timeScale = 0f;
-                    var screenMid = _camera.ViewportToWorldPoint(new Vector3(0.5f, 0.55f, 0f));
-                    PointAt(screenMid, new Vector2(0f, 260f), ring: false);
-                    if (_stepAge > 0.3f && _input.IsHeld) { Time.timeScale = 1f; Go(Step.WaitWeak); }
-                    break;
-
-                case Step.WaitWeak:
-                    var weak = WeakView();
-                    if (weak != null && IsOnScreen(weak.Position)) Go(Step.Weak);
-                    break;
-
-                case Step.Weak:
-                    var w = WeakView();
-                    if (w == null || _stepAge > weakMaxSeconds) { Finish(save: true); break; }
-                    Time.timeScale = weakSlowMo;
-                    PointAt(w.Position, new Vector2(0f, 230f));
-                    break;
+                case Step.Reactor: ShowReactor(); break;
+                case Step.Hold: ShowHold(); break;
+                case Step.WaitWeak: WaitForWeak(); break;
+                case Step.Weak: ShowWeak(); break;
             }
+        }
 
-            AnimateUi(dt);
+        private void ShowReactor()
+        {
+            Time.timeScale = 0f;
+            PointAt(_level.Reactor.position, new Vector2(-150f, 160f));
+            if (_stepAge > introSeconds || (_stepAge > 0.6f && _input.IsHeld)) Go(Step.Hold);
+        }
+
+        private void ShowHold()
+        {
+            Time.timeScale = 0f;
+            var screenMid = _camera.ViewportToWorldPoint(new Vector3(0.5f, 0.55f, 0f));
+            PointAt(screenMid, new Vector2(0f, 260f), ring: false);
+            if (_stepAge <= 0.3f || !_input.IsHeld) return;
+            Time.timeScale = 1f;
+            Go(Step.WaitWeak);
+        }
+
+        private void WaitForWeak()
+        {
+            var weak = WeakView();
+            if (weak != null && IsOnScreen(weak.Position)) Go(Step.Weak);
+        }
+
+        private void ShowWeak()
+        {
+            var weak = WeakView();
+            if (weak == null || _stepAge > weakMaxSeconds) { Finish(save: true); return; }
+            Time.timeScale = weakSlowMo;
+            PointAt(weak.Position, new Vector2(0f, 230f));
         }
 
         private ConvoyModuleView WeakView()
@@ -171,21 +185,31 @@ namespace RoboConvoy
         {
             var screen = _camera.WorldToScreenPoint(world);
             RectTransformUtility.ScreenPointToLocalPointInRectangle(canvas, screen, null, out var local);
+            PlacePointer(local);
+            PlaceRing(local, ring);
+            PlaceTip(local + tipOffset);
+        }
+
+        private void PlacePointer(Vector2 local)
+        {
             hand.anchoredPosition = local + new Vector2(40f, -70f);
             var useArrow = arrow != null && _step == Step.Reactor;
             hand.gameObject.SetActive(!useArrow);
-            if (arrow != null)
-            {
-                arrow.gameObject.SetActive(useArrow);
-                arrow.anchoredPosition = local + new Vector2(0f, 150f + Mathf.Abs(Mathf.Sin(Time.unscaledTime * 5f)) * 30f);
-            }
-            if (focusRing != null)
-            {
-                focusRing.gameObject.SetActive(ring);
-                focusRing.anchoredPosition = local;
-            }
+            if (arrow == null) return;
+            arrow.gameObject.SetActive(useArrow);
+            arrow.anchoredPosition = local + new Vector2(0f, 150f + Mathf.Abs(Mathf.Sin(Time.unscaledTime * 5f)) * 30f);
+        }
+
+        private void PlaceRing(Vector2 local, bool visible)
+        {
+            if (focusRing == null) return;
+            focusRing.gameObject.SetActive(visible);
+            focusRing.anchoredPosition = local;
+        }
+
+        private void PlaceTip(Vector2 p)
+        {
             var half = canvas.rect.size * 0.5f - tip.rect.size * 0.5f - new Vector2(20f, 40f);
-            var p = local + tipOffset;
             tip.anchoredPosition = new Vector2(Mathf.Clamp(p.x, -half.x, half.x), Mathf.Clamp(p.y, -half.y, half.y));
         }
 

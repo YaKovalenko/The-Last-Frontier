@@ -26,19 +26,23 @@ namespace RoboConvoy
             if (!_convoy.TryGet(index, out var target) || !target.IsAlive) return false;
 
             Damage(target, amount, DamageCause.Projectile);
+            ResolveChains();
+            return true;
+        }
 
+        private void ResolveChains()
+        {
             while (_killed.Count > 0)
             {
                 var dead = _killed.Dequeue();
-                if (dead.Kind != ModuleKind.WeakPoint) continue;
-
-                var hits = 0;
-                hits += SplashNeighbour(dead.Index - 1);
-                hits += SplashNeighbour(dead.Index + 1);
-                ChainReaction?.Invoke(dead, hits);
+                if (dead.Kind == ModuleKind.WeakPoint) Explode(dead);
             }
+        }
 
-            return true;
+        private void Explode(ConvoyModule dead)
+        {
+            var hits = SplashNeighbour(dead.Index - 1) + SplashNeighbour(dead.Index + 1);
+            ChainReaction?.Invoke(dead, hits);
         }
 
         private int SplashNeighbour(int index)

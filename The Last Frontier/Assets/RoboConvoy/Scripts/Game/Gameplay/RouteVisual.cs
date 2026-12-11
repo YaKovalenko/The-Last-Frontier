@@ -27,30 +27,39 @@ namespace RoboConvoy
         public void Rebuild(PathProvider path)
         {
             _poly = path.Polyline;
-            _length = 0f;
-            for (var i = 1; i < _poly.Count; i++) _length += Vector2.Distance(_poly[i - 1], _poly[i]);
-
-            if (road != null)
-            {
-                road.positionCount = _poly.Count;
-                for (var i = 0; i < _poly.Count; i++) road.SetPosition(i, _poly[i]);
-            }
-
+            _length = PolylineLength();
+            DrawRoad();
             ClearArrows();
             if (arrowSprite == null) return;
-            for (var d = firstArrowAt; d < _length - endMargin; d += arrowSpacing)
-            {
-                var go = new GameObject("Arrow") { hideFlags = HideFlags.DontSave | HideFlags.NotEditable };
-                go.transform.SetParent(transform, false);
-                var sr = go.AddComponent<SpriteRenderer>();
-                sr.sprite = arrowSprite;
-                sr.color = arrowColor;
-                sr.sortingOrder = arrowSortingOrder;
-                go.transform.localScale = Vector3.one * (arrowWidth / arrowSprite.bounds.size.x);
-                _arrows.Add(go.transform);
-                _arrowDistance.Add(d);
-            }
+            for (var d = firstArrowAt; d < _length - endMargin; d += arrowSpacing) AddArrow(d);
             PlaceArrows(0f);
+        }
+
+        private float PolylineLength()
+        {
+            var length = 0f;
+            for (var i = 1; i < _poly.Count; i++) length += Vector2.Distance(_poly[i - 1], _poly[i]);
+            return length;
+        }
+
+        private void DrawRoad()
+        {
+            if (road == null) return;
+            road.positionCount = _poly.Count;
+            for (var i = 0; i < _poly.Count; i++) road.SetPosition(i, _poly[i]);
+        }
+
+        private void AddArrow(float distance)
+        {
+            var go = new GameObject("Arrow") { hideFlags = HideFlags.DontSave | HideFlags.NotEditable };
+            go.transform.SetParent(transform, false);
+            var sr = go.AddComponent<SpriteRenderer>();
+            sr.sprite = arrowSprite;
+            sr.color = arrowColor;
+            sr.sortingOrder = arrowSortingOrder;
+            go.transform.localScale = Vector3.one * (arrowWidth / arrowSprite.bounds.size.x);
+            _arrows.Add(go.transform);
+            _arrowDistance.Add(distance);
         }
 
         private void Update()
@@ -64,16 +73,18 @@ namespace RoboConvoy
             for (var i = 0; i < _arrows.Count; i++)
             {
                 var d = firstArrowAt + Mathf.Repeat(_arrowDistance[i] - firstArrowAt + offset, Mathf.Max(span, 0.01f));
-                Sample(d, out var p, out var dir);
-                var t = _arrows[i];
-                t.position = p;
-                t.rotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg);
-                var edge = Mathf.Min(d - firstArrowAt, firstArrowAt + span - d);
-                var sr = t.GetComponent<SpriteRenderer>();
-                var c = arrowColor;
-                c.a *= Mathf.Clamp01(edge / 0.8f) * (Mathf.Abs(p.x) < visibleHalfWidth ? 1f : 0f);
-                sr.color = c;
+                PlaceArrow(_arrows[i], d, Mathf.Min(d - firstArrowAt, firstArrowAt + span - d));
             }
+        }
+
+        private void PlaceArrow(Transform arrow, float distance, float edge)
+        {
+            Sample(distance, out var p, out var dir);
+            arrow.position = p;
+            arrow.rotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg);
+            var c = arrowColor;
+            c.a *= Mathf.Clamp01(edge / 0.8f) * (Mathf.Abs(p.x) < visibleHalfWidth ? 1f : 0f);
+            arrow.GetComponent<SpriteRenderer>().color = c;
         }
 
         private void Sample(float distance, out Vector2 point, out Vector2 dir)
@@ -81,33 +92,38 @@ namespace RoboConvoy
             var travelled = 0f;
             for (var i = 1; i < _poly.Count; i++)
             {
-                var a = _poly[i - 1];
-                var b = _poly[i];
-                var seg = Vector2.Distance(a, b);
-                if (travelled + seg >= distance && seg > 0f)
-                {
-                    point = Vector2.Lerp(a, b, (distance - travelled) / seg);
-                    dir = (b - a) / seg;
-                    return;
-                }
+                var seg = Vector2.Distance(_poly[i - 1], _poly[i]);
+                if (travelled + seg >= distance && seg > 0f) { SampleSegment(i, (distance - travelled) / seg, seg, out point, out dir); return; }
                 travelled += seg;
             }
-            point = _poly[_poly.Count - 1];
-            dir = Vector2.right;
+            (point, dir) = (_poly[_poly.Count - 1], Vector2.right);
+        }
+
+        private void SampleSegment(int end, float t, float length, out Vector2 point, out Vector2 dir)
+        {
+            var a = _poly[end - 1];
+            var b = _poly[end];
+            point = Vector2.Lerp(a, b, t);
+            dir = (b - a) / length;
         }
 
         private void ClearArrows()
         {
             foreach (var a in _arrows)
-                if (a != null) { if (Application.isPlaying) Destroy(a.gameObject); else DestroyImmediate(a.gameObject); }
+                if (a != null) Kill(a.gameObject);
             _arrows.Clear();
             _arrowDistance.Clear();
             for (var i = transform.childCount - 1; i >= 0; i--)
             {
                 var c = transform.GetChild(i);
-                if ((c.gameObject.hideFlags & HideFlags.DontSave) == 0) continue;
-                if (Application.isPlaying) Destroy(c.gameObject); else DestroyImmediate(c.gameObject);
+                if ((c.gameObject.hideFlags & HideFlags.DontSave) != 0) Kill(c.gameObject);
             }
+        }
+
+        private static void Kill(GameObject go)
+        {
+            if (Application.isPlaying) Destroy(go);
+            else DestroyImmediate(go);
         }
 
         private void OnDisable() => ClearArrows();

@@ -31,17 +31,18 @@ namespace RoboConvoy
 
         public IReadOnlyList<ConvoyModuleView> Views => _views;
 
+        private ConvoyModuleView CreateView(ConvoyModule module)
+        {
+            var view = _factory.Create();
+            view.transform.SetParent(_level.ConvoyRoot, false);
+            view.Init(module, _damage, _config.SpritesFor(module.Kind));
+            return view;
+        }
+
         public void Initialize()
         {
             _level.ApplyRouteVisual(_path);
-            foreach (var module in _convoy.Modules)
-            {
-                var view = _factory.Create();
-                view.transform.SetParent(_level.ConvoyRoot, false);
-                view.Init(module, _damage, _config.SpritesFor(module.Kind));
-                _views.Add(view);
-            }
-
+            foreach (var module in _convoy.Modules) _views.Add(CreateView(module));
             _damage.ModuleDamaged += OnDamaged;
             _damage.ModuleDestroyed += OnDestroyed;
             if (_session != null) { _session.ModuleEscaped += OnEscaped; _session.WaveStarted += OnWaveStarted; }

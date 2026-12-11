@@ -94,33 +94,42 @@ namespace RoboConvoy
         {
             if (_visible)
             {
-                if (hpRoot != null)
-                {
-                    var damaged = _module.Hp < _module.MaxHp;
-                    if (hpRoot.activeSelf != damaged) hpRoot.SetActive(damaged);
-                    if (damaged)
-                    {
-                        var k = Mathf.Clamp01(_module.Hp / (float)_module.MaxHp);
-                        hpFill.localScale = new Vector3(Mathf.MoveTowards(hpFill.localScale.x, k, Time.deltaTime * 3f), 1f, 1f);
-                    }
-                }
-                var punch = _punchLeft > 0f ? Mathf.Sin(_punchLeft / hitPunchDuration * Mathf.PI) * hitPunch : 0f;
-                _punchLeft -= Time.deltaTime;
-                body.transform.localPosition = _bodyPos + Vector3.up * (Mathf.Abs(Mathf.Sin(Time.time * bobSpeed + _bobPhase)) * bobHeight);
-                body.transform.localScale = new Vector3(_bodyScale.x * (1f + punch), _bodyScale.y * (1f - punch * 0.6f), _bodyScale.z);
+                UpdateHpBar();
+                AnimateBody();
+                PulseMarker();
             }
+            UpdateFlash();
+        }
 
-            if (_flashLeft > 0f)
-            {
-                _flashLeft -= Time.deltaTime;
-                body.Renderer.color = _flashLeft > 0f ? flashColor : Color.white;
-            }
+        private void UpdateHpBar()
+        {
+            if (hpRoot == null) return;
+            var damaged = _module.Hp < _module.MaxHp;
+            if (hpRoot.activeSelf != damaged) hpRoot.SetActive(damaged);
+            if (!damaged) return;
+            var k = Mathf.Clamp01(_module.Hp / (float)_module.MaxHp);
+            hpFill.localScale = new Vector3(Mathf.MoveTowards(hpFill.localScale.x, k, Time.deltaTime * 3f), 1f, 1f);
+        }
 
-            if (_visible && weakMarker != null && _module.Kind == ModuleKind.WeakPoint)
-            {
-                var s = 1f + Mathf.Sin(Time.time * markerPulseSpeed) * markerPulseAmount;
-                weakMarker.localScale = _markerScale * s;
-            }
+        private void AnimateBody()
+        {
+            var punch = _punchLeft > 0f ? Mathf.Sin(_punchLeft / hitPunchDuration * Mathf.PI) * hitPunch : 0f;
+            _punchLeft -= Time.deltaTime;
+            body.transform.localPosition = _bodyPos + Vector3.up * (Mathf.Abs(Mathf.Sin(Time.time * bobSpeed + _bobPhase)) * bobHeight);
+            body.transform.localScale = new Vector3(_bodyScale.x * (1f + punch), _bodyScale.y * (1f - punch * 0.6f), _bodyScale.z);
+        }
+
+        private void PulseMarker()
+        {
+            if (weakMarker == null || _module.Kind != ModuleKind.WeakPoint) return;
+            weakMarker.localScale = _markerScale * (1f + Mathf.Sin(Time.time * markerPulseSpeed) * markerPulseAmount);
+        }
+
+        private void UpdateFlash()
+        {
+            if (_flashLeft <= 0f) return;
+            _flashLeft -= Time.deltaTime;
+            body.Renderer.color = _flashLeft > 0f ? flashColor : Color.white;
         }
 
         public class Factory : PlaceholderFactory<ConvoyModuleView> { }

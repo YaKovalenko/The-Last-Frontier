@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Audio;
 using Zenject;
@@ -8,28 +7,23 @@ namespace RoboConvoy
 {
     public class AudioService : IInitializable, IDisposable
     {
-        private const float MutedDb = -80f;
         private const int Voices = 12;
 
         public static AudioService Instance { get; private set; }
 
         private readonly SettingsService _settings;
-        private readonly AudioMixer _mixer;
         private readonly AudioLibrary _library;
-        private readonly Dictionary<string, float> _lastPlayed = new Dictionary<string, float>();
-        private readonly Dictionary<string, AudioSource> _loops = new Dictionary<string, AudioSource>();
-        private readonly Dictionary<string, float> _loopTarget = new Dictionary<string, float>();
-        private AudioSource[] _voices;
-        private AudioSource _musicA, _musicB;
-        private float _musicVolume = 0.55f, _fade = 1f, _fadeSpeed = 1f;
+        private readonly AudioMixerBinding _mixer;
         private GameObject _host;
-        private int _next;
+        private SfxVoices _sfx;
+        private LoopChannels _loops;
+        private MusicCrossfader _music;
 
         public AudioService(SettingsService settings, [InjectOptional] AudioMixer mixer, [InjectOptional] AudioLibrary library)
         {
             _settings = settings;
-            _mixer = mixer;
             _library = library;
+            _mixer = new AudioMixerBinding(settings, mixer);
         }
 
         public bool CanPlaySfx => _settings.SfxEnabled && _settings.MasterVolume > 0f;
@@ -38,133 +32,68 @@ namespace RoboConvoy
         public void Initialize()
         {
             Instance = this;
-            _host = new GameObject("Audio");
-            UnityEngine.Object.DontDestroyOnLoad(_host);
-            _host.AddComponent<AudioRunner>().Service = this;
-            _voices = new AudioSource[Voices];
-            for (var i = 0; i < Voices; i++) _voices[i] = NewSource(false);
-            _musicA = NewSource(true);
-            _musicB = NewSource(true);
-            _settings.SettingsChanged += Apply;
-            Apply();
+            var factory = new AudioSourceFactory(CreateHost());
+            _sfx = new SfxVoices(factory, Voices);
+            _loops = new LoopChannels(factory);
+            _music = new MusicCrossfader(factory);
+            _settings.SettingsChanged += _mixer.Apply;
+            _mixer.Apply();
         }
 
         public void Dispose()
         {
-            _settings.SettingsChanged -= Apply;
+            _settings.SettingsChanged -= _mixer.Apply;
             if (Instance == this) Instance = null;
             if (_host != null) UnityEngine.Object.Destroy(_host);
         }
 
         public void Play(string id, float volume = 1f, float pitchJitter = 0.05f, float minInterval = 0.04f)
         {
-            if (!CanPlaySfx || _library == null || _voices == null) return;
-            var now = Time.unscaledTime;
-            if (_lastPlayed.TryGetValue(id, out var last) && now - last < minInterval) return;
+            if (!CanPlaySfx || _library == null || _sfx == null || _sfx.IsThrottled(id, minInterval)) return;
             var clip = _library.Get(id);
-            if (clip == null) return;
-            _lastPlayed[id] = now;
-            var src = _voices[_next];
-            _next = (_next + 1) % _voices.Length;
-            src.pitch = 1f + UnityEngine.Random.Range(-pitchJitter, pitchJitter);
-            src.PlayOneShot(clip, volume);
+            if (clip != null) _sfx.Play(id, clip, volume, pitchJitter);
         }
 
         public void Loop(string id, bool on, float volume = 0.5f)
         {
-            if (_library == null || _host == null) return;
-            if (!_loops.TryGetValue(id, out var src))
-            {
-                if (!on) return;
-                var clip = _library.Get(id);
-                if (clip == null) return;
-                src = NewSource(true);
-                src.clip = clip;
-                src.volume = 0f;
-                _loops[id] = src;
-            }
-            _loopTarget[id] = on ? volume : 0f;
-            if (on && !src.isPlaying) src.Play();
+            if (_library == null || _loops == null) return;
+            if (!_loops.Has(id) && !TryAddLoop(id, on)) return;
+            _loops.Set(id, on, volume);
         }
 
-        public void StopAllLoops()
-        {
-            foreach (var id in new List<string>(_loopTarget.Keys)) _loopTarget[id] = 0f;
-        }
+        public void StopAllLoops() => _loops?.StopAll();
 
         public void PlayMusic(string id, float volume = 0.55f, float fadeTime = 0.8f)
         {
-            if (_library == null || _musicA == null) return;
+            if (_library == null || _music == null) return;
             var clip = _library.Get(id);
-            if (clip == null || (_musicA.clip == clip && _musicA.isPlaying)) return;
-            (_musicA, _musicB) = (_musicB, _musicA);
-            _musicA.clip = clip;
-            _musicA.volume = 0f;
-            _musicA.Play();
-            _musicVolume = volume;
-            _fade = 0f;
-            _fadeSpeed = 1f / Mathf.Max(0.05f, fadeTime);
+            if (clip == null || _music.IsPlaying(clip)) return;
+            _music.Play(clip, volume, fadeTime);
         }
 
-        public void StopMusic(float fadeTime = 0.6f)
-        {
-            if (_musicA == null) return;
-            (_musicA, _musicB) = (_musicB, _musicA);
-            _musicA.Stop();
-            _musicA.clip = null;
-            _fade = 0f;
-            _fadeSpeed = 1f / Mathf.Max(0.05f, fadeTime);
-        }
+        public void StopMusic(float fadeTime = 0.6f) => _music?.Stop(fadeTime);
 
         internal void Tick(float dt)
         {
-            if (_musicA == null) return;
-            _fade = Mathf.Min(1f, _fade + dt * _fadeSpeed);
-            var music = CanPlayMusic ? _musicVolume : 0f;
-            _musicA.volume = music * _fade;
-            _musicB.volume = Mathf.Min(_musicB.volume, music * (1f - _fade));
-            if (_fade >= 1f && _musicB.isPlaying) _musicB.Stop();
-
-            var sfx = CanPlaySfx ? 1f : 0f;
-            foreach (var kv in _loops)
-            {
-                var target = _loopTarget.TryGetValue(kv.Key, out var t) ? t * sfx : 0f;
-                kv.Value.volume = Mathf.MoveTowards(kv.Value.volume, target, dt * 2f);
-                if (kv.Value.volume <= 0f && target <= 0f && kv.Value.isPlaying) kv.Value.Stop();
-                else if (target > 0f && !kv.Value.isPlaying) kv.Value.Play();
-            }
+            if (_music == null) return;
+            _music.Tick(dt, CanPlayMusic);
+            _loops.Tick(dt, CanPlaySfx ? 1f : 0f);
         }
 
-        private AudioSource NewSource(bool loop)
+        private bool TryAddLoop(string id, bool on)
         {
-            var s = _host.AddComponent<AudioSource>();
-            s.playOnAwake = false;
-            s.loop = loop;
-            s.spatialBlend = 0f;
-            s.ignoreListenerPause = true;
-            return s;
+            var clip = on ? _library.Get(id) : null;
+            if (clip == null) return false;
+            _loops.Add(id, clip);
+            return true;
         }
 
-        private void Apply()
+        private GameObject CreateHost()
         {
-            if (_mixer == null)
-            {
-                AudioListener.volume = _settings.MasterVolume;
-                return;
-            }
-
-            _mixer.SetFloat("MasterVolume", ToDb(_settings.MasterVolume));
-            _mixer.SetFloat("MusicVolume", _settings.MusicEnabled ? 0f : MutedDb);
-            _mixer.SetFloat("SfxVolume", _settings.SfxEnabled ? 0f : MutedDb);
-        }
-
-        private static float ToDb(float linear) =>
-            linear <= 0.0001f ? MutedDb : Mathf.Max(MutedDb, 20f * Mathf.Log10(linear));
-
-        private class AudioRunner : MonoBehaviour
-        {
-            public AudioService Service;
-            private void Update() => Service?.Tick(Time.unscaledDeltaTime);
+            _host = new GameObject("Audio");
+            UnityEngine.Object.DontDestroyOnLoad(_host);
+            _host.AddComponent<AudioRunner>().Service = this;
+            return _host;
         }
     }
 }

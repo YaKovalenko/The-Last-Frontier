@@ -27,20 +27,19 @@ namespace RoboConvoy
         {
             var bounds = WorldBounds(1.5f);
             for (var i = _active.Count - 1; i >= 0; i--)
+                if (!Step(_active[i], dt, bounds)) Despawn(i);
+        }
+
+        private bool Step(Projectile p, float dt, Rect bounds)
+        {
+            var distance = p.Speed * dt;
+            if (TryHit(p, distance, out var target))
             {
-                var p = _active[i];
-                var distance = p.Speed * dt;
-
-                if (TryHit(p, distance, out var target))
-                {
-                    target.ApplyDamage(p.Damage);
-                    Despawn(i);
-                    continue;
-                }
-
-                p.Advance(p.Position + p.Direction * distance, dt);
-                if (p.Expired || !bounds.Contains(p.Position)) Despawn(i);
+                target.ApplyDamage(p.Damage);
+                return false;
             }
+            p.Advance(p.Position + p.Direction * distance, dt);
+            return !p.Expired && bounds.Contains(p.Position);
         }
 
         public void Clear()
@@ -55,15 +54,17 @@ namespace RoboConvoy
             var best = float.MaxValue;
             for (var i = 0; i < count; i++)
             {
-                var h = _hits[i];
-                if (h.distance >= best) continue;
-                if (!h.collider.TryGetComponent<IDamageable>(out var d))
-                    d = h.collider.GetComponentInParent<IDamageable>();
-                if (d == null || !d.IsAlive) continue;
-                best = h.distance;
+                if (_hits[i].distance >= best || !TryDamageable(_hits[i].collider, out var d)) continue;
+                best = _hits[i].distance;
                 target = d;
             }
             return target != null;
+        }
+
+        private static bool TryDamageable(Collider2D collider, out IDamageable damageable)
+        {
+            if (!collider.TryGetComponent(out damageable)) damageable = collider.GetComponentInParent<IDamageable>();
+            return damageable != null && damageable.IsAlive;
         }
 
         private void Despawn(int index)

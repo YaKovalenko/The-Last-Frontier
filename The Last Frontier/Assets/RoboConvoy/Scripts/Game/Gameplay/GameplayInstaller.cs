@@ -28,63 +28,99 @@ namespace RoboConvoy
 
         public override void InstallBindings()
         {
+            var level = BindLevel();
+            BindViews(level);
+            BindRules(level.Config);
+            BindConvoy(level);
+            BindTurret(level.Config);
+            BindUpgrades();
+            BindVfx();
+            BindFlow();
+            BindPresentation();
+        }
+
+        private LevelDefinition BindLevel()
+        {
             var selection = Container.Resolve<LevelSelection>();
             Container.BindInstance(levelCatalog);
-            var levelDefinition = Instantiate(levelCatalog.Get(selection.Index), levelRoot);
-            levelDefinition.name = "Level";
-            var levelConfig = levelDefinition.Config;
-            var turretView = levelDefinition.TurretView;
+            var level = Instantiate(levelCatalog.Get(selection.Index), levelRoot);
+            level.name = "Level";
+            Container.BindInstance(level.Config);
+            Container.BindInstance(level);
+            return level;
+        }
 
-            Container.BindInstance(levelConfig);
-            Container.BindInstance(levelDefinition);
+        private void BindViews(LevelDefinition level)
+        {
             Container.BindInstance(gameplayCamera);
-            Container.BindInstance(turretView);
+            Container.BindInstance(level.TurretView);
             Container.BindInstance(hudView);
             Container.BindInstance(pauseView);
             Container.BindInstance(resultView);
             Container.BindInstance(settingsPanelView);
+            Container.BindInstance(upgradeCards);
+        }
 
-            var path = levelDefinition.BuildPath();
+        private void BindRules(LevelConfig config)
+        {
+            Container.Bind<Convoy>().FromMethod(_ => new Convoy(config.Modules, config.HpFor)).AsSingle();
+            Container.Bind<DamageResolver>()
+                .FromMethod(ctx => new DamageResolver(ctx.Container.Resolve<Convoy>(), config.SplashDamage)).AsSingle();
+            Container.BindInstance(new Reactor(config.ReactorHp));
+            Container.BindInstance(config.Waves);
+            Container.BindInstance(new Wallet(config.StartCoins));
+            Container.BindInterfacesAndSelfTo<GameSession>().AsSingle();
+        }
+
+        private void BindConvoy(LevelDefinition level)
+        {
+            var path = level.BuildPath();
+            var config = level.Config;
             Container.BindInstance(path);
             Container.Bind<ConvoyMotion>().FromInstance(new ConvoyMotion(
-                path.Length, path.Length / levelConfig.LeaderTravelTime, levelConfig.ModuleSpacing)).AsSingle();
-
-            Container.Bind<Convoy>().FromMethod(_ => new Convoy(levelConfig.Modules, levelConfig.HpFor)).AsSingle();
-            Container.Bind<DamageResolver>()
-                .FromMethod(ctx => new DamageResolver(ctx.Container.Resolve<Convoy>(), levelConfig.SplashDamage)).AsSingle();
-            Container.BindInstance(new Reactor(levelConfig.ReactorHp));
-            Container.BindInstance(levelConfig.Waves);
-            Container.BindInstance(new Wallet(levelConfig.StartCoins));
-            Container.BindInterfacesAndSelfTo<GameSession>().AsSingle();
-            Container.BindInterfacesAndSelfTo<UpgradeService>().AsSingle();
-            Container.BindInstance(upgradeCards);
-            Container.BindInterfacesAndSelfTo<UpgradeBarPresenter>().AsSingle();
-            Container.BindInterfacesTo<GameAudio>().AsSingle();
-
+                path.Length, path.Length / config.LeaderTravelTime, config.ModuleSpacing)).AsSingle();
             Container.BindFactory<ConvoyModuleView, ConvoyModuleView.Factory>().FromComponentInNewPrefab(modulePrefab);
             Container.BindInterfacesAndSelfTo<ConvoyController>().AsSingle();
+            Container.BindExecutionOrder<ConvoyController>(-10);
+        }
 
-            var poolSize = Mathf.CeilToInt(levelConfig.FireRate * levelConfig.ProjectileLifetime) + ProjectilePoolMargin;
+        private void BindTurret(LevelConfig config)
+        {
+            var poolSize = Mathf.CeilToInt(config.FireRate * config.ProjectileLifetime) + ProjectilePoolMargin;
             Container.BindMemoryPool<Projectile, Projectile.Pool>()
                 .WithInitialSize(poolSize)
                 .FromComponentInNewPrefab(projectilePrefab)
                 .UnderTransform(projectileRoot);
             Container.Bind<ProjectileSystem>().AsSingle();
-
             Container.BindInterfacesAndSelfTo<TurretInput>().AsSingle();
             Container.Bind<TurretController>().AsSingle();
+        }
 
+        private void BindUpgrades()
+        {
+            UpgradesInstaller.Install(Container);
+        }
+
+        private void BindVfx()
+        {
             BindBurst(hitVfx, VfxService.HitId, 8);
             BindBurst(explosionVfx, VfxService.ExplosionId, 4);
             BindBurst(muzzleVfx, VfxService.MuzzleId, 4);
             Container.BindMemoryPool<VfxPulse, VfxPulse.Pool>().WithInitialSize(1)
                 .FromComponentInNewPrefab(pulseVfx).UnderTransform(vfxRoot);
             Container.BindInterfacesAndSelfTo<VfxService>().AsSingle();
+        }
 
+        private void BindFlow()
+        {
             Container.BindInterfacesAndSelfTo<GameplayCoordinator>().AsSingle();
-            Container.BindExecutionOrder<ConvoyController>(-10);
             Container.BindExecutionOrder<GameplayCoordinator>(100);
+        }
 
+        private void BindPresentation()
+        {
+            FeelInstaller.Install(Container);
+            GameAudioInstaller.Install(Container);
             Container.BindInterfacesAndSelfTo<HudPresenter>().AsSingle();
             Container.BindInterfacesAndSelfTo<SettingsPresenter>().AsSingle();
             Container.BindInterfacesAndSelfTo<PausePresenter>().AsSingle();

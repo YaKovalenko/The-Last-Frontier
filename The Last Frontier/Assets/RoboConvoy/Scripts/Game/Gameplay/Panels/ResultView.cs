@@ -32,14 +32,19 @@ namespace RoboConvoy
             var victory = result.Outcome == Outcome.Victory;
             victoryRoot.SetActive(victory);
             defeatRoot.SetActive(!victory);
-            var info = $"Destroyed {result.Destroyed}/{result.Total}";
-            if (victoryInfo != null) victoryInfo.text = info;
-            if (defeatInfo != null) defeatInfo.text = info;
-            if (victoryTime != null) victoryTime.text = FormatTime(result.ElapsedSeconds);
+            FillStats(result);
             SetInteractable(true);
             gameObject.SetActive(true);
             _popTarget = victory ? victoryPop : defeatPop;
             _popAge = 0f;
+        }
+
+        private void FillStats(GameResult result)
+        {
+            var info = $"Destroyed {result.Destroyed}/{result.Total}";
+            if (victoryInfo != null) victoryInfo.text = info;
+            if (defeatInfo != null) defeatInfo.text = info;
+            if (victoryTime != null) victoryTime.text = FormatTime(result.ElapsedSeconds);
         }
 
         public static string FormatTime(float seconds)

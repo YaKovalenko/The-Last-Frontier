@@ -41,11 +41,19 @@ namespace RoboConvoy
         {
             _session.StateChanged -= OnStateChanged;
             _app.WentToBackground -= _session.Pause;
-            if (_hud != null)
-            {
-                _hud.Pause.onClick.RemoveListener(_session.Pause);
-                if (_hud.Settings != null) _hud.Settings.onClick.RemoveListener(OnHudSettings);
-            }
+            UnbindHud();
+            UnbindView();
+        }
+
+        private void UnbindHud()
+        {
+            if (_hud == null) return;
+            _hud.Pause.onClick.RemoveListener(_session.Pause);
+            if (_hud.Settings != null) _hud.Settings.onClick.RemoveListener(OnHudSettings);
+        }
+
+        private void UnbindView()
+        {
             if (_view == null) return;
             _view.Resume.onClick.RemoveListener(OnResume);
             _view.Restart.onClick.RemoveListener(OnRestart);
@@ -57,17 +65,21 @@ namespace RoboConvoy
         {
             _hud.Pause.interactable = state == GameState.Playing;
             if (_hud.Settings != null) _hud.Settings.interactable = state == GameState.Playing;
-            if (state == GameState.Paused)
-            {
-                Time.timeScale = 0f;
-                _view.SetInteractable(true);
-                _view.SetVisible(!_settings.IsOpen);
-            }
-            else
-            {
-                Time.timeScale = 1f;
-                _view.SetVisible(false);
-            }
+            if (state == GameState.Paused) ShowPause();
+            else HidePause();
+        }
+
+        private void ShowPause()
+        {
+            Time.timeScale = 0f;
+            _view.SetInteractable(true);
+            _view.SetVisible(!_settings.IsOpen);
+        }
+
+        private void HidePause()
+        {
+            Time.timeScale = 1f;
+            _view.SetVisible(false);
         }
 
         private void OnResume()

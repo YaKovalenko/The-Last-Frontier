@@ -84,17 +84,23 @@ namespace RoboConvoy
         {
             var dt = Time.unscaledDeltaTime;
             if (reactorFill != null) reactorFill.fillAmount = Mathf.MoveTowards(reactorFill.fillAmount, _reactorTarget, dt * 1.5f);
-            if (coinsLabel != null && _coinPunch > 0f)
-            {
-                _coinPunch = Mathf.Max(0f, _coinPunch - dt * 5f);
-                coinsLabel.transform.localScale = Vector3.one * (1f + Mathf.Sin(_coinPunch * Mathf.PI) * 0.3f);
-            }
-            if (reactorLabel != null && _reactorShake > 0f)
-            {
-                _reactorShake = Mathf.Max(0f, _reactorShake - dt * 3f);
-                var p = reactorLabel.transform.parent;
-                if (p != null) p.localRotation = Quaternion.Euler(0f, 0f, Mathf.Sin(Time.unscaledTime * 60f) * 3f * _reactorShake);
-            }
+            AnimateCoins(dt);
+            AnimateReactorShake(dt);
+        }
+
+        private void AnimateCoins(float dt)
+        {
+            if (coinsLabel == null || _coinPunch <= 0f) return;
+            _coinPunch = Mathf.Max(0f, _coinPunch - dt * 5f);
+            coinsLabel.transform.localScale = Vector3.one * (1f + Mathf.Sin(_coinPunch * Mathf.PI) * 0.3f);
+        }
+
+        private void AnimateReactorShake(float dt)
+        {
+            if (reactorLabel == null || _reactorShake <= 0f) return;
+            _reactorShake = Mathf.Max(0f, _reactorShake - dt * 3f);
+            var p = reactorLabel.transform.parent;
+            if (p != null) p.localRotation = Quaternion.Euler(0f, 0f, Mathf.Sin(Time.unscaledTime * 60f) * 3f * _reactorShake);
         }
 
         public void SetHintVisible(bool visible) { if (hint != null) hint.SetActive(visible); }

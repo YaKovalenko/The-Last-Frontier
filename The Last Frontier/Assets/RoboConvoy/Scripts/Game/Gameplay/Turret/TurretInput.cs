@@ -35,29 +35,40 @@ namespace RoboConvoy
 
         private bool PollTouch(Touchscreen screen)
         {
-            var anyActive = false;
-
             if (_pointerId != NoPointer && _pointerId != MousePointerId)
             {
-                var tracked = Find(screen, _pointerId);
-                if (tracked == null || !tracked.press.isPressed) _pointerId = NoPointer;
-                else ScreenPosition = tracked.position.ReadValue();
+                FollowTouch(screen);
                 return true;
             }
+            return CaptureNewTouches(screen) || _pointerId != NoPointer;
+        }
 
+        private bool CaptureNewTouches(Touchscreen screen)
+        {
+            var anyActive = false;
             foreach (var touch in screen.touches)
             {
                 if (!touch.press.isPressed) continue;
                 anyActive = true;
-                if (_pointerId != NoPointer || !touch.press.wasPressedThisFrame) continue;
-
-                var pos = touch.position.ReadValue();
-                if (IsOverUi(pos)) continue;
-                _pointerId = touch.touchId.ReadValue();
-                ScreenPosition = pos;
+                TryCapture(touch);
             }
+            return anyActive;
+        }
 
-            return anyActive || _pointerId != NoPointer;
+        private void FollowTouch(Touchscreen screen)
+        {
+            var tracked = Find(screen, _pointerId);
+            if (tracked == null || !tracked.press.isPressed) _pointerId = NoPointer;
+            else ScreenPosition = tracked.position.ReadValue();
+        }
+
+        private void TryCapture(TouchControl touch)
+        {
+            if (_pointerId != NoPointer || !touch.press.wasPressedThisFrame) return;
+            var pos = touch.position.ReadValue();
+            if (IsOverUi(pos)) return;
+            _pointerId = touch.touchId.ReadValue();
+            ScreenPosition = pos;
         }
 
         private void PollMouse()
@@ -66,18 +77,20 @@ namespace RoboConvoy
             if (mouse == null) { _pointerId = NoPointer; return; }
 
             var pos = mouse.position.ReadValue();
-            if (_pointerId == MousePointerId)
-            {
-                if (!mouse.leftButton.isPressed) _pointerId = NoPointer;
-                else ScreenPosition = pos;
-                return;
-            }
+            if (_pointerId == MousePointerId) FollowMouse(mouse, pos);
+            else if (mouse.leftButton.wasPressedThisFrame && !IsOverUi(pos)) Capture(MousePointerId, pos);
+        }
 
-            if (mouse.leftButton.wasPressedThisFrame && !IsOverUi(pos))
-            {
-                _pointerId = MousePointerId;
-                ScreenPosition = pos;
-            }
+        private void FollowMouse(Mouse mouse, Vector2 pos)
+        {
+            if (!mouse.leftButton.isPressed) _pointerId = NoPointer;
+            else ScreenPosition = pos;
+        }
+
+        private void Capture(int pointerId, Vector2 pos)
+        {
+            _pointerId = pointerId;
+            ScreenPosition = pos;
         }
 
         private static TouchControl Find(Touchscreen screen, int id)
@@ -91,15 +104,18 @@ namespace RoboConvoy
         {
             var es = EventSystem.current;
             if (es == null) return false;
-            if (_pointerData == null || _pointerDataOwner != es)
-            {
-                _pointerData = new PointerEventData(es);
-                _pointerDataOwner = es;
-            }
+            EnsurePointerData(es);
             _pointerData.position = screenPos;
             _uiHits.Clear();
             es.RaycastAll(_pointerData, _uiHits);
             return _uiHits.Count > 0;
+        }
+
+        private void EnsurePointerData(EventSystem es)
+        {
+            if (_pointerData != null && _pointerDataOwner == es) return;
+            _pointerData = new PointerEventData(es);
+            _pointerDataOwner = es;
         }
 
         private void OnFocusChanged(bool focused)

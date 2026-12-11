@@ -28,19 +28,31 @@ namespace RoboConvoy
             if (target != null) _targetBase = target.localScale;
             _base = new Vector3[stagger.Length];
             for (var i = 0; i < stagger.Length; i++) _base[i] = stagger[i] != null ? stagger[i].localScale : Vector3.one;
-            var list = new System.Collections.Generic.List<RectTransform>();
-            foreach (Transform c in transform)
-            {
-                if (!(c is RectTransform rt) || rt == target || System.Array.IndexOf(stagger, rt) >= 0) continue;
-                if (rt.anchorMin != rt.anchorMax) continue;
-                if (rt.name == "BackFill") continue;
-                list.Add(rt);
-            }
-            _followers = list.ToArray();
+            CaptureFollowers();
+        }
+
+        private void CaptureFollowers()
+        {
+            _followers = FindFollowers();
             _followPos = new Vector2[_followers.Length];
             _followScale = new Vector3[_followers.Length];
-            for (var i = 0; i < _followers.Length; i++) { _followPos[i] = _followers[i].anchoredPosition; _followScale[i] = _followers[i].localScale; }
+            for (var i = 0; i < _followers.Length; i++)
+            {
+                _followPos[i] = _followers[i].anchoredPosition;
+                _followScale[i] = _followers[i].localScale;
+            }
         }
+
+        private RectTransform[] FindFollowers()
+        {
+            var list = new System.Collections.Generic.List<RectTransform>();
+            foreach (Transform c in transform)
+                if (c is RectTransform rt && IsFollower(rt)) list.Add(rt);
+            return list.ToArray();
+        }
+
+        private bool IsFollower(RectTransform rt) =>
+            rt != target && System.Array.IndexOf(stagger, rt) < 0 && rt.anchorMin == rt.anchorMax && rt.name != "BackFill";
 
         private void OnEnable()
         {
@@ -60,27 +72,27 @@ namespace RoboConvoy
         {
             _group.alpha = Mathf.Clamp01(_age / (duration * 0.6f));
             var s = Mathf.LerpUnclamped(fromScale, 1f, BackOut(_age / duration));
-            if (target != null) target.localScale = _targetBase * s;
-            if (target != null)
-            {
-                var centre = target.anchoredPosition;
-                for (var i = 0; i < _followers.Length; i++)
-                {
-                    _followers[i].anchoredPosition = centre + (_followPos[i] - centre) * s;
-                    var press = _followers[i].GetComponent<PressScale>();
-                    if (press != null) press.Entrance = s;
-                    else _followers[i].localScale = _followScale[i] * s;
-                }
-            }
+            if (target != null) ApplyPanel(s);
             for (var i = 0; i < stagger.Length; i++)
+                if (stagger[i] != null) Scale(stagger[i], _base[i], BackOut((_age - duration * 0.5f - staggerDelay * i) / duration));
+        }
+
+        private void ApplyPanel(float s)
+        {
+            target.localScale = _targetBase * s;
+            var centre = target.anchoredPosition;
+            for (var i = 0; i < _followers.Length; i++)
             {
-                if (stagger[i] == null) continue;
-                var t = (_age - duration * 0.5f - staggerDelay * i) / duration;
-                var k = BackOut(t);
-                var press = stagger[i].GetComponent<PressScale>();
-                if (press != null) press.Entrance = k;
-                else stagger[i].localScale = _base[i] * k;
+                _followers[i].anchoredPosition = centre + (_followPos[i] - centre) * s;
+                Scale(_followers[i], _followScale[i], s);
             }
+        }
+
+        private static void Scale(RectTransform rt, Vector3 baseScale, float k)
+        {
+            var press = rt.GetComponent<PressScale>();
+            if (press != null) press.Entrance = k;
+            else rt.localScale = baseScale * k;
         }
 
         public static float BackOut(float t)

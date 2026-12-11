@@ -12,12 +12,13 @@ namespace RoboConvoy
         public int Tick(float dt, bool triggerHeld)
         {
             _remaining -= dt;
-            if (!triggerHeld)
-            {
-                if (_remaining < 0f) _remaining = 0f;
-                return 0;
-            }
+            if (triggerHeld) return CountShots();
+            if (_remaining < 0f) _remaining = 0f;
+            return 0;
+        }
 
+        private int CountShots()
+        {
             var shots = 0;
             while (_remaining <= 0f)
             {

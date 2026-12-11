@@ -80,7 +80,7 @@ namespace RoboConvoy.Editor
                 ("pulseVfx", CreatePulseVfx()),
                 ("vfxRoot", vfxRoot));
             SetArray(installer, "upgradeCards", upgradeCards);
-            var feel = new GameObject("Feel").AddComponent<FeelDirector>();
+            var feel = new GameObject("Feel").AddComponent<FeelSettings>();
             SetRefs(feel,
                 ("shake", camera.gameObject.AddComponent<CameraShake>()),
                 ("numberPrefab", CreateFloatingNumberPrefab()),

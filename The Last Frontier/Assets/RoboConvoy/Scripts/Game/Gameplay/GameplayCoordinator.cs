@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 using Zenject;
 
@@ -13,11 +14,11 @@ namespace RoboConvoy
         private readonly TurretController _turret;
         private readonly ProjectileSystem _projectiles;
         private readonly SceneFlow _sceneFlow;
-        private readonly UpgradeService _upgrades;
+        private readonly List<IAbility> _abilities;
         private bool _leaving;
 
         public GameplayCoordinator(GameSession session, ConvoyMotion motion, ConvoyController convoy,
-            TurretInput input, TurretController turret, ProjectileSystem projectiles, SceneFlow sceneFlow, UpgradeService upgrades = null)
+            TurretInput input, TurretController turret, ProjectileSystem projectiles, SceneFlow sceneFlow, List<IAbility> abilities)
         {
             _session = session;
             _motion = motion;
@@ -26,7 +27,7 @@ namespace RoboConvoy
             _turret = turret;
             _projectiles = projectiles;
             _sceneFlow = sceneFlow;
-            _upgrades = upgrades;
+            _abilities = abilities;
         }
 
         public void Initialize()
@@ -48,17 +49,28 @@ namespace RoboConvoy
 
             var dt = Time.deltaTime;
             _session.AdvanceTime(dt);
+            Aim(dt);
+            Move(dt);
+            Resolve(dt);
+        }
 
+        private void Aim(float dt)
+        {
             _input.Poll();
             _turret.Tick(dt);
+        }
 
+        private void Move(float dt)
+        {
             _motion.Tick(dt);
             _convoy.Sync(_session);
-
             Physics2D.SyncTransforms();
-            _projectiles.Tick(dt);
-            _upgrades?.Tick(dt);
+        }
 
+        private void Resolve(float dt)
+        {
+            _projectiles.Tick(dt);
+            foreach (var ability in _abilities) ability.Tick(dt);
             _session.ResolveTick();
         }
 

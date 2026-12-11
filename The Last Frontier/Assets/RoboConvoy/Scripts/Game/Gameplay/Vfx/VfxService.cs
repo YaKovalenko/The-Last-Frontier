@@ -62,12 +62,22 @@ namespace RoboConvoy
 
         public void Tick()
         {
+            ReleaseBursts();
+            ReleasePulses();
+        }
+
+        private void ReleaseBursts()
+        {
             for (var i = _bursts.Count - 1; i >= 0; i--)
             {
                 if (!_bursts[i].item.IsDone) continue;
                 _bursts[i].pool.Despawn(_bursts[i].item);
                 _bursts.RemoveAt(i);
             }
+        }
+
+        private void ReleasePulses()
+        {
             for (var i = _pulses.Count - 1; i >= 0; i--)
             {
                 if (!_pulses[i].IsDone) continue;
@@ -99,18 +109,19 @@ namespace RoboConvoy
 
         private void OnChain(ConvoyModule source, int hits)
         {
-            var i = source.Index;
-            Vector2 a = default, b = default;
-            var count = 0;
-            if (_lastSplashed.Contains(i - 1)) { a = PositionOf(i - 1); count++; }
-            if (_lastSplashed.Contains(i + 1))
-            {
-                if (count == 0) a = PositionOf(i + 1); else b = PositionOf(i + 1);
-                count++;
-            }
+            _pulses.Add(_pulse.Spawn(PulseFor(source.Index)));
             _lastSplashed.Clear();
-            _pulses.Add(_pulse.Spawn(new VfxPulse.PulseArgs(PositionOf(i), a, b, count)));
             _haptics.Play(HapticKind.Medium);
+        }
+
+        private VfxPulse.PulseArgs PulseFor(int i)
+        {
+            var targets = new List<Vector2>(2);
+            if (_lastSplashed.Contains(i - 1)) targets.Add(PositionOf(i - 1));
+            if (_lastSplashed.Contains(i + 1)) targets.Add(PositionOf(i + 1));
+            var a = targets.Count > 0 ? targets[0] : default;
+            var b = targets.Count > 1 ? targets[1] : default;
+            return new VfxPulse.PulseArgs(PositionOf(i), a, b, targets.Count);
         }
 
         private readonly HashSet<int> _lastSplashed = new HashSet<int>();

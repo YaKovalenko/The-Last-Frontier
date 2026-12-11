@@ -38,8 +38,7 @@ namespace RoboConvoy
         [SerializeField] private float beamGlowWidth = 0.7f;
         [SerializeField] private float beamMaxLength = 18f;
 
-        private LineRenderer _glow;
-        private static Material _glowMaterial;
+        private AimBeam _beam;
 
         private float _recoil;
         private Vector2 _dir = Vector2.up;
@@ -62,115 +61,68 @@ namespace RoboConvoy
         private void SetupBeam()
         {
             if (aimLine == null) return;
-            aimLine.widthMultiplier = beamCoreWidth;
-            aimLine.numCapVertices = 4;
-            aimLine.colorGradient = Fade(beamCore);
-
-            var go = new GameObject("AimGlow");
-            go.transform.SetParent(aimLine.transform, false);
-            _glow = go.AddComponent<LineRenderer>();
-            _glow.useWorldSpace = true;
-            _glow.positionCount = 2;
-            _glow.numCapVertices = 6;
-            _glow.widthMultiplier = beamGlowWidth;
-            _glow.textureMode = LineTextureMode.Stretch;
-            _glow.sharedMaterial = GlowMaterial(aimLine.sharedMaterial);
-            _glow.colorGradient = Fade(beamGlow);
-            _glow.sortingLayerID = aimLine.sortingLayerID;
-            _glow.sortingOrder = aimLine.sortingOrder - 1;
-            _glow.enabled = false;
-        }
-
-        private static Gradient Fade(Color c)
-        {
-            var g = new Gradient();
-            g.SetKeys(new[] { new GradientColorKey(c, 0f), new GradientColorKey(c, 1f) },
-                new[] { new GradientAlphaKey(c.a, 0f), new GradientAlphaKey(c.a * 0.8f, 0.55f), new GradientAlphaKey(0f, 1f) });
-            return g;
-        }
-
-        private static Material GlowMaterial(Material template)
-        {
-            if (_glowMaterial != null) return _glowMaterial;
-            const int h = 64;
-            var tex = new Texture2D(1, h, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp };
-            for (var y = 0; y < h; y++)
-            {
-                var d = (y - (h - 1) * 0.5f) / (h * 0.5f);
-                tex.SetPixel(0, y, new Color(1f, 1f, 1f, Mathf.Exp(-d * d * 2.2f)));
-            }
-            tex.Apply();
-            _glowMaterial = new Material(template) { mainTexture = tex };
-            return _glowMaterial;
+            _beam = new AimBeam(aimLine, beamCore, beamGlow, beamCoreWidth, beamGlowWidth);
+            if (crosshair != null) crosshair.gameObject.SetActive(false);
         }
 
         public void SetAiming(bool held, Vector2 pivot, Vector2 direction, Vector2 target)
         {
             if (direction.sqrMagnitude > 1e-6f) _dir = direction.normalized;
             PoseHead(pivot);
-
+            if (_beam == null) return;
+            _beam.Show(held);
             var muzzle = MuzzlePosition(pivot);
-            if (aimLine != null)
-            {
-                aimLine.enabled = held;
-                if (_glow != null) _glow.enabled = held;
-                if (held)
-                {
-                    var reach = beamMaxLength;
-                    var end = muzzle + _dir * reach;
-                    aimLine.SetPosition(0, muzzle);
-                    aimLine.SetPosition(1, end);
-                    if (_glow != null)
-                    {
-                        _glow.SetPosition(0, muzzle);
-                        _glow.SetPosition(1, end);
-                        _glow.widthMultiplier = beamGlowWidth * (0.9f + 0.2f * Mathf.PerlinNoise(Time.time * 12f, 0f));
-                    }
-                }
-            }
-            if (crosshair != null)
-            {
-                crosshair.gameObject.SetActive(false);
-                if (held) crosshair.position = target;
-            }
+            if (held) _beam.Draw(muzzle, muzzle + _dir * beamMaxLength);
         }
+
+        private float AimAngle => Mathf.Atan2(_dir.y, _dir.x) * Mathf.Rad2Deg;
 
         private void PoseHead(Vector2 pivot)
         {
-            if (barrel != null)
-                barrel.rotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(_dir.y, _dir.x) * Mathf.Rad2Deg - 90f);
-            if (!HasFrameData)
-            {
-                if (head != null) head.SetDirectionExact(_dir);
-                _hasMuzzle = false;
-                return;
-            }
+            if (barrel != null) barrel.rotation = Quaternion.Euler(0f, 0f, AimAngle - 90f);
+            if (HasFrameData) PoseFramedHead(pivot);
+            else PoseFreeHead();
+        }
 
-            var aim = Mathf.Atan2(_dir.y, _dir.x) * Mathf.Rad2Deg;
-            int best = 0;
-            var bestDelta = float.MaxValue;
-            for (var i = 0; i < 16; i++)
-            {
-                var v = headTips[i] - headCenters[i];
-                var delta = Mathf.Abs(Mathf.DeltaAngle(Mathf.Atan2(v.y, v.x) * Mathf.Rad2Deg, aim));
-                if (delta < bestDelta) { bestDelta = delta; best = i; }
-            }
-            head.SetFrame(best);
+        private void PoseFreeHead()
+        {
+            if (head != null) head.SetDirectionExact(_dir);
+            _hasMuzzle = false;
+        }
 
+        private void PoseFramedHead(Vector2 pivot)
+        {
+            var frame = ClosestFrame(AimAngle);
+            head.SetFrame(frame);
             var t = head.transform;
             var scale = t.localScale.x / headPixelsPerUnit;
-            var barrelVec = headTips[best] - headCenters[best];
-            var residual = Mathf.DeltaAngle(Mathf.Atan2(barrelVec.y, barrelVec.x) * Mathf.Rad2Deg, aim);
-            var rot = Quaternion.Euler(0f, 0f, residual);
+            var barrelVec = headTips[frame] - headCenters[frame];
+            var rot = Quaternion.Euler(0f, 0f, Mathf.DeltaAngle(Angle(barrelVec), AimAngle));
             t.localRotation = rot;
-            _headBase = -(rot * (Vector3)(headCenters[best] * scale));
+            _headBase = -(rot * (Vector3)(headCenters[frame] * scale));
             t.localPosition = _headBase - (Vector3)(_dir * (recoilDistance * _recoil));
+            PlaceMuzzle(t.parent, (Vector2)(rot * (Vector3)(barrelVec * scale)), pivot);
+        }
 
-            var parent = t.parent;
-            var tipLocal = (Vector2)(rot * (Vector3)(barrelVec * scale));
+        private void PlaceMuzzle(Transform parent, Vector2 tipLocal, Vector2 pivot)
+        {
             _muzzle = parent != null ? (Vector2)parent.TransformPoint(tipLocal) : pivot + tipLocal;
             _hasMuzzle = true;
         }
+
+        private int ClosestFrame(float aim)
+        {
+            var best = 0;
+            var bestDelta = float.MaxValue;
+            for (var i = 0; i < headTips.Length; i++)
+            {
+                var delta = Mathf.Abs(Mathf.DeltaAngle(Angle(headTips[i] - headCenters[i]), aim));
+                if (delta < bestDelta) { bestDelta = delta; best = i; }
+            }
+            return best;
+        }
+
+        private static float Angle(Vector2 v) => Mathf.Atan2(v.y, v.x) * Mathf.Rad2Deg;
 
         public void OnFired() => _recoil = 1f;
 

@@ -74,30 +74,38 @@ namespace RoboConvoy
 
         public void ResolveTick()
         {
-            if (State != GameState.Playing) { _reachedThisTick.Clear(); return; }
+            var breached = State == GameState.Playing && ResolveEscapes();
+            _reachedThisTick.Clear();
+            if (State != GameState.Playing) return;
+            if (breached || (_reactor != null && _reactor.IsDestroyed)) { TryFinish(Outcome.Defeat); return; }
+            if (_convoy.AliveCount == 0 && !BetweenWaves) CompleteWave();
+        }
 
-            var breached = false;
+        private bool ResolveEscapes()
+        {
             foreach (var i in _reachedThisTick)
             {
                 if (!_convoy[i].IsAlive) continue;
-                if (_reactor == null) { breached = true; break; }
-                var module = _convoy[i];
-                _convoy.Escape(i);
-                _reactor.Damage(_waves?.ReactorDamagePerModule ?? _reactor.MaxHp);
-                ModuleEscaped?.Invoke(module);
+                if (_reactor == null) return true;
+                Escape(i);
             }
-            _reachedThisTick.Clear();
+            return false;
+        }
 
-            if (breached || (_reactor != null && _reactor.IsDestroyed)) { TryFinish(Outcome.Defeat); return; }
-            if (_convoy.AliveCount > 0 || BetweenWaves) return;
+        private void Escape(int index)
+        {
+            var module = _convoy[index];
+            _convoy.Escape(index);
+            _reactor.Damage(_waves?.ReactorDamagePerModule ?? _reactor.MaxHp);
+            ModuleEscaped?.Invoke(module);
+        }
 
-            if (WaveIndex + 1 < WaveCount)
-            {
-                WaveCleared?.Invoke(WaveIndex);
-                _gapLeft = _waves.Gap;
-                if (_gapLeft <= 0f) StartNextWave();
-            }
-            else TryFinish(Outcome.Victory);
+        private void CompleteWave()
+        {
+            if (WaveIndex + 1 >= WaveCount) { TryFinish(Outcome.Victory); return; }
+            WaveCleared?.Invoke(WaveIndex);
+            _gapLeft = _waves.Gap;
+            if (_gapLeft <= 0f) StartNextWave();
         }
 
         private void StartNextWave()
@@ -106,15 +114,17 @@ namespace RoboConvoy
             _killedBefore += _convoy.KilledCount;
             WaveIndex++;
             var mul = _waves.HpMultiplier(WaveIndex);
-            _convoy.Revive(kind =>
-            {
-                for (var i = 0; i < _convoy.Total; i++)
-                    if (_convoy[i].Kind == kind) return Math.Max(1, (int)Math.Round(_baseHp[i] * mul));
-                return 1;
-            });
+            _convoy.Revive(kind => ScaledHp(kind, mul));
             _motion?.Restart(_waves.SpeedMultiplier(WaveIndex));
             WaveStarted?.Invoke(WaveIndex);
             ProgressChanged?.Invoke(0, _convoy.Total);
+        }
+
+        private int ScaledHp(ModuleKind kind, float multiplier)
+        {
+            for (var i = 0; i < _convoy.Total; i++)
+                if (_convoy[i].Kind == kind) return Math.Max(1, (int)Math.Round(_baseHp[i] * multiplier));
+            return 1;
         }
 
         private bool TryFinish(Outcome outcome)

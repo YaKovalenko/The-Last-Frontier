@@ -20,17 +20,17 @@ namespace RoboConvoy
 
             BeforeTransition?.Invoke();
             Time.timeScale = 1f;
-
             var op = SceneManager.LoadSceneAsync(scene, LoadSceneMode.Single);
-            if (op == null)
-            {
-                IsLoading = false;
-                Debug.LogError($"[SceneFlow] Scene '{scene}' is not in Build Settings.");
-                return false;
-            }
-
+            if (op == null) return Fail(scene);
             op.completed += _ => IsLoading = false;
             return true;
+        }
+
+        private bool Fail(string scene)
+        {
+            IsLoading = false;
+            Debug.LogError($"[SceneFlow] Scene '{scene}' is not in Build Settings.");
+            return false;
         }
     }
 }
