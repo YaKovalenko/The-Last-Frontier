@@ -39,7 +39,7 @@ namespace RoboConvoy
             var sr = _sprites.Create("Rocket", _settings.RocketSprite, _settings.RocketWidth, 2200);
             sr.color = FeelColors.Rocket;
             sr.transform.position = from;
-            _rockets.Add(new Rocket { Body = sr.transform, From = from, Target = target });
+            _rockets.Add(new Rocket { Body = sr.transform, Renderer = sr, From = from, Target = target });
         }
 
         public void Tick()
@@ -73,7 +73,7 @@ namespace RoboConvoy
         private void Explode(Rocket rocket)
         {
             var at = rocket.Body.position;
-            UnityEngine.Object.Destroy(rocket.Body.gameObject);
+            _sprites.Release(rocket.Renderer);
             _flipbooks.Play("RocketBoom", _settings.RocketExplosion, at, _settings.RocketExplosionWidth, 0.5f, Vector2.zero);
             _settings.Shake?.Add(_settings.KillShake);
         }
@@ -81,6 +81,7 @@ namespace RoboConvoy
         private class Rocket
         {
             public Transform Body;
+            public SpriteRenderer Renderer;
             public Vector2 From;
             public int Target;
             public float Age;

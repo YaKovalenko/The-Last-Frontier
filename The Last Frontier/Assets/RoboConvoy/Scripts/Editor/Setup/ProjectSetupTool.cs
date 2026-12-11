@@ -9,7 +9,7 @@ namespace RoboConvoy.Editor
 {
     public static class ProjectSetupTool
     {
-        public const int GeneratorVersion = 37;
+        public const int GeneratorVersion = 38;
 
         [MenuItem("RoboConvoy/Setup/Reimport Art As Sprites")]
         public static void ReimportArt() =>
@@ -21,6 +21,7 @@ namespace RoboConvoy.Editor
             if (!CanGenerate()) return;
             PrepareProject();
             var bootstrap = BuildScenes();
+            SpriteAtlasBuilder.Build();
             File.WriteAllText(VersionStampPath, GeneratorVersion.ToString());
             AssetDatabase.SaveAssets();
             EditorSceneManager.OpenScene(bootstrap);
@@ -31,6 +32,7 @@ namespace RoboConvoy.Editor
         {
             ReimportArt();
             BrandingSetup.Apply();
+            MobilePlayerSettings.Apply();
             Directory.CreateDirectory(ScenesDir);
             Directory.CreateDirectory(ResourcesDir);
             ProjectContextBuilder.Build();

@@ -10,6 +10,8 @@ namespace RoboConvoy.Editor
         public const string PrefabsDir = Root + "/Prefabs";
         public const string VfxPrefabsDir = PrefabsDir + "/Vfx";
         public const string LevelsDir = PrefabsDir + "/Levels";
+        public const string UiPrefabsDir = PrefabsDir + "/UI";
+        public const string AtlasDir = Root + "/Atlases";
         public const string CatalogPath = ConfigsDir + "/LevelCatalog.asset";
         public const string ArtDir = Root + "/Art";
         public const string GeneratedArtDir = ArtDir + "/Generated";

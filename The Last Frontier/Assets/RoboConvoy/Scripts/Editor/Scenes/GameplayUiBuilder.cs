@@ -13,12 +13,20 @@ namespace RoboConvoy.Editor
             var ui = new GameplayUi { Vignette = AddVignette(canvas), Hud = HudBuilder.Build(canvas), Cards = UpgradeBarBuilder.Build(canvas) };
             PinChildren((RectTransform)ui.Hud.transform, top: true);
             PinChildren((RectTransform)ui.Cards[0].transform.parent, top: false);
+            ScenePrefabs.Save(ui.Hud);
+            ui.Cards = ScenePrefabs.Save(ui.Cards[0].transform.parent).GetComponentsInChildren<UpgradeCardView>(true);
             (ui.Banner, ui.BannerText) = BannerBuilder.Build(canvas);
+            ScenePrefabs.Save(ui.Banner);
             FtueBuilder.Build(canvas);
-            ui.Pause = PausePanelBuilder.Build(canvas);
-            ui.Result = ResultPanelBuilder.Build(canvas);
-            ui.Settings = SettingsPanelBuilder.Build(canvas);
+            AddPanels(ui, canvas);
             return ui;
+        }
+
+        private static void AddPanels(GameplayUi ui, RectTransform canvas)
+        {
+            ui.Pause = ScenePrefabs.Save(PausePanelBuilder.Build(canvas));
+            ui.Result = ScenePrefabs.Save(ResultPanelBuilder.Build(canvas));
+            ui.Settings = ScenePrefabs.Spawn<SettingsPanelView>("SettingsPanel", canvas);
         }
 
         private static Image AddVignette(RectTransform canvas)

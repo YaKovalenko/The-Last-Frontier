@@ -18,14 +18,21 @@ namespace RoboConvoy.Editor
         {
             var root = AddRect("Ftue", canvas, stretch: true);
             var group = AddPassiveGroup(root);
-            var dim = AddImage("Dim", root, DimColor, stretch: true).GetComponent<Image>();
-            dim.raycastTarget = false;
+            var dim = AddDim(root);
             var ring = AddRing(root);
             var tip = AddTip(root);
             var hand = AddPointer("Hand", root, "/UI/Wave2/tap_hand.png", new Vector2(200f, 250f));
             var arrow = AddPointer("Arrow", root, "/UI/Wave3/ftue_arrow.png", new Vector2(150f, 150f));
             root.gameObject.SetActive(false);
+            ScenePrefabs.Save(root);
             return CreateDirector(canvas, group, dim, ring, tip, hand, arrow);
+        }
+
+        private static Image AddDim(RectTransform root)
+        {
+            var dim = AddImage("Dim", root, DimColor, stretch: true).GetComponent<Image>();
+            dim.raycastTarget = false;
+            return dim;
         }
 
         private static CanvasGroup AddPassiveGroup(RectTransform root)

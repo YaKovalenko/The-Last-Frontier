@@ -8,7 +8,10 @@ namespace RoboConvoy
     {
         private const float FadeTime = 0.6f;
 
+        private readonly FxSprites _sprites;
         private readonly List<(SpriteRenderer sr, float age, float life)> _decals = new List<(SpriteRenderer, float, float)>();
+
+        public DecalLayer(FxSprites sprites) => _sprites = sprites;
 
         public void Add(SpriteRenderer renderer, float life) => _decals.Add((renderer, 0f, life));
 
@@ -31,7 +34,7 @@ namespace RoboConvoy
 
         private void Remove(int index, SpriteRenderer sr)
         {
-            if (sr != null) Object.Destroy(sr.gameObject);
+            _sprites.Release(sr);
             _decals.RemoveAt(index);
         }
 

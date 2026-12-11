@@ -27,7 +27,7 @@ namespace RoboConvoy
             for (var i = _active.Count - 1; i >= 0; i--)
             {
                 if (_active[i].Step(dt)) continue;
-                Object.Destroy(_active[i].Renderer.gameObject);
+                _sprites.Release(_active[i].Renderer);
                 _active.RemoveAt(i);
             }
         }

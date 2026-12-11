@@ -12,6 +12,7 @@ namespace RoboConvoy.Editor
 {
     internal static class UpgradeBarBuilder
     {
+        private const string CardPrefab = "UpgradeCard";
         private const float CardWidth = 196, CardHeight = 241, CardStep = 234, FirstCardX = 208, CardY = 1660;
         private static readonly Color CostColor = new Color(1f, 0.85f, 0.3f);
 
@@ -27,14 +28,29 @@ namespace RoboConvoy.Editor
             var bar = AddRect("UpgradeBar", canvas, stretch: true);
             AddArt("Panel", bar, HudArt + "upgrade_bar_panel.png", 16, 1636, 1064, 1908);
             var views = new UpgradeCardView[Cards.Length];
-            for (var i = 0; i < Cards.Length; i++)
-                views[i] = AddCard(bar, Cards[i].kind, Cards[i].icon, Rect.MinMaxRect(FirstCardX + i * CardStep, CardY, FirstCardX + i * CardStep + CardWidth, CardY + CardHeight));
+            views[0] = ScenePrefabs.Save(AddCard(bar, Cards[0].kind, Cards[0].icon, CardBox(0)));
+            views[0].name = Cards[0].kind + "Card";
+            for (var i = 1; i < Cards.Length; i++) views[i] = SpawnCard(bar, i);
             return views;
+        }
+
+        private static Rect CardBox(int i) =>
+            Rect.MinMaxRect(FirstCardX + i * CardStep, CardY, FirstCardX + i * CardStep + CardWidth, CardY + CardHeight);
+
+        private static UpgradeCardView SpawnCard(RectTransform bar, int index)
+        {
+            var card = ScenePrefabs.Spawn<UpgradeCardView>(CardPrefab, bar);
+            var box = CardBox(index);
+            card.name = Cards[index].kind + "Card";
+            PlaceRef((RectTransform)card.transform, box.xMin, box.yMin, box.xMax, box.yMax);
+            card.transform.Find("Icon").GetComponent<Image>().sprite = LoadSprite(HudArt + Cards[index].icon);
+            SetEnum(card, "kind", (int)Cards[index].kind);
+            return card;
         }
 
         private static UpgradeCardView AddCard(RectTransform bar, UpgradeKind kind, string icon, Rect box)
         {
-            var rt = AddRect(kind + "Card", bar, stretch: false);
+            var rt = AddRect(CardPrefab, bar, stretch: false);
             PlaceRef(rt, box.xMin, box.yMin, box.xMax, box.yMax);
             var glow = AddArt("Ready", rt, HudArt + "upgrade_card_ready.png", box.xMin - 8, box.yMin - 8, box.xMax + 8, box.yMax + 8);
             var frame = AddFrame(rt);

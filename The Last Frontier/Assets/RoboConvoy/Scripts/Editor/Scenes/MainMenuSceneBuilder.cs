@@ -22,8 +22,8 @@ namespace RoboConvoy.Editor
             CreateCamera();
             CreateEventSystem();
             var canvas = CreateCanvas();
-            var menuView = BuildMenu(canvas);
-            var settingsView = SettingsPanelBuilder.Build(canvas);
+            var menuView = ScenePrefabs.Save(BuildMenu(canvas));
+            var settingsView = ScenePrefabs.Save(SettingsPanelBuilder.Build(canvas));
             var installer = AddSceneContext<MainMenuInstaller>();
             SetRefs(installer, ("mainMenuView", menuView), ("settingsPanelView", settingsView), ("levelCatalog", LevelCatalogBuilder.GetOrCreate()));
             return Save(scene, SceneNames.MainMenu);

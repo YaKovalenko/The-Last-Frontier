@@ -63,6 +63,7 @@ namespace RoboConvoy.Editor
 
         private static CircleCollider2D AddHitbox(GameObject go)
         {
+            go.AddComponent<Rigidbody2D>().bodyType = RigidbodyType2D.Kinematic;
             var hitbox = go.AddComponent<CircleCollider2D>();
             hitbox.radius = 0.7f;
             hitbox.isTrigger = true;

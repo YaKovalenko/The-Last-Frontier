@@ -35,6 +35,7 @@ namespace RoboConvoy.Editor
             var importer = (TextureImporter)assetImporter;
             ConfigureSprite(importer);
             ApplyBorders(importer);
+            MobileTextureFormats.Apply(importer, assetPath);
             importer.textureCompression = assetPath.Contains("/UI/Wave4/") || assetPath.Contains("/Branding/")
                 ? TextureImporterCompression.CompressedHQ
                 : TextureImporterCompression.Compressed;
