@@ -14,6 +14,7 @@ namespace RoboConvoy
         [SerializeField] private GameObject defeatRoot;
         [SerializeField] private TMP_Text victoryInfo;
         [SerializeField] private TMP_Text defeatInfo;
+        [SerializeField] private TMP_Text victoryTime;
         [SerializeField] private Transform victoryPop;
         [SerializeField] private Transform defeatPop;
         [SerializeField] private Button[] replayButtons = new Button[0];
@@ -38,10 +39,17 @@ namespace RoboConvoy
             var info = $"Destroyed {result.Destroyed}/{result.Total}";
             if (victoryInfo != null) victoryInfo.text = info;
             if (defeatInfo != null) defeatInfo.text = info;
+            if (victoryTime != null) victoryTime.text = FormatTime(result.ElapsedSeconds);
             SetInteractable(true);
             gameObject.SetActive(true);
             _popTarget = victory ? victoryPop : defeatPop;
             _popAge = 0f;
+        }
+
+        public static string FormatTime(float seconds)
+        {
+            var s = Mathf.Max(0, Mathf.FloorToInt(seconds));
+            return $"Time {s / 60}:{s % 60:00}";
         }
 
         public void SetVisible(bool visible) => gameObject.SetActive(visible);

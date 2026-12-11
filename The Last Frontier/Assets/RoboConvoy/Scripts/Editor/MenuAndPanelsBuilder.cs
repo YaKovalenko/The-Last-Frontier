@@ -281,8 +281,9 @@ namespace RoboConvoy.Editor
             AddPic("Trophy", victory, "emblem_trophy.png", 290, 170, 790, 470);
             AddPic("Ribbon", victory, "ribbon_victory.png", 150, 440, 930, 640);
             AddRefText("Title", victory, "VICTORY!", 100, Cream, 280, 470, 800, 590, new Color(0.5f, 0.26f, 0.02f), 0.3f);
-            InfoRow(victory, "ReactorRow", 690, "Reactor secured");
-            var victoryInfo = InfoRow(victory, "DestroyedRow", 860, "Destroyed 8/8");
+            InfoRow(victory, "ReactorRow", 655, "Reactor secured", "icon_reactor.png", "/Reactor/active.png");
+            var victoryInfo = InfoRow(victory, "DestroyedRow", 793, "Destroyed 8/8", "icon_destroyed.png", "/VFX/Wave2/wreck_standard.png");
+            var victoryTime = InfoRow(victory, "TimeRow", 931, "Time 0:41", "icon_timer.png", null);
             var vPlay = AddLabeledButton("NextButton", victory, "btn_big_yellow.png", 175, 1060, 905, 1300, "NEXT", 100, Cream,
                 new Color(0.45f, 0.24f, 0.02f));
             var vRestart = AddSquareButton("RestartButton", victory, 225, 1370, 515, 1640, "icon_restart.png", "RESTART");
@@ -296,8 +297,8 @@ namespace RoboConvoy.Editor
             AddPic("Emblem", defeat, "emblem_skull_shield.png", 230, 100, 850, 420);
             AddPic("Ribbon", defeat, "ribbon_defeat.png", 125, 390, 955, 590);
             AddRefText("Title", defeat, "DEFEAT", 100, Cream, 300, 420, 780, 540, new Color(0.4f, 0.05f, 0.04f), 0.3f);
-            InfoRow(defeat, "ReactorRow", 935, "Reactor breached");
-            var defeatInfo = InfoRow(defeat, "DestroyedRow", 1070, "Destroyed 0/8");
+            InfoRow(defeat, "ReactorRow", 935, "Reactor breached", "icon_breach.png", "/Reactor/critical.png");
+            var defeatInfo = InfoRow(defeat, "DestroyedRow", 1070, "Destroyed 0/8", "icon_destroyed.png", "/VFX/Wave2/wreck_standard.png");
             var dRetry = AddLabeledButton("RetryButton", defeat, "btn_big_red.png", 175, 1215, 905, 1435, "RETRY", 96, Cream,
                 new Color(0.4f, 0.04f, 0.03f), "icon_restart.png", Cream);
             var dHome = AddSquareButton("HomeButton", defeat, 215, 1470, 505, 1720, "icon_home.png", "HOME");
@@ -310,6 +311,7 @@ namespace RoboConvoy.Editor
                 ("defeatRoot", defeat.gameObject),
                 ("victoryInfo", victoryInfo),
                 ("defeatInfo", defeatInfo),
+                ("victoryTime", victoryTime),
                 ("settings", dSettings),
                 ("next", vPlay));
             SetArray(view, "replayButtons", vRestart, dRetry);
@@ -319,10 +321,28 @@ namespace RoboConvoy.Editor
         }
 
         /// <summary>Dark stat row with centred text; returns the text so the view can fill it in.</summary>
-        private static TextMeshProUGUI InfoRow(Transform parent, string name, float y0, string text)
+        /// <summary>Stat row: icon, divider, text. Icon = kit icon_* (Wave 4b) or an in-game sprite until it arrives.</summary>
+        private static TextMeshProUGUI InfoRow(Transform parent, string name, float y0, string text, string icon, string fallback)
         {
             var row = AddPic(name, parent, "panel_row.png", 170, y0, 910, y0 + 125);
-            return AddRefText("Text", row, text, 60, Cream, 210, y0 + 25, 870, y0 + 100, Ink, 0.25f).GetComponent<TextMeshProUGUI>();
+            var sprite = AssetDatabase.LoadAssetAtPath<Sprite>(ArtDir + KitArt + icon)
+                ?? (fallback != null ? AssetDatabase.LoadAssetAtPath<Sprite>(ArtDir + fallback) : null);
+            if (sprite != null)
+            {
+                var ic = AddRect("Icon", row, stretch: false);
+                PlaceRef(ic, 205, y0 + 14, 335, y0 + 111);
+                Rebase(ic, row);
+                var img = ic.gameObject.AddComponent<Image>();
+                img.sprite = sprite;
+                img.preserveAspect = true;
+                img.raycastTarget = false;
+                var line = AddImage("Divider", row, new Color(1f, 1f, 1f, 0.18f), stretch: false);
+                PlaceRef(line, 355, y0 + 22, 359, y0 + 103);
+                Rebase(line, row);
+            }
+            var t = AddRefText("Text", row, text, 60, Cream, 385, y0 + 25, 880, y0 + 100, Ink, 0.25f).GetComponent<TextMeshProUGUI>();
+            t.alignment = TextAlignmentOptions.Left;
+            return t;
         }
 
         /// <summary>Entrance animation: fade + overshoot on target, buttons pop one after another.</summary>
