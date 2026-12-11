@@ -33,6 +33,19 @@ namespace RoboConvoy.Editor
         }
 
         [MenuItem("RoboConvoy/Setup/Generate Project Context And Scenes")]
+        /// <summary>App icon (all platforms) and splash logo from Art/Branding.</summary>
+        private static void ConfigureBranding()
+        {
+            var icon = AssetDatabase.LoadAssetAtPath<Texture2D>(ArtDir + "/Branding/app_icon.png");
+            if (icon != null) PlayerSettings.SetIcons(UnityEditor.Build.NamedBuildTarget.Unknown, new[] { icon }, IconKind.Any);
+            var splash = AssetDatabase.LoadAssetAtPath<Sprite>(ArtDir + "/Branding/splash.png");
+            if (splash == null) return;
+            PlayerSettings.SplashScreen.show = true;
+            PlayerSettings.SplashScreen.backgroundColor = new Color(0.08f, 0.09f, 0.16f);
+            PlayerSettings.SplashScreen.drawMode = PlayerSettings.SplashScreen.DrawMode.AllSequential;
+            PlayerSettings.SplashScreen.logos = new[] { PlayerSettings.SplashScreenLogo.Create(2.5f, splash) };
+        }
+
         public static void Generate()
         {
             if (TMP_Settings.defaultFontAsset == null)
@@ -46,6 +59,7 @@ namespace RoboConvoy.Editor
             if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
 
             ReimportArt();
+            ConfigureBranding();
             Directory.CreateDirectory(ScenesDir);
             Directory.CreateDirectory(ResourcesDir);
 
@@ -68,7 +82,7 @@ namespace RoboConvoy.Editor
         }
 
         /// <summary>Bump when the generated scenes/prefabs change so open projects regenerate automatically.</summary>
-        public const int GeneratorVersion = 15;
+        public const int GeneratorVersion = 16;
         private const string VersionStampPath = "ProjectSettings/RoboConvoyGenerator.txt";
 
         public static bool IsUpToDate() =>

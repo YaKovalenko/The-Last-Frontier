@@ -32,8 +32,8 @@ namespace RoboConvoy.Editor
             var name = System.IO.Path.GetFileNameWithoutExtension(assetPath);
             if (assetPath.Contains("/UI/Wave4/") && UiKitBorders.TryGetValue(name, out var b)) importer.spriteBorder = new Vector4(b, b, b, b);
             if (assetPath.EndsWith("ftue_tooltip.png")) importer.spriteBorder = new Vector4(40f, 40f, 40f, 40f);
-            // Screen art is cut from 1080x1920 references and shown 1:1, so keep it crisp.
-            importer.textureCompression = assetPath.Contains("/Screens/") || assetPath.Contains("/UI/Wave4/")
+            // UI kit and branding are shown large, so keep them crisp.
+            importer.textureCompression = assetPath.Contains("/UI/Wave4/") || assetPath.Contains("/Branding/")
                 ? TextureImporterCompression.CompressedHQ
                 : TextureImporterCompression.Compressed;
         }
