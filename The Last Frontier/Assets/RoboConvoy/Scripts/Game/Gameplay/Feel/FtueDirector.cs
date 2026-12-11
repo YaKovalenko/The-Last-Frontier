@@ -8,6 +8,8 @@ namespace RoboConvoy
     public class FtueDirector : MonoBehaviour
     {
         public const string DoneKey = "RoboConvoy.FtueDone";
+        private const float TipWidth = 820f;
+        private const float TipMargin = 32f;
 
         [SerializeField] private RectTransform canvas;
         [SerializeField] private CanvasGroup root;
@@ -209,7 +211,8 @@ namespace RoboConvoy
 
         private void PlaceTip(Vector2 p)
         {
-            var half = canvas.rect.size * 0.5f - tip.rect.size * 0.5f - new Vector2(20f, 40f);
+            tip.sizeDelta = new Vector2(Mathf.Min(TipWidth, canvas.rect.width - TipMargin * 2f), tip.sizeDelta.y);
+            var half = canvas.rect.size * 0.5f - tip.rect.size * 0.5f - new Vector2(TipMargin, 40f);
             tip.anchoredPosition = new Vector2(Mathf.Clamp(p.x, -half.x, half.x), Mathf.Clamp(p.y, -half.y, half.y));
         }
 

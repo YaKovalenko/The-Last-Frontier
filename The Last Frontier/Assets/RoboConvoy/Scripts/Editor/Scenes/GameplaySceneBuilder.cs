@@ -12,6 +12,7 @@ namespace RoboConvoy.Editor
         public static string Build()
         {
             GeneratedTextures.Generate();
+            DerivedArt.Generate();
             var scene = NewEmptyScene();
             var camera = CreateGameplayCamera();
             CreateEventSystem();

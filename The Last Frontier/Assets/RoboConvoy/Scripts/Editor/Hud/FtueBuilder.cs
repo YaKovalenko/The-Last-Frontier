@@ -21,8 +21,8 @@ namespace RoboConvoy.Editor
             var dim = AddDim(root);
             var ring = AddRing(root);
             var tip = AddTip(root);
-            var hand = AddPointer("Hand", root, "/UI/Wave2/tap_hand.png", new Vector2(200f, 250f));
-            var arrow = AddPointer("Arrow", root, "/UI/Wave3/ftue_arrow.png", new Vector2(150f, 150f));
+            var hand = AddPointer("Hand", root, Derived(DerivedArt.Hand), new Vector2(200f, 250f));
+            var arrow = AddPointer("Arrow", root, LoadSprite("/UI/Wave3/ftue_arrow.png"), new Vector2(150f, 150f));
             root.gameObject.SetActive(false);
             ScenePrefabs.Save(root);
             return CreateDirector(canvas, group, dim, ring, tip, hand, arrow);
@@ -54,7 +54,7 @@ namespace RoboConvoy.Editor
         private static (RectTransform rt, Image icon, TextMeshProUGUI text) AddTip(RectTransform root)
         {
             var tip = AddRect("Tip", root, stretch: false);
-            tip.sizeDelta = new Vector2(820f, 230f);
+            tip.sizeDelta = new Vector2(820f, 200f);
             StyleTip(tip.gameObject.AddComponent<Image>());
             var icon = AddTipIcon(tip);
             var text = AddTipText(tip);
@@ -63,7 +63,7 @@ namespace RoboConvoy.Editor
 
         private static void StyleTip(Image image)
         {
-            var art = LoadSprite("/UI/Wave3/ftue_tooltip.png");
+            var art = Derived(DerivedArt.TooltipPanel);
             image.sprite = art;
             image.type = art != null ? Image.Type.Sliced : Image.Type.Simple;
             image.color = art != null ? Color.white : TipFallback;
@@ -74,8 +74,8 @@ namespace RoboConvoy.Editor
         {
             var rt = AddRect("Icon", tip, stretch: false);
             rt.anchorMin = rt.anchorMax = new Vector2(0f, 0.5f);
-            rt.sizeDelta = new Vector2(130f, 130f);
-            rt.anchoredPosition = new Vector2(100f, 0f);
+            rt.sizeDelta = new Vector2(120f, 120f);
+            rt.anchoredPosition = new Vector2(95f, 0f);
             var image = StaticImage(rt, null);
             image.preserveAspect = true;
             return image;
@@ -85,8 +85,8 @@ namespace RoboConvoy.Editor
         {
             var rt = AddText("Text", tip, "", 50, Color.white);
             Stretch(rt);
-            rt.offsetMin = new Vector2(180f, 20f);
-            rt.offsetMax = new Vector2(-40f, -20f);
+            rt.offsetMin = new Vector2(170f, 22f);
+            rt.offsetMax = new Vector2(-36f, -22f);
             var tmp = rt.Tmp();
             tmp.enableAutoSizing = true;
             (tmp.fontSizeMin, tmp.fontSizeMax) = (30, 50);
@@ -94,11 +94,15 @@ namespace RoboConvoy.Editor
             return tmp;
         }
 
-        private static Image AddPointer(string name, RectTransform root, string art, Vector2 size)
+        private static Sprite Derived(string name) => UnityEditor.AssetDatabase.LoadAssetAtPath<Sprite>(DerivedArt.PathOf(name));
+
+        private static Image AddPointer(string name, RectTransform root, Sprite art, Vector2 size)
         {
             var rt = AddRect(name, root, stretch: false);
             rt.sizeDelta = size;
-            return StaticImage(rt, LoadSprite(art));
+            var image = StaticImage(rt, art);
+            image.preserveAspect = true;
+            return image;
         }
 
         private static FtueDirector CreateDirector(RectTransform canvas, CanvasGroup group, Image dim, RectTransform ring,
@@ -110,7 +114,7 @@ namespace RoboConvoy.Editor
             director.transform.SetParent(canvas, false);
             SetRefs(director, ("canvas", canvas), ("root", group), ("dim", dim), ("hand", hand.rectTransform), ("tip", tip.rt),
                 ("tipText", tip.text), ("focusRing", ring), ("arrow", arrow.rectTransform), ("handImage", hand), ("icon", tip.icon));
-            SetRefs(director, ("handUp", LoadSprite("/UI/Wave2/tap_hand.png")), ("handDown", LoadSprite("/UI/Wave3/tap_hand_pressed.png")));
+            SetRefs(director, ("handUp", Derived(DerivedArt.Hand)), ("handDown", Derived(DerivedArt.HandPressed)));
             SetArray(director, "icons", LoadSprite("/UI/Wave3/ftue_icon_reactor.png"), LoadSprite("/UI/Wave3/ftue_icon_hold.png"), LoadSprite("/UI/Wave3/ftue_icon_weak.png"));
             return director;
         }
