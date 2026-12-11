@@ -94,7 +94,8 @@ namespace RoboConvoy
             {
                 case Step.Reactor: SetIcon(0); Show("Stop the robot convoy\nbefore it reaches the <color=#3FD7FF>REACTOR</color>!", 0.55f); break;
                 case Step.Hold: SetIcon(1); Show("<color=#FFD23F>HOLD</color> anywhere to shoot.\nDrag to aim!", 0.45f); break;
-                case Step.Weak: SetIcon(2); Show("Hit the <color=#FFD23F>WEAK POINT</color>!\nIts blast damages neighbours", 0.25f); break;
+                case Step.WaitWeak: AudioService.Instance?.Play("ftue_step_done", 0.6f, 0f); break;
+                case Step.Weak: AudioService.Instance?.Play("ftue_slowmo_in", 0.7f, 0f); SetIcon(2); Show("Hit the <color=#FFD23F>WEAK POINT</color>!\nIts blast damages neighbours", 0.25f); break;
             }
         }
 
@@ -108,6 +109,7 @@ namespace RoboConvoy
 
         private void Show(string text, float dimAlpha)
         {
+            AudioService.Instance?.Play("ftue_tooltip", 0.8f, 0f);
             tipText.text = text;
             dim.color = new Color(0.02f, 0.03f, 0.08f, dimAlpha);
             tip.localScale = Vector3.zero;

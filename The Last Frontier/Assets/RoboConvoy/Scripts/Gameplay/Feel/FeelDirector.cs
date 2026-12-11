@@ -84,6 +84,7 @@ namespace RoboConvoy
         private LineRenderer _bolt;
         private float _boltLeft, _reactorHitStop = -1f;
         private Vector2 _lastKillAt;
+        private float _lastAim;
 
         private static readonly Color HitColor = new Color(1f, 0.93f, 0.55f);
         private static readonly Color SplashColor = new Color(1f, 0.45f, 0.25f);
@@ -339,6 +340,7 @@ namespace RoboConvoy
 
         private void Number(Vector2 at, string value, Color color, float scale)
         {
+            AudioService.Instance?.Play("sfx_damage_number", 0.15f, 0.12f, 0.08f);
             if (numberPrefab == null) return;
             FloatingText item = null;
             foreach (var n in _numbers) if (n.IsDone) { item = n; break; }
@@ -369,6 +371,11 @@ namespace RoboConvoy
             {
                 var on = _input.IsHeld && _session.State == GameState.Playing;
                 _charge.enabled = on;
+                AudioService.Instance?.Loop("sfx_charge", on, 0.18f);
+                var angle = Mathf.Atan2(_turret.AimDirection.y, _turret.AimDirection.x) * Mathf.Rad2Deg;
+                var turning = on && dt > 0f && Mathf.Abs(Mathf.DeltaAngle(_lastAim, angle)) / dt > 25f;
+                _lastAim = angle;
+                AudioService.Instance?.Loop("sfx_turret_rotate", turning, 0.22f);
                 if (on)
                 {
                     _charge.transform.position = _turretView.MuzzlePosition(_level.TurretPivot.position);

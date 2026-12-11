@@ -15,7 +15,11 @@ namespace RoboConvoy
         public Button Settings => settings;
         public Button Home => home;
 
-        public void SetVisible(bool visible) => gameObject.SetActive(visible);
+        public void SetVisible(bool visible)
+        {
+            if (gameObject.activeSelf != visible) AudioService.Instance?.Play(visible ? "ui_panel_open" : "ui_panel_close", 0.7f, 0f);
+            gameObject.SetActive(visible);
+        }
 
         public void SetInteractable(bool value)
         {

@@ -82,7 +82,7 @@ namespace RoboConvoy.Editor
         }
 
         /// <summary>Bump when the generated scenes/prefabs change so open projects regenerate automatically.</summary>
-        public const int GeneratorVersion = 22;
+        public const int GeneratorVersion = 23;
         private const string VersionStampPath = "ProjectSettings/RoboConvoyGenerator.txt";
 
         public static bool IsUpToDate() =>
@@ -178,6 +178,12 @@ namespace RoboConvoy.Editor
             var prev = AddLabeledButton("PrevLevel", menuRoot, "btn_square_blue.png", 120, 1520, 300, 1695, null, 0, Cream, Ink, "icon_play.png", Cream);
             prev.transform.Find("Icon").localRotation = Quaternion.Euler(0f, 0f, 180f);
             var next = AddLabeledButton("NextLevel", menuRoot, "btn_square_blue.png", 780, 1520, 960, 1695, null, 0, Cream, Ink, "icon_play.png", Cream);
+            foreach (var b in new[] { prev, next })
+            {
+                var snd = new SerializedObject(b.GetComponent<UiSound>());
+                snd.FindProperty("click").stringValue = "ui_level_switch";
+                snd.ApplyModifiedPropertiesWithoutUndo();
+            }
             AddPopIn(menuRoot, titlePlate, play, selector, settings);
             SetRefs(menuView, ("play", play), ("settings", settings), ("root", menuRoot.gameObject),
                 ("prevLevel", prev), ("nextLevel", next), ("levelLabel", levelLabel.GetComponent<TextMeshProUGUI>()));

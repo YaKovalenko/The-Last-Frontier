@@ -18,6 +18,10 @@ namespace RoboConvoy
         public Slider MasterVolume => masterVolume;
         public Button Back => back;
 
-        public void SetVisible(bool visible) => gameObject.SetActive(visible);
+        public void SetVisible(bool visible)
+        {
+            if (gameObject.activeSelf != visible) AudioService.Instance?.Play(visible ? "ui_panel_open" : "ui_panel_close", 0.7f, 0f);
+            gameObject.SetActive(visible);
+        }
     }
 }
