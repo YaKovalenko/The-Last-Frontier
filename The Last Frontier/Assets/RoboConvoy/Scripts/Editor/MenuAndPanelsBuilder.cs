@@ -226,7 +226,7 @@ namespace RoboConvoy.Editor
             sliderComp.value = SettingsService.DefaultMasterVolume;
 
             var back = AddLabeledButton("BackButton", screen, "btn_big_yellow.png", 270, 1395, 810, 1595, "BACK", 78, Cream,
-                new Color(0.42f, 0.22f, 0.03f), "icon_left.png", Cream);
+                new Color(0.6f, 0.33f, 0.04f), "icon_left.png", Cream);
             AddPopIn(screen, panel, back);
 
             var view = screen.gameObject.AddComponent<SettingsPanelView>();
@@ -280,7 +280,7 @@ namespace RoboConvoy.Editor
                 bars.fontStyle = FontStyles.Italic;
             }
             var resume = AddLabeledButton("ResumeButton", overlay, "btn_big_yellow.png", 200, 690, 880, 910, "RESUME", 86, Cream,
-                new Color(0.42f, 0.22f, 0.03f), "icon_play.png", Cream);
+                new Color(0.6f, 0.33f, 0.04f), "icon_play.png", Cream);
             var restart = AddSquareButton("RestartButton", overlay, 225, 975, 515, 1250, "icon_restart.png", "RESTART");
             var home = AddSquareButton("HomeButton", overlay, 565, 975, 855, 1250, "icon_home.png", "HOME");
             AddPopIn(overlay, panel, resume, restart, home);
@@ -299,16 +299,16 @@ namespace RoboConvoy.Editor
 
             var victory = AddScreen("Victory", root, "bg_victory.png");
             var vPanel = AddPic("Panel", victory, "panel_main.png", 63, 350, 1017, 1720);
-            AddPic("Trophy", victory, "emblem_trophy.png", 290, 170, 790, 470);
+            AddPic("Trophy", victory, "emblem_trophy.png", 290, 120, 790, 420);
             AddPic("Ribbon", victory, "ribbon_victory.png", 150, 440, 930, 640);
-            AddRefText("Title", victory, "VICTORY!", 110, Color.white, 260, 465, 820, 595, Ink, 0.36f);
+            AddRefText("Title", victory, "VICTORY!", 96, Color.white, 300, 482, 780, 580, new Color(0.45f, 0.18f, 0.02f), 0.32f); // fits the ribbon band
             InfoRow(victory, "ReactorRow", 655, "Reactor secured", "icon_reactor.png", "/Reactor/active.png");
             var victoryInfo = InfoRow(victory, "DestroyedRow", 793, "Destroyed 8/8", "icon_destroyed.png", "/VFX/Wave2/wreck_standard.png");
             var victoryTime = InfoRow(victory, "TimeRow", 931, "Time 0:41", "icon_timer.png", null);
             var vPlay = AddLabeledButton("NextButton", victory, "btn_big_yellow.png", 175, 1060, 905, 1300, "NEXT", 100, Cream,
-                new Color(0.42f, 0.22f, 0.03f));
-            var vRestart = AddSquareButton("RestartButton", victory, 225, 1370, 515, 1640, "icon_restart.png", "RESTART");
-            var vHome = AddSquareButton("HomeButton", victory, 565, 1370, 855, 1640, "icon_home.png", "HOME");
+                new Color(0.6f, 0.33f, 0.04f));
+            var vRestart = AddSquareButton("RestartButton", victory, 225, 1335, 515, 1595, "icon_restart.png", "RESTART");
+            var vHome = AddSquareButton("HomeButton", victory, 565, 1335, 855, 1595, "icon_home.png", "HOME");
             AddPopIn(victory, vPanel, vPlay, vRestart, vHome);
             AddPulse(vPlay.transform, 0.03f);
 
@@ -322,8 +322,8 @@ namespace RoboConvoy.Editor
             var defeatInfo = InfoRow(defeat, "DestroyedRow", 1070, "Destroyed 0/8", "icon_destroyed.png", "/VFX/Wave2/wreck_standard.png");
             var dRetry = AddLabeledButton("RetryButton", defeat, "btn_big_red.png", 175, 1215, 905, 1435, "RETRY", 90, Color.white,
                 new Color(0.4f, 0.04f, 0.03f), "icon_restart.png", Cream);
-            var dHome = AddSquareButton("HomeButton", defeat, 215, 1450, 505, 1690, "icon_home.png", "HOME");
-            var dSettings = AddSquareButton("SettingsButton", defeat, 575, 1450, 865, 1690, "icon_settings.png", "SETTINGS");
+            var dHome = AddSquareButton("HomeButton", defeat, 215, 1420, 505, 1660, "icon_home.png", "HOME");
+            var dSettings = AddSquareButton("SettingsButton", defeat, 575, 1420, 865, 1660, "icon_settings.png", "SETTINGS");
             AddPopIn(defeat, dPanel, dRetry, dHome, dSettings);
 
             var view = root.gameObject.AddComponent<ResultView>();
@@ -351,7 +351,7 @@ namespace RoboConvoy.Editor
             if (sprite != null)
             {
                 var ic = AddRect("Icon", row, stretch: false);
-                PlaceRef(ic, 205, y0 + 14, 335, y0 + 111);
+                PlaceRef(ic, 215, y0 + 22, 325, y0 + 103);
                 Rebase(ic, row);
                 var img = ic.gameObject.AddComponent<Image>();
                 img.sprite = sprite;
@@ -361,7 +361,7 @@ namespace RoboConvoy.Editor
                 PlaceRef(line, 355, y0 + 22, 359, y0 + 103);
                 Rebase(line, row);
             }
-            var t = AddRefText("Text", row, text, 52, Color.white, 385, y0 + 27, 880, y0 + 98, Ink, 0.28f).GetComponent<TextMeshProUGUI>();
+            var t = AddRefText("Text", row, text, 52, Cream, 385, y0 + 27, 880, y0 + 98, Ink, 0.32f).GetComponent<TextMeshProUGUI>();
             t.alignment = TextAlignmentOptions.Left;
             return t;
         }
