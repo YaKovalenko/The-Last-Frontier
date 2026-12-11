@@ -32,6 +32,7 @@ namespace RoboConvoy
         private float _punchLeft, _bobPhase;
 
         public int Index => _module.Index;
+        public SpriteRenderer BodyRenderer => body.Renderer;
         public ModuleKind Kind => _module.Kind;
         public bool IsAlive => _module != null && _module.IsAlive;
         public Vector2 Position => transform.position;

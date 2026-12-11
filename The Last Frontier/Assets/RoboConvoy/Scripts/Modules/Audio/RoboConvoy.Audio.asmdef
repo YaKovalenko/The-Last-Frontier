@@ -1,12 +1,14 @@
 {
-    "name": "RoboConvoy",
+    "name": "RoboConvoy.Audio",
     "rootNamespace": "RoboConvoy",
-    "references": ["Zenject", "UnityEngine.UI", "Unity.TextMeshPro", "Unity.InputSystem"],
+    "references": ["RoboConvoy.Settings", "Zenject", "UnityEngine.UI"],
     "includePlatforms": [],
     "excludePlatforms": [],
     "allowUnsafeCode": false,
     "overrideReferences": false,
+    "precompiledReferences": [],
     "autoReferenced": true,
     "defineConstraints": [],
+    "versionDefines": [],
     "noEngineReferences": false
 }

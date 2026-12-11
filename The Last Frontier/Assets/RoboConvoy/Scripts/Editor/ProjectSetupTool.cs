@@ -76,7 +76,7 @@ namespace RoboConvoy.Editor
             Debug.Log("[RoboConvoy] ProjectContext, Bootstrap, MainMenu and Gameplay generated.");
         }
 
-        public const int GeneratorVersion = 33;
+        public const int GeneratorVersion = 34;
         private const string VersionStampPath = "ProjectSettings/RoboConvoyGenerator.txt";
 
         public static bool IsUpToDate() =>

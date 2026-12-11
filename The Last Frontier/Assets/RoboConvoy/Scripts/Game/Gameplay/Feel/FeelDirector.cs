@@ -23,9 +23,6 @@ namespace RoboConvoy
 
         [Header("Leftovers")]
         [SerializeField] private Sprite[] scorches = new Sprite[0];
-        [SerializeField] private Sprite wreckStandard;
-        [SerializeField] private Sprite wreckWeak;
-        [SerializeField] private float wreckWidth = 1.35f;
         [SerializeField] private float scorchWidth = 1.7f;
         [SerializeField] private int scorchOrder = 3;
 
@@ -299,20 +296,19 @@ namespace RoboConvoy
             _lastKillAt = At(m.Index);
             if (shake != null) shake.Add(m.Kind == ModuleKind.WeakPoint ? chainShake : killShake);
             if (m.Kind == ModuleKind.WeakPoint) HitStop();
-            Leftovers(At(m.Index), m.Kind);
+            Leftovers(At(m.Index), m.Index);
             if (_session.Destroyed == _session.Total) ShowBanner("CONVOY DESTROYED!");
             else if (_kills >= 2 && cause == DamageCause.Splash) Number(At(m.Index), "KO!", KillColor, 1.6f);
         }
 
         private void OnChain(ConvoyModule source, int hits) => ShowBanner(hits > 1 ? $"CHAIN REACTION x{hits}!" : "CHAIN REACTION!");
 
-        private void Leftovers(Vector2 at, ModuleKind kind)
+        private void Leftovers(Vector2 at, int index)
         {
             if (scorches.Length > 0)
                 Decal("Scorch", scorches[Random.Range(0, scorches.Length)], at + Vector2.down * 0.2f, scorchWidth, scorchOrder,
                     Random.Range(0f, 360f), scorchLife);
-            var wreck = kind == ModuleKind.WeakPoint && wreckWeak != null ? wreckWeak : wreckStandard;
-            if (wreck != null) Decal("Wreck", wreck, at, wreckWidth, 1000 - Mathf.RoundToInt(at.y * 20f) - 5, 0f, wreckLife);
+            Wreck(_convoy.Views[index].BodyRenderer);
         }
 
         private readonly List<(SpriteRenderer sr, float age, float life)> _decals = new List<(SpriteRenderer, float, float)>();
@@ -330,6 +326,21 @@ namespace RoboConvoy
                 var c = sr.color; c.a = fade; sr.color = c;
                 _decals[i] = (sr, age, life);
             }
+        }
+
+        private void Wreck(SpriteRenderer body)
+        {
+            if (body == null || body.sprite == null) return;
+            var go = new GameObject("Wreck");
+            go.transform.SetParent(transform, false);
+            go.transform.SetPositionAndRotation(body.transform.position, body.transform.rotation);
+            go.transform.localScale = body.transform.lossyScale;
+            var sr = go.AddComponent<SpriteRenderer>();
+            sr.sprite = body.sprite;
+            sr.flipX = body.flipX;
+            sr.color = new Color(0.22f, 0.2f, 0.2f, 1f);
+            sr.sortingOrder = body.sortingOrder - 1;
+            _decals.Add((sr, 0f, wreckLife));
         }
 
         private void Decal(string name, Sprite sprite, Vector2 at, float width, int order, float angle, float life = 3f)

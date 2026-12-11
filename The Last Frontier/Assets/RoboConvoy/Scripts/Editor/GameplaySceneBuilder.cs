@@ -88,8 +88,6 @@ namespace RoboConvoy.Editor
                 ("bannerText", bannerLabel.GetComponent<TextMeshProUGUI>()),
                 ("dangerVignette", vignette));
             SetRefs(feel,
-                ("wreckStandard", AssetDatabase.LoadAssetAtPath<Sprite>(ArtDir + "/VFX/Wave2/wreck_standard.png")),
-                ("wreckWeak", AssetDatabase.LoadAssetAtPath<Sprite>(ArtDir + "/VFX/Wave2/wreck_weak.png")),
                 ("rocketSprite", AssetDatabase.LoadAssetAtPath<Sprite>(ArtDir + "/VFX/Wave5/rocket_00.png")),
                 ("coinPop", AssetDatabase.LoadAssetAtPath<Sprite>(ArtDir + "/VFX/Wave5/coin_pop.png")),
                 ("shieldCap", AssetDatabase.LoadAssetAtPath<Sprite>(ArtDir + "/VFX/Wave5/shield_cap.png")),
@@ -169,7 +167,7 @@ namespace RoboConvoy.Editor
             AddArt("ReactorIcon", hud, "/UI/Wave4/icon_reactor.png", 258, 128, 366, 230);
             var reactorRoot = AddRect("ReactorText", hud, stretch: false);
             PlaceRef(reactorRoot, 352, 156, 768, 204);
-            var reactorLabel = AddRefText("ReactorLabel", reactorRoot, "1000 / 1000", 30, Color.white, 352, 158, 768, 202, Ink, 0.3f);
+            var reactorLabel = AddRefText("ReactorLabel", reactorRoot, "1000 / 1000", 38, Color.white, 352, 152, 768, 206, Ink, 0.32f);
 
             var view = hud.gameObject.AddComponent<HudView>();
             SetArray(view, "waveDots", dots);
@@ -361,7 +359,7 @@ namespace RoboConvoy.Editor
 
             var shadowGo = new GameObject("Shadow");
             shadowGo.transform.SetParent(go.transform, false);
-            shadowGo.transform.localPosition = new Vector3(0f, -0.6f, 0f);
+            shadowGo.transform.localPosition = new Vector3(0f, -0.5f, 0f);
             shadowGo.transform.localScale = new Vector3(5.2f, 1.8f, 1f);
             var shadow = shadowGo.AddComponent<SpriteRenderer>();
             shadow.sprite = GeneratedSprite("soft_circle");
@@ -371,7 +369,7 @@ namespace RoboConvoy.Editor
             var bodyGo = new GameObject("Body");
             bodyGo.transform.SetParent(go.transform, false);
             bodyGo.transform.localScale = Vector3.one * 2.2f;
-            bodyGo.transform.localPosition = new Vector3(0f, -0.14f, 0f);
+            bodyGo.transform.localPosition = new Vector3(0f, 0.05f, 0f);
             var bodyRenderer = bodyGo.AddComponent<SpriteRenderer>();
             bodyRenderer.sprite = AssetDatabase.LoadAssetAtPath<Sprite>(ArtDir + "/Convoy/Standard/Standard_00.png");
             var body = bodyGo.AddComponent<DirectionalSpriteView>();

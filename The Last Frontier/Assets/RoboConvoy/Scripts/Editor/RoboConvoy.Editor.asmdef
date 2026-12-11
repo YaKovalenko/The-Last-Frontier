@@ -1,7 +1,7 @@
 {
     "name": "RoboConvoy.Editor",
     "rootNamespace": "RoboConvoy.Editor",
-    "references": ["RoboConvoy", "Zenject", "UnityEngine.UI", "Unity.TextMeshPro", "Unity.TextMeshPro.Editor", "Unity.InputSystem"],
+    "references": ["RoboConvoy", "RoboConvoy.Core", "RoboConvoy.Settings", "RoboConvoy.Audio", "RoboConvoy.Haptics", "RoboConvoy.UI.Animation", "RoboConvoy.DirectionalSprites", "Zenject", "UnityEngine.UI", "Unity.TextMeshPro", "Unity.TextMeshPro.Editor", "Unity.InputSystem"],
     "includePlatforms": ["Editor"],
     "excludePlatforms": [],
     "allowUnsafeCode": false,
