@@ -19,7 +19,6 @@ A mobile 2D portrait shooter: a convoy of robots crawls toward a reactor, and yo
   - `Assets/RoboConvoy/Scripts` holds the code (asmdef `RoboConvoy`, editor code in `RoboConvoy.Editor`).
   - `Assets/RoboConvoy/Resources/ProjectContext.prefab` is the Zenject composition root.
   - `Assets/RoboConvoy/Scenes` holds `Bootstrap` (build index 0, forwards to the menu), `MainMenu` and `Gameplay`.
-- `ArtSource/` holds screen references, source atlases and the Art Bible. They are not imported into Unity.
 
 ## First launch
 
@@ -49,7 +48,6 @@ ProjectContext (Resources/ProjectContext.prefab)
 ## Known gaps in the art pack
 
 - The turret has only `Turret/base.png`. There are no directional frames for the turret head.
-- Combat VFX exist only as the source atlas `ArtSource/SourceAtlases/Combat_VFX.png` and are not cut into sprites.
 - Standard and WeakPoint atlases checked by eye: 00 = facing the camera (down), 04 = left, 08 = back (up), 12 = right, consistent between the two. Pivots match (centred). Leader/Armored are not used and were not checked.
 - `Combat_VFX.png` (including the 16 turret-head frames) sits on an opaque background, so it cannot be used without masking. Effects are built from particles on generated circles plus the debris sprites.
 - The weak point back view (08) has no yellow, so the marker above the robot is a separate sprite.
