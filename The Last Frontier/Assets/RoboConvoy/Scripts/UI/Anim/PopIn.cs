@@ -73,7 +73,9 @@ namespace RoboConvoy
                 for (var i = 0; i < _followers.Length; i++)
                 {
                     _followers[i].anchoredPosition = centre + (_followPos[i] - centre) * s;
-                    _followers[i].localScale = _followScale[i] * s;
+                    var press = _followers[i].GetComponent<PressScale>();
+                    if (press != null) press.Entrance = s; // PressScale owns localScale; never write it directly
+                    else _followers[i].localScale = _followScale[i] * s;
                 }
             }
             for (var i = 0; i < stagger.Length; i++)

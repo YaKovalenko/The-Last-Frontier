@@ -27,7 +27,7 @@ namespace RoboConvoy
             _view.Haptics.onValueChanged.AddListener(_settings.SetHaptics);
             _view.MasterVolume.onValueChanged.AddListener(_settings.SetMasterVolume);
             _view.Back.onClick.AddListener(Close);
-            _view.Haptics.interactable = _haptics.IsSupported;
+            _view.Haptics.interactable = true;
             _view.SetVisible(false);
         }
 
@@ -47,7 +47,7 @@ namespace RoboConvoy
             _onBack = onBack;
             _view.Music.SetIsOnWithoutNotify(_settings.MusicEnabled);
             _view.Sfx.SetIsOnWithoutNotify(_settings.SfxEnabled);
-            _view.Haptics.SetIsOnWithoutNotify(_settings.HapticsEnabled && _haptics.IsSupported);
+            _view.Haptics.SetIsOnWithoutNotify(_settings.HapticsEnabled);
             _view.MasterVolume.SetValueWithoutNotify(_settings.MasterVolume);
             _view.SetVisible(true);
             IsOpen = true;

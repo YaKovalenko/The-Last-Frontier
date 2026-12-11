@@ -82,7 +82,7 @@ namespace RoboConvoy.Editor
         }
 
         /// <summary>Bump when the generated scenes/prefabs change so open projects regenerate automatically.</summary>
-        public const int GeneratorVersion = 26;
+        public const int GeneratorVersion = 29;
         private const string VersionStampPath = "ProjectSettings/RoboConvoyGenerator.txt";
 
         public static bool IsUpToDate() =>
@@ -161,12 +161,13 @@ namespace RoboConvoy.Editor
 
             // Main menu from the UI kit, laid out like ArtSource/Generated/Wave4 (no currencies / shop / profile per spec §4).
             var menuRoot = AddScreen("MainMenu", canvas, "bg_menu.png");
-            var titlePlate = AddPic("TitlePlate", menuRoot, "panel_level_select.png", 95, 115, 985, 485);
-            AddRefText("TitleTop", titlePlate, "THE LAST", 124, Cream, 210, 165, 870, 295, Ink, 0.36f);
-            var frontier = AddRefText("TitleBottom", titlePlate, "FRONTIER", 200, Color.white, 140, 275, 940, 450, Ink, 0.36f).GetComponent<TextMeshProUGUI>();
+            var titlePlate = AddPic("TitlePlate", menuRoot, "panel_level_select.png", 95, 175, 985, 545);
+            AddRefText("TitleTop", titlePlate, "THE LAST", 124, Cream, 170, 225, 910, 355, Ink, 0.36f).GetComponent<TextMeshProUGUI>().characterSpacing = 8f;
+            var frontier = AddRefText("TitleBottom", titlePlate, "FRONTIER", 200, Color.white, 125, 335, 955, 510, Ink, 0.36f).GetComponent<TextMeshProUGUI>();
+            frontier.characterSpacing = 8f;
             frontier.enableVertexGradient = true; // yellow to orange, like the logo in the mock-up
             frontier.colorGradient = new VertexGradient(new Color(1f, 0.96f, 0.45f), new Color(1f, 0.96f, 0.45f), new Color(0.98f, 0.4f, 0.02f), new Color(0.98f, 0.4f, 0.02f));
-            var settings = AddPicButton("SettingsButton", menuRoot, "btn_settings.png", 905, 30, 1050, 170);
+            var settings = AddPicButton("SettingsButton", menuRoot, "btn_settings.png", 944, 24, 1064, 144);
             var play = AddLabeledButton("PlayButton", menuRoot, "btn_big_yellow.png", 110, 1120, 970, 1430, null, 0, Cream, Ink, "icon_play.png", IconOnYellow);
             AddPulse(play.transform, 0.035f);
 

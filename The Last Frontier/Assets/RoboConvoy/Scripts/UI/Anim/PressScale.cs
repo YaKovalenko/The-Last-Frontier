@@ -24,7 +24,7 @@ namespace RoboConvoy
         {
             _button = GetComponent<Button>();
             _pulse = GetComponent<IdlePulse>();
-            _baseScale = transform.localScale;
+            _baseScale = Vector3.one;
         }
 
         private void OnDisable()
