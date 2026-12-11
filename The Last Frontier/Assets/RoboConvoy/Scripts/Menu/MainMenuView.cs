@@ -24,7 +24,7 @@ namespace RoboConvoy
 
         public void SetLevel(int number, int count, string title)
         {
-            if (levelLabel != null) levelLabel.text = $"LEVEL {number}\n<size=62%><color=#FFD23F>{title.ToUpperInvariant()}</color></size>";
+            if (levelLabel != null) levelLabel.text = $"LEVEL {number}\n<size=62%>{title.ToUpperInvariant()}</size>";
             var many = count > 1;
             if (prevLevel != null) prevLevel.gameObject.SetActive(many);
             if (nextLevel != null) nextLevel.gameObject.SetActive(many);

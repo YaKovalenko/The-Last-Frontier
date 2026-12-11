@@ -83,6 +83,12 @@ namespace RoboConvoy.Editor
             var rt = AddPic(name, parent, icon, x0, y0, x1, y1);
             Rebase(rt, parent);
             rt.GetComponent<Image>().color = tint;
+            var outline = rt.gameObject.AddComponent<Outline>();
+            outline.effectColor = new Color(Ink.r, Ink.g, Ink.b, 0.9f);
+            outline.effectDistance = new Vector2(4f, -4f);
+            var drop = rt.gameObject.AddComponent<Shadow>();
+            drop.effectColor = new Color(0f, 0f, 0f, 0.45f);
+            drop.effectDistance = new Vector2(0f, -7f);
             return rt;
         }
 
@@ -132,19 +138,19 @@ namespace RoboConvoy.Editor
             float w = x1 - x0, h = y1 - y0, cy = (y0 + y1) * 0.5f;
             if (string.IsNullOrEmpty(label))
             {
-                if (icon != null) AddIcon("Icon", rt, icon, x0 + w * 0.36f, y0 + h * 0.2f, x1 - w * 0.36f, y1 - h * 0.25f, iconTint ?? Cream);
+                if (icon != null) { var s = Mathf.Min(w, h) * 0.6f; AddIcon("Icon", rt, icon, (x0 + x1) * 0.5f - s * 0.5f, (y0 + y1) * 0.5f - s * 0.55f, (x0 + x1) * 0.5f + s * 0.5f, (y0 + y1) * 0.5f + s * 0.45f, iconTint ?? Cream); }
                 return button;
             }
             if (icon == null)
             {
-                AddRefText("Label", rt, label, textSize, textColor, x0 + w * 0.1f, cy - textSize * 0.62f, x1 - w * 0.1f, cy + textSize * 0.55f, outline, 0.25f);
+                AddRefText("Label", rt, label, textSize, textColor, x0 + w * 0.1f, cy - textSize * 0.62f, x1 - w * 0.1f, cy + textSize * 0.55f, Ink, 0.32f);
                 return button;
             }
             var iconSize = textSize * 1.3f;
             var labelWidth = label.Length * textSize * 0.56f;
             var left = (x0 + x1) * 0.5f - (iconSize + 24f + labelWidth) * 0.5f;
             AddIcon("Icon", rt, icon, left, cy - iconSize * 0.55f, left + iconSize, cy + iconSize * 0.45f, iconTint ?? Cream);
-            AddRefText("Label", rt, label, textSize, textColor, left + iconSize + 24f, cy - textSize * 0.62f, left + iconSize + 24f + labelWidth, cy + textSize * 0.55f, outline, 0.25f);
+            AddRefText("Label", rt, label, textSize, textColor, left + iconSize + 24f, cy - textSize * 0.62f, left + iconSize + 24f + labelWidth, cy + textSize * 0.55f, Ink, 0.32f);
             return button;
         }
 
@@ -155,7 +161,7 @@ namespace RoboConvoy.Editor
             var rt = (RectTransform)button.transform;
             float w = x1 - x0, h = y1 - y0;
             AddIcon("Icon", rt, icon, x0 + w * 0.3f, y0 + h * 0.14f, x1 - w * 0.3f, y0 + h * 0.58f, Cream);
-            AddRefText("Label", rt, caption, 44, Cream, x0 + w * 0.08f, y0 + h * 0.6f, x1 - w * 0.08f, y0 + h * 0.84f, Ink, 0.28f);
+            AddRefText("Label", rt, caption, 46, Color.white, x0 + w * 0.08f, y0 + h * 0.6f, x1 - w * 0.08f, y0 + h * 0.84f, Ink, 0.32f);
             return button;
         }
 
@@ -167,14 +173,14 @@ namespace RoboConvoy.Editor
             var panel = AddPic("Panel", screen, "panel_main.png", 52, 333, 1028, 1540);
             var badge = AddPic("Badge", screen, "btn_hex.png", 418, 230, 662, 440);
             AddIcon("Gear", badge, "icon_settings.png", 480, 270, 600, 395, Cream);
-            AddRefText("Title", screen, "SETTINGS", 84, Cream, 250, 460, 830, 560, Ink, 0.3f);
+            AddRefText("Title", screen, "SETTINGS", 92, Cream, 250, 455, 830, 565, Ink, 0.36f);
 
             Toggle Row(string id, string label, string icon, float y0, float y1)
             {
                 var row = AddPic(id + "Row", screen, "panel_row.png", 160, y0, 920, y1);
                 var cy = (y0 + y1) * 0.5f;
-                AddIcon("Icon", row, icon, 200, cy - 46, 300, cy + 46, Cream);
-                AddRefText("Label", row, label, 56, Cream, 335, cy - 36, 640, cy + 34, Ink, 0.25f)
+                AddIcon("Icon", row, icon, 190, cy - 52, 310, cy + 52, Cream);
+                AddRefText("Label", row, label, 60, Cream, 335, cy - 38, 660, cy + 36, Ink, 0.3f)
                     .GetComponent<TextMeshProUGUI>().alignment = TextAlignmentOptions.Left;
                 return AddKitToggle(id + "Toggle", screen, 690, cy - 50, 880, cy + 50);
             }
@@ -201,7 +207,8 @@ namespace RoboConvoy.Editor
             handleArea.offsetMax = new Vector2(-30, 0);
             var handle = AddImage("Handle", handleArea, Color.white, stretch: false);
             handle.GetComponent<Image>().sprite = Kit("slider_knob.png");
-            handle.sizeDelta = new Vector2(84, 84);
+            handle.GetComponent<Image>().preserveAspect = true;
+            handle.sizeDelta = new Vector2(92, 92);
             var sliderComp = slider.gameObject.AddComponent<Slider>();
             sliderComp.fillRect = fill;
             sliderComp.handleRect = handle;
@@ -210,8 +217,8 @@ namespace RoboConvoy.Editor
             sliderComp.maxValue = 1f;
             sliderComp.value = SettingsService.DefaultMasterVolume;
 
-            var back = AddLabeledButton("BackButton", screen, "btn_big_yellow.png", 300, 1420, 780, 1580, "BACK", 66, IconOnYellow,
-                new Color(1f, 0.85f, 0.4f), "icon_left.png", IconOnYellow);
+            var back = AddLabeledButton("BackButton", screen, "btn_big_yellow.png", 270, 1395, 810, 1595, "BACK", 72, Color.white,
+                Ink, "icon_left.png", Color.white);
             AddPopIn(screen, panel, back);
 
             var view = screen.gameObject.AddComponent<SettingsPanelView>();
@@ -252,13 +259,18 @@ namespace RoboConvoy.Editor
 
         private static PauseView CreatePausePanel(RectTransform canvas)
         {
-            var overlay = AddImage("PausePanel", canvas, new Color(0.03f, 0.03f, 0.08f, 0.6f), stretch: true); // blocks gameplay input
+            var overlay = AddImage("PausePanel", canvas, new Color(0.02f, 0.02f, 0.06f, 0.72f), stretch: true); // blocks gameplay input, darkens the field like the mock-up
             var panel = AddPic("Panel", overlay, "panel_main.png", 110, 380, 970, 1420);
             var badge = AddPic("Badge", panel, "btn_hex.png", 420, 300, 660, 500);
             Rebase(badge, panel);
             AddIcon("Glyph", badge, "icon_pause.png", 490, 345, 590, 455, new Color(1f, 0.78f, 0.2f));
-            AddRefText("Title", panel, "PAUSED", 96, Cream, 250, 540, 830, 650, Ink, 0.3f);
-            var resume = AddLabeledButton("ResumeButton", overlay, "btn_big_yellow.png", 200, 690, 880, 910, "RESUME", 80, Cream,
+            AddRefText("Title", panel, "PAUSED", 104, Cream, 250, 535, 830, 655, Ink, 0.36f);
+            foreach (var (bx0, bx1) in new[] { (160f, 300f), (780f, 920f) })
+            {
+                var bars = AddRefText("Bars", panel, "=", 120, new Color(1f, 0.72f, 0.12f), bx0, 545, bx1, 650, Ink, 0.2f).GetComponent<TextMeshProUGUI>();
+                bars.fontStyle = FontStyles.Italic;
+            }
+            var resume = AddLabeledButton("ResumeButton", overlay, "btn_big_yellow.png", 200, 690, 880, 910, "RESUME", 84, Color.white,
                 new Color(0.45f, 0.24f, 0.02f), "icon_play.png", Cream);
             var restart = AddSquareButton("RestartButton", overlay, 225, 975, 515, 1250, "icon_restart.png", "RESTART");
             var home = AddSquareButton("HomeButton", overlay, 565, 975, 855, 1250, "icon_home.png", "HOME");
@@ -280,11 +292,11 @@ namespace RoboConvoy.Editor
             var vPanel = AddPic("Panel", victory, "panel_main.png", 63, 350, 1017, 1720);
             AddPic("Trophy", victory, "emblem_trophy.png", 290, 170, 790, 470);
             AddPic("Ribbon", victory, "ribbon_victory.png", 150, 440, 930, 640);
-            AddRefText("Title", victory, "VICTORY!", 100, Cream, 280, 470, 800, 590, new Color(0.5f, 0.26f, 0.02f), 0.3f);
+            AddRefText("Title", victory, "VICTORY!", 108, Color.white, 260, 465, 820, 595, Ink, 0.36f);
             InfoRow(victory, "ReactorRow", 655, "Reactor secured", "icon_reactor.png", "/Reactor/active.png");
             var victoryInfo = InfoRow(victory, "DestroyedRow", 793, "Destroyed 8/8", "icon_destroyed.png", "/VFX/Wave2/wreck_standard.png");
             var victoryTime = InfoRow(victory, "TimeRow", 931, "Time 0:41", "icon_timer.png", null);
-            var vPlay = AddLabeledButton("NextButton", victory, "btn_big_yellow.png", 175, 1060, 905, 1300, "NEXT", 100, Cream,
+            var vPlay = AddLabeledButton("NextButton", victory, "btn_big_yellow.png", 175, 1060, 905, 1300, "NEXT", 110, Color.white,
                 new Color(0.45f, 0.24f, 0.02f));
             var vRestart = AddSquareButton("RestartButton", victory, 225, 1370, 515, 1640, "icon_restart.png", "RESTART");
             var vHome = AddSquareButton("HomeButton", victory, 565, 1370, 855, 1640, "icon_home.png", "HOME");
@@ -296,10 +308,10 @@ namespace RoboConvoy.Editor
             AddPic("Scene", defeat, "defeat_scene.png", 125, 600, 955, 905);
             AddPic("Emblem", defeat, "emblem_skull_shield.png", 230, 100, 850, 420);
             AddPic("Ribbon", defeat, "ribbon_defeat.png", 125, 390, 955, 590);
-            AddRefText("Title", defeat, "DEFEAT", 100, Cream, 300, 420, 780, 540, new Color(0.4f, 0.05f, 0.04f), 0.3f);
+            AddRefText("Title", defeat, "DEFEAT", 108, Color.white, 280, 415, 800, 545, Ink, 0.36f);
             InfoRow(defeat, "ReactorRow", 935, "Reactor breached", "icon_breach.png", "/Reactor/critical.png");
             var defeatInfo = InfoRow(defeat, "DestroyedRow", 1070, "Destroyed 0/8", "icon_destroyed.png", "/VFX/Wave2/wreck_standard.png");
-            var dRetry = AddLabeledButton("RetryButton", defeat, "btn_big_red.png", 175, 1215, 905, 1435, "RETRY", 96, Cream,
+            var dRetry = AddLabeledButton("RetryButton", defeat, "btn_big_red.png", 175, 1215, 905, 1435, "RETRY", 100, Color.white,
                 new Color(0.4f, 0.04f, 0.03f), "icon_restart.png", Cream);
             var dHome = AddSquareButton("HomeButton", defeat, 215, 1470, 505, 1720, "icon_home.png", "HOME");
             var dSettings = AddSquareButton("SettingsButton", defeat, 575, 1470, 865, 1720, "icon_settings.png", "SETTINGS");
@@ -340,7 +352,7 @@ namespace RoboConvoy.Editor
                 PlaceRef(line, 355, y0 + 22, 359, y0 + 103);
                 Rebase(line, row);
             }
-            var t = AddRefText("Text", row, text, 60, Cream, 385, y0 + 25, 880, y0 + 100, Ink, 0.25f).GetComponent<TextMeshProUGUI>();
+            var t = AddRefText("Text", row, text, 58, Color.white, 385, y0 + 27, 880, y0 + 98, Ink, 0.28f).GetComponent<TextMeshProUGUI>();
             t.alignment = TextAlignmentOptions.Left;
             return t;
         }

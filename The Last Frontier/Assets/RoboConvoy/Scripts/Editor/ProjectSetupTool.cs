@@ -137,19 +137,23 @@ namespace RoboConvoy.Editor
 
             // Main menu from the UI kit, laid out like ArtSource/Generated/Wave4 (no currencies / shop / profile per spec §4).
             var menuRoot = AddScreen("MainMenu", canvas, "bg_menu.png");
-            var titlePlate = AddPic("TitlePlate", menuRoot, "panel_level_select.png", 100, 110, 980, 470);
-            AddRefText("TitleTop", titlePlate, "THE LAST", 120, Cream, 200, 160, 880, 290, Ink, 0.3f);
-            AddRefText("TitleBottom", titlePlate, "FRONTIER", 190, new Color(1f, 0.74f, 0.1f), 150, 270, 930, 440, new Color(0.35f, 0.16f, 0.02f), 0.3f);
+            var titlePlate = AddPic("TitlePlate", menuRoot, "panel_level_select.png", 95, 115, 985, 485);
+            AddRefText("TitleTop", titlePlate, "THE LAST", 124, Cream, 210, 165, 870, 295, Ink, 0.36f);
+            var frontier = AddRefText("TitleBottom", titlePlate, "FRONTIER", 200, Color.white, 140, 275, 940, 450, Ink, 0.36f).GetComponent<TextMeshProUGUI>();
+            frontier.enableVertexGradient = true; // yellow to orange, like the logo in the mock-up
+            frontier.colorGradient = new VertexGradient(new Color(1f, 0.88f, 0.25f), new Color(1f, 0.88f, 0.25f), new Color(1f, 0.56f, 0.08f), new Color(1f, 0.56f, 0.08f));
+            frontier.fontStyle = FontStyles.Italic;
             var settings = AddPicButton("SettingsButton", menuRoot, "btn_settings.png", 905, 30, 1050, 170);
-            var play = AddLabeledButton("PlayButton", menuRoot, "btn_big_yellow.png", 150, 1140, 930, 1410, null, 0, Cream, Ink, "icon_play.png", IconOnYellow);
+            var play = AddLabeledButton("PlayButton", menuRoot, "btn_big_yellow.png", 110, 1120, 970, 1430, null, 0, Cream, Ink, "icon_play.png", IconOnYellow);
             AddPulse(play.transform, 0.035f);
 
             var menuView = menuRoot.gameObject.AddComponent<MainMenuView>();
             var selector = AddPic("LevelSelect", menuRoot, "panel_level_select.png", 75, 1470, 1005, 1745);
-            var levelLabel = AddRefText("LevelLabel", selector, "LEVEL 1", 84, Cream, 320, 1530, 760, 1690, Ink, 0.28f);
+            var levelLabel = AddRefText("LevelLabel", selector, "LEVEL 1\n<size=62%>DESERT OUTPOST</size>", 90, Cream, 300, 1522, 780, 1700, Ink, 0.32f);
             levelLabel.GetComponent<TextMeshProUGUI>().lineSpacing = -10f;
-            var prev = AddPicButton("PrevLevel", menuRoot, "btn_left.png", 125, 1525, 295, 1690);
-            var next = AddPicButton("NextLevel", menuRoot, "btn_right.png", 785, 1525, 955, 1690);
+            var prev = AddLabeledButton("PrevLevel", menuRoot, "btn_square_blue.png", 120, 1520, 300, 1695, null, 0, Cream, Ink, "icon_play.png", Cream);
+            prev.transform.Find("Icon").localRotation = Quaternion.Euler(0f, 0f, 180f);
+            var next = AddLabeledButton("NextLevel", menuRoot, "btn_square_blue.png", 780, 1520, 960, 1695, null, 0, Cream, Ink, "icon_play.png", Cream);
             AddPopIn(menuRoot, titlePlate, play, selector, settings);
             SetRefs(menuView, ("play", play), ("settings", settings), ("root", menuRoot.gameObject),
                 ("prevLevel", prev), ("nextLevel", next), ("levelLabel", levelLabel.GetComponent<TextMeshProUGUI>()));
