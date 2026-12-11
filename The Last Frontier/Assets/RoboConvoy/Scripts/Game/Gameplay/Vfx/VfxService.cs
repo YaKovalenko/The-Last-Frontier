@@ -60,6 +60,8 @@ namespace RoboConvoy
             _turret.Fired -= OnFired;
         }
 
+        public void Explode(Vector2 at) => Burst(_explosion, at);
+
         public void Tick()
         {
             ReleaseBursts();

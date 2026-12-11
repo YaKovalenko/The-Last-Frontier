@@ -9,7 +9,7 @@ namespace RoboConvoy.Editor
 {
     public static class ProjectSetupTool
     {
-        public const int GeneratorVersion = 38;
+        public const int GeneratorVersion = 40;
 
         [MenuItem("RoboConvoy/Setup/Reimport Art As Sprites")]
         public static void ReimportArt() =>

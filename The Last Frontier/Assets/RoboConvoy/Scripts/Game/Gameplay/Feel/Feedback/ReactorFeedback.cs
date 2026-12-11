@@ -6,7 +6,6 @@ namespace RoboConvoy
     public class ReactorFeedback : IInitializable, IDisposable
     {
         private const float HitDuration = 0.6f;
-        private const float Forever = -1f;
 
         private readonly GameSession _session;
         private readonly FeelSettings _settings;
@@ -14,9 +13,10 @@ namespace RoboConvoy
         private readonly FloatingNumbers _numbers;
         private readonly ReactorHitAnimation _hit;
         private readonly ConvoyPositions _positions;
+        private readonly ReactorDestruction _destruction;
 
         public ReactorFeedback(GameSession session, FeelSettings settings, HapticsService haptics,
-            FloatingNumbers numbers, ReactorHitAnimation hit, ConvoyPositions positions)
+            FloatingNumbers numbers, ReactorHitAnimation hit, ConvoyPositions positions, ReactorDestruction destruction)
         {
             _session = session;
             _settings = settings;
@@ -24,6 +24,7 @@ namespace RoboConvoy
             _numbers = numbers;
             _hit = hit;
             _positions = positions;
+            _destruction = destruction;
         }
 
         public void Initialize()
@@ -50,7 +51,7 @@ namespace RoboConvoy
         {
             var defeat = result.Outcome == Outcome.Defeat;
             _haptics?.Play(defeat ? HapticKind.Heavy : HapticKind.Success);
-            if (defeat) _hit.Play(Forever);
+            if (defeat) _destruction.Play();
         }
     }
 }

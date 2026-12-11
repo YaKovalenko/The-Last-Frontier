@@ -51,7 +51,7 @@ namespace RoboConvoy
 
         private void OnChain(ConvoyModule source, int hits) => _audio.Play("sfx_chain", 0.7f);
 
-        private void OnEscaped(ConvoyModule m) => _audio.Play("sfx_reactor_breach", 0.9f, 0f, 0.3f);
+        private void OnEscaped(ConvoyModule m) => _audio.Play("sfx_reactor_breach", 0.6f, 0f, 0.3f);
 
         private void OnWave(int wave)
         {

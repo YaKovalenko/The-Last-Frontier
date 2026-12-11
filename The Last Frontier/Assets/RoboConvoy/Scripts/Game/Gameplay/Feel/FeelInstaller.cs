@@ -35,6 +35,7 @@ namespace RoboConvoy
             Container.BindInterfacesTo<DamageNumbers>().AsSingle();
             Container.BindInterfacesTo<KillFeedback>().AsSingle();
             Container.BindInterfacesTo<WaveBanners>().AsSingle();
+            Container.Bind<ReactorDestruction>().AsSingle();
             Container.BindInterfacesTo<ReactorFeedback>().AsSingle();
             Container.BindInterfacesTo<CoinFeedback>().AsSingle();
             Container.BindInterfacesTo<RocketFx>().AsSingle();

@@ -6,17 +6,17 @@ namespace RoboConvoy
     public class ResultPresenter : IInitializable, IDisposable
     {
         private readonly ResultView _view;
-        private readonly GameSession _session;
+        private readonly ResultDelay _delay;
         private readonly SceneFlow _sceneFlow;
         private readonly SettingsPresenter _settings;
         private readonly LevelSelection _selection;
         private readonly LevelCatalog _catalog;
 
-        public ResultPresenter(ResultView view, GameSession session, SceneFlow sceneFlow, SettingsPresenter settings,
+        public ResultPresenter(ResultView view, ResultDelay delay, SceneFlow sceneFlow, SettingsPresenter settings,
             LevelSelection selection, LevelCatalog catalog)
         {
             _view = view;
-            _session = session;
+            _delay = delay;
             _sceneFlow = sceneFlow;
             _settings = settings;
             _selection = selection;
@@ -26,7 +26,7 @@ namespace RoboConvoy
         public void Initialize()
         {
             _view.Hide();
-            _session.Finished += _view.Show;
+            _delay.Elapsed += _view.Show;
             foreach (var b in _view.ReplayButtons) b.onClick.AddListener(OnReplay);
             foreach (var b in _view.HomeButtons) b.onClick.AddListener(OnHome);
             if (_view.Settings != null) _view.Settings.onClick.AddListener(OnSettings);
@@ -35,7 +35,7 @@ namespace RoboConvoy
 
         public void Dispose()
         {
-            _session.Finished -= _view.Show;
+            _delay.Elapsed -= _view.Show;
             if (_view == null) return;
             foreach (var b in _view.ReplayButtons) b.onClick.RemoveListener(OnReplay);
             foreach (var b in _view.HomeButtons) b.onClick.RemoveListener(OnHome);

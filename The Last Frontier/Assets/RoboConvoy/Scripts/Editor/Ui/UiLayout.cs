@@ -38,6 +38,15 @@ namespace RoboConvoy.Editor
             foreach (Transform c in root) PinChild((RectTransform)c, top ? 1f : 0f);
         }
 
+        public static void PinGroup(RectTransform root, string name, bool top, params Component[] items)
+        {
+            var group = (RectTransform)new GameObject(name, typeof(RectTransform)).transform;
+            group.SetParent(root, false);
+            (group.anchorMin, group.anchorMax, group.offsetMin, group.offsetMax) = (Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
+            foreach (var item in items) item.transform.SetParent(group, false);
+            PinChildren(group, top);
+        }
+
         private static void PinChild(RectTransform rt, float y)
         {
             if (!IsPoint(rt)) return;

@@ -53,6 +53,7 @@ namespace RoboConvoy
         private void BindViews(LevelDefinition level)
         {
             Container.BindInstance(gameplayCamera);
+            Container.BindInterfacesTo<EnvironmentCover>().AsSingle();
             Container.BindInstance(level.TurretView);
             Container.BindInstance(hudView);
             Container.BindInstance(pauseView);
@@ -77,7 +78,7 @@ namespace RoboConvoy
             var config = level.Config;
             Container.BindInstance(path);
             Container.Bind<ConvoyMotion>().FromInstance(new ConvoyMotion(
-                path.Length, path.Length / config.LeaderTravelTime, config.ModuleSpacing)).AsSingle();
+                ReactorContact.TravelLength(path, level.Reactor.position), path.Length / config.LeaderTravelTime, config.ModuleSpacing)).AsSingle();
             Container.BindFactory<ConvoyModuleView, ConvoyModuleView.Factory>().FromComponentInNewPrefab(modulePrefab);
             Container.BindInterfacesAndSelfTo<ConvoyController>().AsSingle();
             Container.BindExecutionOrder<ConvoyController>(-10);
@@ -123,6 +124,7 @@ namespace RoboConvoy
             Container.BindInterfacesAndSelfTo<HudPresenter>().AsSingle();
             Container.BindInterfacesAndSelfTo<SettingsPresenter>().AsSingle();
             Container.BindInterfacesAndSelfTo<PausePresenter>().AsSingle();
+            Container.BindInterfacesAndSelfTo<ResultDelay>().AsSingle();
             Container.BindInterfacesAndSelfTo<ResultPresenter>().AsSingle();
         }
 
