@@ -7,13 +7,12 @@ namespace RoboConvoy
     {
         private const int ProjectilePoolMargin = 4;
 
-        [SerializeField] private LevelConfig levelConfig;
-        [SerializeField] private LevelDefinition levelDefinition;
+        [SerializeField] private LevelCatalog levelCatalog;
+        [SerializeField] private Transform levelRoot;
         [SerializeField] private Camera gameplayCamera;
         [SerializeField] private ConvoyModuleView modulePrefab;
         [SerializeField] private Projectile projectilePrefab;
         [SerializeField] private Transform projectileRoot;
-        [SerializeField] private TurretView turretView;
         [SerializeField] private HudView hudView;
         [SerializeField] private PauseView pauseView;
         [SerializeField] private ResultView resultView;
@@ -28,6 +27,13 @@ namespace RoboConvoy
 
         public override void InstallBindings()
         {
+            var selection = Container.Resolve<LevelSelection>();
+            Container.BindInstance(levelCatalog);
+            var levelDefinition = Instantiate(levelCatalog.Get(selection.Index), levelRoot);
+            levelDefinition.name = "Level";
+            var levelConfig = levelDefinition.Config;
+            var turretView = levelDefinition.TurretView;
+
             Container.BindInstance(levelConfig);
             Container.BindInstance(levelDefinition);
             Container.BindInstance(gameplayCamera);

@@ -3,49 +3,77 @@ using UnityEngine;
 
 namespace RoboConvoy
 {
-    /// <summary>Scene-side level data: route control points (world XY), turret, reactor and spawn roots.</summary>
+    /// <summary>
+    /// Root of a level prefab. The route is the ordered children of <see cref="route"/> (move them in the Scene view);
+    /// the road and arrows follow automatically via <see cref="RouteVisual"/>. Turret and reactor are plain children.
+    /// </summary>
+    [ExecuteAlways]
     public sealed class LevelDefinition : MonoBehaviour
     {
-        [SerializeField] private List<Vector2> pathPoints = new List<Vector2>();
+        [SerializeField] private LevelConfig config;
+        [SerializeField] private Transform route;
         [SerializeField] private Transform turretPivot;
+        [SerializeField] private TurretView turretView;
         [SerializeField] private Transform reactor;
         [SerializeField] private Transform convoyRoot;
-        [SerializeField] private LineRenderer[] routeLines = new LineRenderer[0];
+        [SerializeField] private RouteVisual routeVisual;
 
-        public IReadOnlyList<Vector2> PathPoints => pathPoints;
+        private readonly List<Vector2> _points = new List<Vector2>();
+
+        public LevelConfig Config => config;
         public Transform TurretPivot => turretPivot;
+        public TurretView TurretView => turretView;
         public Transform Reactor => reactor;
         public Transform ConvoyRoot => convoyRoot;
 
-        public PathProvider BuildPath() => new PathProvider(pathPoints);
+        public IReadOnlyList<Vector2> PathPoints
+        {
+            get
+            {
+                _points.Clear();
+                if (route != null)
+                    foreach (Transform p in route) _points.Add(p.position);
+                return _points;
+            }
+        }
 
-        /// <summary>Draws the route through the same sampled polyline used for movement (no visual drift).</summary>
+        public PathProvider BuildPath() => new PathProvider(new List<Vector2>(PathPoints));
+
         public void ApplyRouteVisual(PathProvider path)
         {
-            var poly = path.Polyline;
-            foreach (var line in routeLines)
-            {
-                if (line == null) continue;
-                line.positionCount = poly.Count;
-                for (var i = 0; i < poly.Count; i++) line.SetPosition(i, poly[i]);
-            }
+            if (routeVisual != null) routeVisual.Rebuild(path);
+        }
+
+        private int _routeHash;
+
+        private void OnEnable() => RefreshVisual(force: true);
+
+        private void LateUpdate()
+        {
+            if (!Application.isPlaying) RefreshVisual(force: false);
+        }
+
+        private void RefreshVisual(bool force)
+        {
+            var pts = PathPoints;
+            if (pts.Count < 2) return;
+            var hash = 17;
+            foreach (var p in pts) hash = hash * 31 + p.GetHashCode();
+            if (!force && hash == _routeHash) return;
+            _routeHash = hash;
+            ApplyRouteVisual(BuildPath());
         }
 
 #if UNITY_EDITOR
         private void OnDrawGizmos()
         {
-            if (pathPoints == null || pathPoints.Count < 2) return;
-            var path = BuildPath();
+            var pts = PathPoints;
+            if (pts.Count < 2) return;
+            var poly = BuildPath().Polyline;
             Gizmos.color = Color.cyan;
-            var poly = path.Polyline;
             for (var i = 1; i < poly.Count; i++) Gizmos.DrawLine(poly[i - 1], poly[i]);
             Gizmos.color = Color.yellow;
-            foreach (var p in pathPoints) Gizmos.DrawWireSphere(p, 0.15f);
-        }
-
-        private void OnValidate()
-        {
-            if (pathPoints != null && pathPoints.Count >= 2) ApplyRouteVisual(BuildPath());
+            foreach (var p in PathPoints) Gizmos.DrawWireSphere(p, 0.15f);
         }
 #endif
     }

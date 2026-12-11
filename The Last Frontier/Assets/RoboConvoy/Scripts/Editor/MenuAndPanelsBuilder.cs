@@ -55,6 +55,7 @@ namespace RoboConvoy.Editor
             colors.pressedColor = PressedTint;
             colors.disabledColor = Color.white;
             button.colors = colors;
+            rt.gameObject.AddComponent<PressScale>();
             return button;
         }
 
@@ -64,8 +65,7 @@ namespace RoboConvoy.Editor
             var rt = AddText(name, parent, text, size, color);
             PlaceRef(rt, x0, y0, x1, y1);
             var tmp = rt.GetComponent<TextMeshProUGUI>();
-            tmp.outlineWidth = outlineWidth;
-            tmp.outlineColor = outline;
+            FontKit.Apply(tmp, outline, outlineWidth);
             tmp.textWrappingMode = TextWrappingModes.NoWrap;
             return rt;
         }
@@ -152,6 +152,7 @@ namespace RoboConvoy.Editor
             var resume = AddPicButton("ResumeButton", overlay, "Pause/btn_resume.png", 226, 668, 854, 902);
             var restart = AddPicButton("RestartButton", overlay, "Pause/btn_restart.png", 236, 962, 508, 1210);
             var home = AddPicButton("HomeButton", overlay, "Pause/btn_home.png", 566, 962, 842, 1210);
+            AddPopIn(overlay, overlay.Find("Panel"), resume, restart, home);
 
             var view = overlay.gameObject.AddComponent<PauseView>();
             SetRefs(view, ("resume", resume), ("restart", restart), ("home", home));
@@ -172,6 +173,8 @@ namespace RoboConvoy.Editor
             var vPlay = AddPicButton("PlayAgainButton", victory, "Result/btn_victory_play.png", 232, 1180, 848, 1355);
             var vRestart = AddPicButton("RestartButton", victory, "Result/btn_victory_restart.png", 234, 1374, 502, 1506);
             var vHome = AddPicButton("HomeButton", victory, "Result/btn_victory_home.png", 578, 1374, 846, 1506);
+            AddPopIn(victory, victoryInfo, vPlay, vRestart, vHome);
+            AddPulse(vPlay.transform, 0.035f);
 
             var defeat = AddScreen("Defeat", root, "Result/defeat_bg.png");
             var defeatInfo = AddRefText("Info", defeat, "Reactor breached  ·  Destroyed 0/8", 40, new Color(1f, 0.86f, 0.8f),
@@ -179,6 +182,7 @@ namespace RoboConvoy.Editor
             var dRetry = AddPicButton("RetryButton", defeat, "Result/btn_defeat_retry.png", 228, 1190, 852, 1414);
             var dHome = AddPicButton("HomeButton", defeat, "Result/btn_defeat_home.png", 204, 1450, 508, 1630);
             var dSettings = AddPicButton("SettingsButton", defeat, "Result/btn_defeat_settings.png", 570, 1450, 876, 1630);
+            AddPopIn(defeat, defeatInfo, dRetry, dHome, dSettings);
 
             var view = root.gameObject.AddComponent<ResultView>();
             SetRefs(view,
@@ -186,13 +190,31 @@ namespace RoboConvoy.Editor
                 ("defeatRoot", defeat.gameObject),
                 ("victoryInfo", victoryInfo.GetComponent<TextMeshProUGUI>()),
                 ("defeatInfo", defeatInfo.GetComponent<TextMeshProUGUI>()),
-                ("victoryPop", victoryInfo),
-                ("defeatPop", defeatInfo),
-                ("settings", dSettings));
-            SetArray(view, "replayButtons", vPlay, vRestart, dRetry);
+                ("settings", dSettings),
+                ("next", vPlay));
+            SetArray(view, "replayButtons", vRestart, dRetry);
             SetArray(view, "homeButtons", vHome, dHome);
             root.gameObject.SetActive(false);
             return view;
+        }
+
+        /// <summary>Entrance animation: fade + overshoot on target, buttons pop one after another.</summary>
+        private static void AddPopIn(Transform root, Transform target, params Component[] stagger)
+        {
+            var pop = root.gameObject.AddComponent<PopIn>();
+            SetRefs(pop, ("target", target));
+            var rts = new Object[stagger.Length];
+            for (var i = 0; i < stagger.Length; i++) rts[i] = stagger[i].transform;
+            SetArray(pop, "stagger", rts);
+        }
+
+        private static void AddPulse(Transform t, float scale, float speed = 3f)
+        {
+            var p = t.gameObject.AddComponent<IdlePulse>();
+            var so = new SerializedObject(p);
+            so.FindProperty("scaleAmount").floatValue = scale;
+            so.FindProperty("speed").floatValue = speed;
+            so.ApplyModifiedPropertiesWithoutUndo();
         }
 
         private static void SetArray(Object target, string field, params Object[] values)

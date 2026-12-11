@@ -10,13 +10,18 @@ namespace RoboConvoy
         private readonly GameSession _session;
         private readonly SceneFlow _sceneFlow;
         private readonly SettingsPresenter _settings;
+        private readonly LevelSelection _selection;
+        private readonly LevelCatalog _catalog;
 
-        public ResultPresenter(ResultView view, GameSession session, SceneFlow sceneFlow, SettingsPresenter settings)
+        public ResultPresenter(ResultView view, GameSession session, SceneFlow sceneFlow, SettingsPresenter settings,
+            LevelSelection selection, LevelCatalog catalog)
         {
             _view = view;
             _session = session;
             _sceneFlow = sceneFlow;
             _settings = settings;
+            _selection = selection;
+            _catalog = catalog;
         }
 
         public void Initialize()
@@ -26,6 +31,7 @@ namespace RoboConvoy
             foreach (var b in _view.ReplayButtons) b.onClick.AddListener(OnReplay);
             foreach (var b in _view.HomeButtons) b.onClick.AddListener(OnHome);
             if (_view.Settings != null) _view.Settings.onClick.AddListener(OnSettings);
+            if (_view.Next != null) _view.Next.onClick.AddListener(OnNext);
         }
 
         public void Dispose()
@@ -35,10 +41,19 @@ namespace RoboConvoy
             foreach (var b in _view.ReplayButtons) b.onClick.RemoveListener(OnReplay);
             foreach (var b in _view.HomeButtons) b.onClick.RemoveListener(OnHome);
             if (_view.Settings != null) _view.Settings.onClick.RemoveListener(OnSettings);
+            if (_view.Next != null) _view.Next.onClick.RemoveListener(OnNext);
         }
 
         private void OnReplay()
         {
+            if (_sceneFlow.LoadGameplay()) _view.Lock();
+        }
+
+        /// <summary>Victory "play": next level from the catalog (wraps to the first after the last).</summary>
+        private void OnNext()
+        {
+            if (_sceneFlow.IsLoading) return;
+            _selection.Advance(_catalog.Count);
             if (_sceneFlow.LoadGameplay()) _view.Lock();
         }
 

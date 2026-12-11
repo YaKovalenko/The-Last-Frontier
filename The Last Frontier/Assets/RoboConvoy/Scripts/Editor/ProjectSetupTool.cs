@@ -68,7 +68,7 @@ namespace RoboConvoy.Editor
         }
 
         /// <summary>Bump when the generated scenes/prefabs change so open projects regenerate automatically.</summary>
-        public const int GeneratorVersion = 5;
+        public const int GeneratorVersion = 6;
         private const string VersionStampPath = "ProjectSettings/RoboConvoyGenerator.txt";
 
         public static bool IsUpToDate() =>
@@ -127,6 +127,8 @@ namespace RoboConvoy.Editor
                 .GetComponent<TextMeshProUGUI>().lineSpacing = -12f;
             var settings = AddPicButton("SettingsButton", menuRoot, "Menu/btn_settings.png", 890, 162, 1046, 312);
             var play = AddPicButton("PlayButton", menuRoot, "Menu/btn_play.png", 148, 1205, 934, 1502);
+            AddPulse(play.transform, 0.035f);
+            AddPopIn(menuRoot, menuRoot.Find("Title"), play, settings);
 
             var menuView = menuRoot.gameObject.AddComponent<MainMenuView>();
             SetRefs(menuView, ("play", play), ("settings", settings), ("root", menuRoot.gameObject));
@@ -208,7 +210,7 @@ namespace RoboConvoy.Editor
             tmp.text = text;
             tmp.fontSize = size;
             tmp.color = color;
-            tmp.fontStyle = FontStyles.Bold;
+            FontKit.Apply(tmp, new Color(0.06f, 0.1f, 0.2f), 0.2f);
             tmp.alignment = TextAlignmentOptions.Center;
             tmp.raycastTarget = false;
             return rt;

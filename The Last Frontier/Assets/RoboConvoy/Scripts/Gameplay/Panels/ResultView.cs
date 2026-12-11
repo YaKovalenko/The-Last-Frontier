@@ -19,12 +19,14 @@ namespace RoboConvoy
         [SerializeField] private Button[] replayButtons = new Button[0];
         [SerializeField] private Button[] homeButtons = new Button[0];
         [SerializeField] private Button settings;
+        [SerializeField] private Button next;
         [SerializeField] private float popDuration = 0.25f;
 
         private Transform _popTarget;
         private float _popAge = float.MaxValue;
 
         public Button[] ReplayButtons => replayButtons;
+        public Button Next => next;
         public Button[] HomeButtons => homeButtons;
         public Button Settings => settings;
 
@@ -53,6 +55,7 @@ namespace RoboConvoy
             foreach (var b in replayButtons) b.interactable = value;
             foreach (var b in homeButtons) b.interactable = value;
             if (settings != null) settings.interactable = value;
+            if (next != null) next.interactable = value;
         }
 
         private void Update()

@@ -19,6 +19,7 @@ namespace RoboConvoy
             Container.BindInterfacesAndSelfTo<AudioService>().AsSingle();
             Container.Bind<HapticsService>().AsSingle();
             Container.Bind<SceneFlow>().AsSingle();
+            Container.Bind<LevelSelection>().AsSingle();
             Container.BindInterfacesAndSelfTo<AppBootstrap>().FromInstance(bootstrap).AsSingle();
         }
     }

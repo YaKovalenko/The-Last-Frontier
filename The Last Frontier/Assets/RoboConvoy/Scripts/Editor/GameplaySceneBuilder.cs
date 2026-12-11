@@ -40,20 +40,20 @@ namespace RoboConvoy.Editor
             var resultView = CreateResultPanel(canvas);
             var settingsView = CreateSettingsPanel(canvas); // last: drawn over pause and result
 
-            var level = CreateLevelDefinition();
+            var catalog = GetOrCreateCatalog();
+            var levelRoot = new GameObject("LevelRoot").transform;
             var vfxRoot = new GameObject("Vfx").transform;
 
             var contextGo = new GameObject("SceneContext");
             var sceneContext = contextGo.AddComponent<SceneContext>();
             var installer = contextGo.AddComponent<GameplayInstaller>();
             SetRefs(installer,
-                ("levelConfig", GetOrCreateLevelConfig()),
-                ("levelDefinition", level),
+                ("levelCatalog", catalog),
+                ("levelRoot", levelRoot),
                 ("gameplayCamera", camera),
                 ("modulePrefab", CreateModulePrefab()),
                 ("projectilePrefab", CreateProjectilePrefab()),
                 ("projectileRoot", new GameObject("Projectiles").transform),
-                ("turretView", CreateTurretView(level.TurretPivot)),
                 ("hudView", hudView),
                 ("pauseView", pauseView),
                 ("resultView", resultView),
@@ -458,29 +458,100 @@ namespace RoboConvoy.Editor
         private static Vector2 RefToWorld(float px, float py) =>
             new Vector2((px - RefWidth * 0.5f) / PixelsPerUnit, (RefHeight * 0.5f - py) / PixelsPerUnit);
 
+        private const string LevelsDir = PrefabsDir + "/Levels";
+        private const string CatalogPath = ConfigsDir + "/LevelCatalog.asset";
+
         /// <summary>
-        /// Modular level: environment art without a road, the road drawn along the convoy path (so they can never
-        /// disagree), direction arrows, reactor on its pad and the turret. A new level = new path points + layout.
+        /// Catalog with at least Level_01. Level prefabs are built only when missing: once created they belong to the
+        /// designer (move route points, reactor, turret, decor in the prefab) and regeneration never overwrites them.
         /// </summary>
-        private static LevelDefinition CreateLevelDefinition()
+        private static LevelCatalog GetOrCreateCatalog()
         {
-            var root = new GameObject("Level");
+            var catalog = AssetDatabase.LoadAssetAtPath<LevelCatalog>(CatalogPath);
+            if (catalog == null)
+            {
+                catalog = ScriptableObject.CreateInstance<LevelCatalog>();
+                AssetDatabase.CreateAsset(catalog, CatalogPath);
+            }
+            var so = new SerializedObject(catalog);
+            var levels = so.FindProperty("levels");
+            for (var i = levels.arraySize - 1; i >= 0; i--)
+                if (levels.GetArrayElementAtIndex(i).objectReferenceValue == null) levels.DeleteArrayElementAtIndex(i);
+            if (levels.arraySize == 0)
+            {
+                levels.arraySize = 1;
+                levels.GetArrayElementAtIndex(0).objectReferenceValue = GetOrCreateFirstLevel();
+            }
+            so.ApplyModifiedPropertiesWithoutUndo();
+            EditorUtility.SetDirty(catalog);
+            return catalog;
+        }
+
+        private static LevelDefinition GetOrCreateFirstLevel()
+        {
+            var path = LevelsDir + "/Level_01.prefab";
+            var existing = AssetDatabase.LoadAssetAtPath<LevelDefinition>(path);
+            return existing != null ? existing : SavePrefab<LevelDefinition>(BuildLevel01().gameObject, path);
+        }
+
+        /// <summary>Copies the last level prefab and its config into Level_NN and appends it to the catalog.</summary>
+        [MenuItem("RoboConvoy/New Level")]
+        public static void NewLevel()
+        {
+            var catalog = GetOrCreateCatalog();
+            var last = catalog.Get(catalog.Count - 1);
+            var n = catalog.Count + 1;
+            var prefabPath = $"{LevelsDir}/Level_{n:00}.prefab";
+            var configPath = $"{ConfigsDir}/Level{n}.asset";
+            AssetDatabase.CopyAsset(AssetDatabase.GetAssetPath(last), prefabPath);
+            AssetDatabase.CopyAsset(AssetDatabase.GetAssetPath(last.Config), configPath);
+            var config = AssetDatabase.LoadAssetAtPath<LevelConfig>(configPath);
+            var cso = new SerializedObject(config);
+            cso.FindProperty("displayName").stringValue = $"LEVEL {n}";
+            cso.ApplyModifiedPropertiesWithoutUndo();
+
+            var prefab = AssetDatabase.LoadAssetAtPath<LevelDefinition>(prefabPath);
+            var pso = new SerializedObject(prefab);
+            pso.FindProperty("config").objectReferenceValue = config;
+            pso.ApplyModifiedPropertiesWithoutUndo();
+
+            var so = new SerializedObject(catalog);
+            var levels = so.FindProperty("levels");
+            levels.arraySize++;
+            levels.GetArrayElementAtIndex(levels.arraySize - 1).objectReferenceValue = prefab;
+            so.ApplyModifiedPropertiesWithoutUndo();
+            AssetDatabase.SaveAssets();
+            AssetDatabase.OpenAsset(prefab.gameObject);
+            Debug.Log($"[RoboConvoy] {prefabPath} created: move the Route points, Reactor and Turret, tune {configPath}.");
+        }
+
+        /// <summary>
+        /// First level, laid out from the approved concept: environment art without a road, route points as children
+        /// of "Route" (the road and arrows follow them), reactor on its pad and the turret.
+        /// </summary>
+        private static LevelDefinition BuildLevel01()
+        {
+            var root = new GameObject("Level_01");
             WorldSprite("Environment", root.transform, "/Level/bg_environment.png", Vector2.zero, RefWidth, OrderGround);
 
             var convoyRoot = new GameObject("Convoy");
             convoyRoot.transform.SetParent(root.transform, false);
 
-            // Reactor: pad, glow, housing, core (layers from reactor_parts_sheet), centred on the road end.
             var reactor = new GameObject("Reactor").transform;
             reactor.SetParent(root.transform, false);
             reactor.localPosition = RefToWorld(919, 1159);
             WorldSprite("Pad", reactor, "/Reactor/Gen/pad.png", RefToWorld(919, 1175) - RefToWorld(919, 1159), 230, OrderReactor);
-            WorldSprite("Glow", reactor, "/Reactor/Gen/glow.png", RefToWorld(919, 1085) - RefToWorld(919, 1159), 300, OrderReactor + 1)
-                .GetComponent<SpriteRenderer>().color = new Color(1f, 1f, 1f, 0.75f);
+            var glow = WorldSprite("Glow", reactor, "/Reactor/Gen/glow.png", RefToWorld(919, 1085) - RefToWorld(919, 1159), 300, OrderReactor + 1);
+            glow.GetComponent<SpriteRenderer>().color = new Color(1f, 1f, 1f, 0.75f);
+            var glowPulse = glow.gameObject.AddComponent<IdlePulse>();
+            SetFloat(glowPulse, "scaleAmount", 0.06f);
+            SetFloat(glowPulse, "alphaAmount", 0.25f);
             WorldSprite("Housing", reactor, "/Reactor/Gen/housing.png", RefToWorld(919, 1080) - RefToWorld(919, 1159), 220, OrderReactor + 2);
-            WorldSprite("Core", reactor, "/Reactor/Gen/core.png", RefToWorld(919, 1090) - RefToWorld(919, 1159), 104, OrderReactor + 3);
+            var core = WorldSprite("Core", reactor, "/Reactor/Gen/core.png", RefToWorld(919, 1090) - RefToWorld(919, 1159), 104, OrderReactor + 3);
+            var corePulse = core.gameObject.AddComponent<IdlePulse>();
+            SetFloat(corePulse, "speed", 4f);
+            SetFloat(corePulse, "scaleAmount", 0.05f);
 
-            // Turret: fixed base + 16-direction head. The pivot is the head's rotation centre (shots start here).
             var turret = new GameObject("TurretPivot").transform;
             turret.SetParent(root.transform, false);
             turret.localPosition = RefToWorld(473, 1372);
@@ -488,14 +559,12 @@ namespace RoboConvoy.Editor
             var head = WorldSprite("Head", turret, "/Turret/Head/Head_08.png", Vector2.zero, 230, OrderTurret + 1);
             var headView = head.gameObject.AddComponent<DirectionalSpriteView>();
             SetRefs(headView, ("set", GetOrCreateSpriteSet("Head", ArtDir + "/Turret/Head")), ("target", head.GetComponent<SpriteRenderer>()));
+            var turretView = CreateTurretView(turret);
 
-            var road = RoadLine(root.transform);
-
-            var level = root.AddComponent<LevelDefinition>();
-            var so = new SerializedObject(level);
-            var points = so.FindProperty("pathPoints");
+            var route = new GameObject("Route").transform;
+            route.SetParent(root.transform, false);
             // Road centre line (reference pixels), entering from the left edge and ending on the reactor pad.
-            Vector2[] route =
+            Vector2[] points =
             {
                 new Vector2(-150, 509), new Vector2(200, 509), new Vector2(600, 509), new Vector2(870, 515),
                 new Vector2(950, 560), new Vector2(985, 640), new Vector2(960, 760), new Vector2(890, 830),
@@ -503,24 +572,29 @@ namespace RoboConvoy.Editor
                 new Vector2(80, 1010), new Vector2(110, 1100), new Vector2(200, 1160), new Vector2(500, 1164),
                 new Vector2(800, 1164), new Vector2(880, 1162),
             };
-            points.arraySize = route.Length;
-            for (var i = 0; i < route.Length; i++) points.GetArrayElementAtIndex(i).vector2Value = RefToWorld(route[i].x, route[i].y);
-            so.FindProperty("turretPivot").objectReferenceValue = turret;
-            so.FindProperty("reactor").objectReferenceValue = reactor;
-            so.FindProperty("convoyRoot").objectReferenceValue = convoyRoot.transform;
-            var lines = so.FindProperty("routeLines");
-            lines.arraySize = 1;
-            lines.GetArrayElementAtIndex(0).objectReferenceValue = road;
-            so.ApplyModifiedPropertiesWithoutUndo();
+            for (var i = 0; i < points.Length; i++)
+            {
+                var p = new GameObject($"P{i:00}").transform;
+                p.SetParent(route, false);
+                p.localPosition = RefToWorld(points[i].x, points[i].y);
+            }
 
-            var path = level.BuildPath();
-            level.ApplyRouteVisual(path);
-            PlaceRoadArrows(root.transform, path);
+            var routeVisual = CreateRouteVisual(root.transform);
+
+            var level = root.AddComponent<LevelDefinition>();
+            SetRefs(level,
+                ("config", GetOrCreateLevelConfig()),
+                ("route", route),
+                ("turretPivot", turret),
+                ("turretView", turretView),
+                ("reactor", reactor),
+                ("convoyRoot", convoyRoot.transform),
+                ("routeVisual", routeVisual));
             return level;
         }
 
-        /// <summary>Tiled road texture stretched along the path polyline (texture U runs along the road).</summary>
-        private static LineRenderer RoadLine(Transform parent)
+        /// <summary>Tiled road texture along the route (U runs along the road) plus chevron settings.</summary>
+        private static RouteVisual CreateRouteVisual(Transform parent)
         {
             var go = new GameObject("Road");
             go.transform.SetParent(parent, false);
@@ -532,47 +606,27 @@ namespace RoboConvoy.Editor
             line.alignment = LineAlignment.TransformZ;
 
             var tex = AssetDatabase.LoadAssetAtPath<Texture2D>(ArtDir + "/Level/road_tile.png");
-            var mat = ParticleMaterial("Road", ArtDir + "/Level/road_tile.png");
-            line.sharedMaterial = mat;
-            // One tile covers (width * aspect) world units along the road.
+            line.sharedMaterial = ParticleMaterial("Road", ArtDir + "/Level/road_tile.png");
             var tileLength = tex != null ? line.widthMultiplier * tex.width / (float)tex.height : 5f;
             line.textureScale = new Vector2(1f / tileLength, 1f);
             line.startColor = line.endColor = Color.white;
             line.sortingOrder = OrderRoad;
-            return line;
+
+            var visual = go.AddComponent<RouteVisual>();
+            SetRefs(visual, ("road", line), ("arrowSprite", AssetDatabase.LoadAssetAtPath<Sprite>(ArtDir + "/Level/road_arrow.png")));
+            SetFloat(visual, "arrowWidth", 62f / PixelsPerUnit);
+            SetFloat(visual, "visibleHalfWidth", RefWidth * 0.5f / PixelsPerUnit - 0.3f);
+            var so = new SerializedObject(visual);
+            so.FindProperty("arrowSortingOrder").intValue = OrderRoad + 1;
+            so.ApplyModifiedPropertiesWithoutUndo();
+            return visual;
         }
 
-        /// <summary>Chevrons every few units along the path, pointing in the travel direction.</summary>
-        private static void PlaceRoadArrows(Transform parent, PathProvider path)
+        private static void SetFloat(Object target, string field, float value)
         {
-            var arrows = new GameObject("RoadArrows").transform;
-            arrows.SetParent(parent, false);
-            var poly = path.Polyline;
-            const float spacing = 3.4f, firstAt = 2.2f, endMargin = 2f;
-            var travelled = 0f;
-            var next = firstAt;
-            var total = 0f;
-            for (var i = 1; i < poly.Count; i++) total += Vector2.Distance(poly[i - 1], poly[i]);
-            for (var i = 1; i < poly.Count && next < total - endMargin; i++)
-            {
-                var a = poly[i - 1];
-                var b = poly[i];
-                var seg = Vector2.Distance(a, b);
-                while (seg > 0f && next <= travelled + seg && next < total - endMargin)
-                {
-                    var p = Vector2.Lerp(a, b, (next - travelled) / seg);
-                    var visible = Mathf.Abs(p.x) < RefWidth * 0.5f / PixelsPerUnit - 0.3f;
-                    if (visible)
-                    {
-                        var arrow = WorldSprite("Arrow", arrows, "/Level/road_arrow.png", p, 62, OrderRoad + 1);
-                        var dir = (b - a).normalized;
-                        arrow.rotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg);
-                        arrow.GetComponent<SpriteRenderer>().color = new Color(1f, 1f, 1f, 0.85f);
-                    }
-                    next += spacing;
-                }
-                travelled += seg;
-            }
+            var so = new SerializedObject(target);
+            so.FindProperty(field).floatValue = value;
+            so.ApplyModifiedPropertiesWithoutUndo();
         }
 
         /// <summary>World sprite from Art scaled to a target width in reference pixels (1 px = 1/96 unit).</summary>

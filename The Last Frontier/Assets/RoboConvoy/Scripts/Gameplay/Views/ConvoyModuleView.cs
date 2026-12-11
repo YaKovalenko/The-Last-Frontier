@@ -14,12 +14,19 @@ namespace RoboConvoy
         [SerializeField] private Color flashColor = new Color(1f, 0.45f, 0.45f);
         [SerializeField] private float markerPulseSpeed = 6f;
         [SerializeField] private float markerPulseAmount = 0.15f;
+        [Header("Motion")]
+        [SerializeField] private float bobHeight = 0.04f;
+        [SerializeField] private float bobSpeed = 14f;
+        [SerializeField] private float hitPunch = 0.14f;
+        [SerializeField] private float hitPunchDuration = 0.18f;
 
         private ConvoyModule _module;
         private DamageResolver _resolver;
         private float _flashLeft;
         private Vector3 _markerScale = Vector3.one;
         private bool _visible;
+        private Vector3 _bodyPos, _bodyScale;
+        private float _punchLeft, _bobPhase;
 
         public int Index => _module.Index;
         public bool IsAlive => _module != null && _module.IsAlive;
@@ -28,6 +35,9 @@ namespace RoboConvoy
         private void Awake()
         {
             if (weakMarker != null) _markerScale = weakMarker.localScale;
+            _bodyPos = body.transform.localPosition;
+            _bodyScale = body.transform.localScale;
+            _bobPhase = Random.value * 6.28f;
         }
 
         public void Init(ConvoyModule module, DamageResolver resolver, DirectionalSpriteSet sprites)
@@ -53,7 +63,11 @@ namespace RoboConvoy
             SetVisible(visible);
         }
 
-        public void Flash() => _flashLeft = flashDuration;
+        public void Flash()
+        {
+            _flashLeft = flashDuration;
+            _punchLeft = hitPunchDuration;
+        }
 
         public void ShowDestroyed()
         {
@@ -72,6 +86,15 @@ namespace RoboConvoy
 
         private void Update()
         {
+            if (_visible)
+            {
+                // engine rumble + squash-and-recover on hit
+                var punch = _punchLeft > 0f ? Mathf.Sin(_punchLeft / hitPunchDuration * Mathf.PI) * hitPunch : 0f;
+                _punchLeft -= Time.deltaTime;
+                body.transform.localPosition = _bodyPos + Vector3.up * (Mathf.Abs(Mathf.Sin(Time.time * bobSpeed + _bobPhase)) * bobHeight);
+                body.transform.localScale = new Vector3(_bodyScale.x * (1f + punch), _bodyScale.y * (1f - punch * 0.6f), _bodyScale.z);
+            }
+
             if (_flashLeft > 0f)
             {
                 _flashLeft -= Time.deltaTime;
