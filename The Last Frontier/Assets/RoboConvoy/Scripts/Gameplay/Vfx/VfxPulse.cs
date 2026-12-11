@@ -3,11 +3,7 @@ using Zenject;
 
 namespace RoboConvoy
 {
-    /// <summary>
-    /// Weak point chain reaction visual: an expanding electric ring at the source plus jagged zaps to the
-    /// neighbours that took splash damage. Shows the cause of damage; purely visual.
-    /// </summary>
-    public sealed class VfxPulse : MonoBehaviour
+    public class VfxPulse : MonoBehaviour
     {
         public const int MaxTargets = 2;
 
@@ -121,7 +117,7 @@ namespace RoboConvoy
             }
         }
 
-        public sealed class Pool : MonoMemoryPool<PulseArgs, VfxPulse>
+        public class Pool : MonoMemoryPool<PulseArgs, VfxPulse>
         {
             protected override void Reinitialize(PulseArgs args, VfxPulse item) => item.Play(args);
         }

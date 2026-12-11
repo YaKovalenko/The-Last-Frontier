@@ -2,11 +2,7 @@ using UnityEngine;
 
 namespace RoboConvoy
 {
-    /// <summary>
-    /// Panel entrance each time it is enabled: fade in + overshoot scale; children listed in <see cref="stagger"/>
-    /// pop one after another (buttons). Unscaled time, so it plays over a paused game.
-    /// </summary>
-    public sealed class PopIn : MonoBehaviour
+    public class PopIn : MonoBehaviour
     {
         [SerializeField] private RectTransform target;
         [SerializeField] private RectTransform[] stagger = new RectTransform[0];
@@ -32,13 +28,11 @@ namespace RoboConvoy
             if (target != null) _targetBase = target.localScale;
             _base = new Vector3[stagger.Length];
             for (var i = 0; i < stagger.Length; i++) _base[i] = stagger[i] != null ? stagger[i].localScale : Vector3.one;
-            // Everything else on the screen that belongs to the panel (rows, titles, badges, icons) is a sibling of it:
-            // scale those around the panel centre too, or they drift against the panel while it pops.
             var list = new System.Collections.Generic.List<RectTransform>();
             foreach (Transform c in transform)
             {
                 if (!(c is RectTransform rt) || rt == target || System.Array.IndexOf(stagger, rt) >= 0) continue;
-                if (rt.anchorMin != rt.anchorMax) continue; // full-screen backgrounds / dims
+                if (rt.anchorMin != rt.anchorMax) continue;
                 if (rt.name == "BackFill") continue;
                 list.Add(rt);
             }
@@ -74,7 +68,7 @@ namespace RoboConvoy
                 {
                     _followers[i].anchoredPosition = centre + (_followPos[i] - centre) * s;
                     var press = _followers[i].GetComponent<PressScale>();
-                    if (press != null) press.Entrance = s; // PressScale owns localScale; never write it directly
+                    if (press != null) press.Entrance = s;
                     else _followers[i].localScale = _followScale[i] * s;
                 }
             }
@@ -89,7 +83,6 @@ namespace RoboConvoy
             }
         }
 
-        /// <summary>Ease with a small overshoot; clamps to [0,1] input.</summary>
         public static float BackOut(float t)
         {
             t = Mathf.Clamp01(t);

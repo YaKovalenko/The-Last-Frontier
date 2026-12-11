@@ -3,9 +3,8 @@ using UnityEngine;
 
 namespace RoboConvoy
 {
-    /// <summary>Ordered list of level prefabs. Add a level: RoboConvoy ▸ New Level (copies the last one).</summary>
     [CreateAssetMenu(menuName = "RoboConvoy/Level Catalog", fileName = "LevelCatalog")]
-    public sealed class LevelCatalog : ScriptableObject
+    public class LevelCatalog : ScriptableObject
     {
         [SerializeField] private List<LevelDefinition> levels = new List<LevelDefinition>();
 

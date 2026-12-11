@@ -3,8 +3,7 @@ using UnityEngine;
 
 namespace RoboConvoy
 {
-    /// <summary>Fixed-position turret: aims at the held pointer and fires at LevelConfig.FireRate.</summary>
-    public sealed class TurretController
+    public class TurretController
     {
         private readonly TurretInput _input;
         private readonly Camera _camera;
@@ -43,11 +42,10 @@ namespace RoboConvoy
             _view.SetAiming(held, Pivot, AimDirection, target);
 
             var shots = _cooldown.Tick(dt, held);
-            if (shots > 1) shots = 1; // never burst after a hitch
+            if (shots > 1) shots = 1;
             for (var i = 0; i < shots; i++) Fire();
         }
 
-        /// <summary>Stops the hold (pause/result); cooldown keeps its value.</summary>
         public void Stop() => _view.SetAiming(false, Pivot, AimDirection, Vector2.zero);
 
         private void Fire()

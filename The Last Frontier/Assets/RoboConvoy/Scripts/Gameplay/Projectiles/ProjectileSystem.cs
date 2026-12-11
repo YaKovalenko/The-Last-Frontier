@@ -3,8 +3,7 @@ using UnityEngine;
 
 namespace RoboConvoy
 {
-    /// <summary>Owns active projectiles: spawn, sweep-move, single hit handler, lifetime/bounds despawn.</summary>
-    public sealed class ProjectileSystem
+    public class ProjectileSystem
     {
         private readonly Projectile.Pool _pool;
         private readonly Camera _camera;
@@ -48,7 +47,6 @@ namespace RoboConvoy
         {
             for (var i = _active.Count - 1; i >= 0; i--) Despawn(i);
         }
-
 
         private bool TryHit(Projectile p, float distance, out IDamageable target)
         {

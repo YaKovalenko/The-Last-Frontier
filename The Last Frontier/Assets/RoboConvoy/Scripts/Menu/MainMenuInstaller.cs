@@ -3,7 +3,7 @@ using Zenject;
 
 namespace RoboConvoy
 {
-    public sealed class MainMenuInstaller : MonoInstaller
+    public class MainMenuInstaller : MonoInstaller
     {
         [SerializeField] private MainMenuView mainMenuView;
         [SerializeField] private SettingsPanelView settingsPanelView;

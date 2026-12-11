@@ -5,14 +5,7 @@ using Zenject;
 
 namespace RoboConvoy
 {
-    /// <summary>
-    /// First-time user experience, shown once (until finished) on the first run:
-    /// 1) the reactor is what we defend (world frozen, tap or 3 s to continue);
-    /// 2) hold to shoot (world frozen until the finger is down);
-    /// 3) when the weak point is on screen: slow motion + hand on it until it blows up.
-    /// Never changes rules; only time scale while Playing and its own overlay.
-    /// </summary>
-    public sealed class FtueDirector : MonoBehaviour
+    public class FtueDirector : MonoBehaviour
     {
         public const string DoneKey = "RoboConvoy.FtueDone";
 
@@ -126,7 +119,7 @@ namespace RoboConvoy
 
         private void Update()
         {
-            if (_session.State != GameState.Playing) return; // pause/result own the time scale
+            if (_session.State != GameState.Playing) return;
             var dt = Time.unscaledDeltaTime;
             _stepAge += dt;
 
@@ -174,13 +167,11 @@ namespace RoboConvoy
             return vp.x > 0.08f && vp.x < 0.92f && vp.y > 0.1f && vp.y < 0.9f;
         }
 
-        /// <summary>Hand (and ring) on a world point; tip placed at an offset from it, kept inside the screen.</summary>
         private void PointAt(Vector3 world, Vector2 tipOffset, bool ring = true)
         {
             var screen = _camera.WorldToScreenPoint(world);
             RectTransformUtility.ScreenPointToLocalPointInRectangle(canvas, screen, null, out var local);
             hand.anchoredPosition = local + new Vector2(40f, -70f);
-            // reactor step: bouncing arrow above the target instead of the hand
             var useArrow = arrow != null && _step == Step.Reactor;
             hand.gameObject.SetActive(!useArrow);
             if (arrow != null)

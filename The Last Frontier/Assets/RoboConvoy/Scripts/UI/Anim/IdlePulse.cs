@@ -3,8 +3,7 @@ using UnityEngine.UI;
 
 namespace RoboConvoy
 {
-    /// <summary>Looping "breathing" scale/alpha for sprites and UI graphics (reactor glow, play button, markers).</summary>
-    public sealed class IdlePulse : MonoBehaviour
+    public class IdlePulse : MonoBehaviour
     {
         [SerializeField] private float speed = 2.5f;
         [SerializeField] private float scaleAmount = 0.04f;
@@ -18,7 +17,6 @@ namespace RoboConvoy
         private float _phase;
         private bool _scaledByPress;
 
-        /// <summary>Current scale multiplier; PressScale on the same object applies it (so both can animate).</summary>
         public float Factor { get; private set; } = 1f;
 
         private void Awake()

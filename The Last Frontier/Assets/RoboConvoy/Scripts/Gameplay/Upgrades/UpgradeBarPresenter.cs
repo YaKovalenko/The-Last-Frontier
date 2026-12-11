@@ -4,8 +4,7 @@ using Zenject;
 
 namespace RoboConvoy
 {
-    /// <summary>Bottom upgrade bar: refreshes cards from UpgradeService and buys on tap.</summary>
-    public sealed class UpgradeBarPresenter : IInitializable, IDisposable
+    public class UpgradeBarPresenter : IInitializable, IDisposable
     {
         private readonly UpgradeService _service;
         private readonly UpgradeCardView[] _cards;

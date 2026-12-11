@@ -3,12 +3,8 @@ using UnityEngine;
 
 namespace RoboConvoy
 {
-    /// <summary>
-    /// Root of a level prefab. The route is the ordered children of <see cref="route"/> (move them in the Scene view);
-    /// the road and arrows follow automatically via <see cref="RouteVisual"/>. Turret and reactor are plain children.
-    /// </summary>
     [ExecuteAlways]
-    public sealed class LevelDefinition : MonoBehaviour
+    public class LevelDefinition : MonoBehaviour
     {
         [SerializeField] private LevelConfig config;
         [SerializeField] private Transform route;

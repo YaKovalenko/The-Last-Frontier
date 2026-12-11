@@ -8,7 +8,6 @@ using Zenject;
 
 namespace RoboConvoy.Editor
 {
-    /// <summary>Gameplay scene, prefabs, generated VFX textures/materials and directional sprite sets.</summary>
     public static partial class ProjectSetupTool
     {
         private const string ConfigsDir = Root + "/Configs";
@@ -19,7 +18,6 @@ namespace RoboConvoy.Editor
         private const string MaterialsDir = Root + "/Materials";
         public const string EnemyLayerName = "Enemy";
 
-        // Sorting: world objects use order by height; these are fixed layers around them.
         private const int OrderGround = 0, OrderRoad = 1, OrderReactor = 5, OrderShadow = 500, OrderTurret = 2000, OrderProjectile = 1900, OrderVfx = 2600, OrderMarker = 3000, OrderAim = 1950;
 
         private static string CreateGameplayScene()
@@ -28,7 +26,7 @@ namespace RoboConvoy.Editor
 
             var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
             var camera = CreateCamera();
-            camera.backgroundColor = new Color(0.96f, 0.56f, 0.26f); // desert ground around the 9:16 world art
+            camera.backgroundColor = new Color(0.96f, 0.56f, 0.26f);
             var fitter = new SerializedObject(camera.gameObject.AddComponent<CameraFitter>());
             fitter.FindProperty("halfExtents").vector2Value = new Vector2(RefWidth * 0.5f / PixelsPerUnit, RefHeight * 0.5f / PixelsPerUnit);
             fitter.ApplyModifiedPropertiesWithoutUndo();
@@ -42,7 +40,6 @@ namespace RoboConvoy.Editor
             var upgradeCards = CreateUpgradeBar(canvas);
             PinChildren((RectTransform)hudView.transform, top: true);
             PinChildren((RectTransform)upgradeCards[0].transform.parent, top: false);
-            // Banner: ribbon + text under one root that scales around the ribbon centre (y = 390 ref px).
             var banner = AddRect("Banner", canvas, stretch: true);
             banner.pivot = new Vector2(0.5f, 1f - 390f / RefHeight);
             var ribbon = AddRect("Ribbon", banner, stretch: false);
@@ -57,7 +54,7 @@ namespace RoboConvoy.Editor
             var ftue = CreateFtue(canvas);
             var pauseView = CreatePausePanel(canvas);
             var resultView = CreateResultPanel(canvas);
-            var settingsView = CreateSettingsPanel(canvas); // last: drawn over pause and result
+            var settingsView = CreateSettingsPanel(canvas);
 
             var catalog = GetOrCreateCatalog();
             var levelRoot = new GameObject("LevelRoot").transform;
@@ -119,21 +116,16 @@ namespace RoboConvoy.Editor
             return path;
         }
 
-        // ---------- UI ----------
-
-        /// <summary>Gameplay HUD from Approved_Portrait_Concept: gear, LEVEL pill (baked), robot progress bar, pause.</summary>
         private static HudView CreateHud(RectTransform canvas)
         {
             var hud = AddRect("Hud", canvas, stretch: true);
 
-            // Layout of the HUD mock-up: pause | top bar (WAVE n/N, kills track, skull, coins) | settings; reactor HP under it.
             const string W5 = "/UI/Wave5/";
             var pause = AddPicButton("PauseButton", hud, "btn_pause.png", 14, 22, 134, 136);
             var settings = AddPicButton("SettingsButton", hud, "btn_settings.png", 946, 22, 1066, 136);
 
             AddArt("TopBar", hud, W5 + "hud_topbar.png", 140, 14, 940, 146);
             var wave = AddRefText("WaveLabel", hud, "WAVE 1/3", 36, Cream, 182, 50, 396, 108, Ink, 0.28f);
-            // Wave track: one dot per wave before the last, then the skull (final wave), laid out by a layout group.
             var track = AddRect("WaveTrack", hud, stretch: false);
             PlaceRef(track, 400, 44, 744, 112);
             var line = AddImage("Line", track, new Color(0.05f, 0.06f, 0.1f, 0.9f), stretch: false);
@@ -207,10 +199,6 @@ namespace RoboConvoy.Editor
             return rt;
         }
 
-        /// <summary>
-        /// Adaptive layout: the HUD sticks to the top edge and the upgrade bar to the bottom edge of the safe area
-        /// (notches, rounded corners), whatever the phone aspect; the 1080x1920 positions are converted to edge anchors.
-        /// </summary>
         private static void PinChildren(RectTransform root, bool top)
         {
             root.gameObject.AddComponent<SafeAreaFitter>();
@@ -226,7 +214,6 @@ namespace RoboConvoy.Editor
             }
         }
 
-        /// <summary>Bottom bar with the four upgrade cards (mock-up: cannon, rocket, tesla, shield/repair).</summary>
         private static UpgradeCardView[] CreateUpgradeBar(RectTransform canvas)
         {
             const string W5 = "/UI/Wave5/";
@@ -244,7 +231,6 @@ namespace RoboConvoy.Editor
             var cards = new UpgradeCardView[defs.Length];
             for (var i = 0; i < defs.Length; i++)
             {
-                // card art is 429x527; 196x241 keeps the aspect
                 float x0 = 84 + i * 234, x1 = x0 + 196, y0 = 1660, y1 = y0 + 241;
                 var rt = AddRect(defs[i].kind + "Card", bar, stretch: false);
                 PlaceRef(rt, x0, y0, x1, y1);
@@ -276,8 +262,6 @@ namespace RoboConvoy.Editor
             return cards;
         }
 
-        // ---------- config / sprite sets ----------
-
         private static LevelConfig GetOrCreateLevelConfig()
         {
             Directory.CreateDirectory(ConfigsDir);
@@ -292,22 +276,16 @@ namespace RoboConvoy.Editor
             var so = new SerializedObject(config);
             so.FindProperty("standardSprites").objectReferenceValue = GetOrCreateSpriteSet("Standard");
             so.FindProperty("weakPointSprites").objectReferenceValue = GetOrCreateSpriteSet("WeakPoint");
-            so.FindProperty("moduleSpacing").floatValue = 1.45f; // robots ~125 ref px with a small gap
-            // tuned with the QA capture stats: ~10 s of pure fire vs ~35 s until the leader arrives
+            so.FindProperty("moduleSpacing").floatValue = 1.45f;
             var travel = so.FindProperty("leaderTravelTime");
             if (Mathf.Approximately(travel.floatValue, 50f)) travel.floatValue = 34f;
             so.ApplyModifiedPropertiesWithoutUndo();
             return config;
         }
 
-        /// <summary>
-        /// Art Pack v0.2 frame order (checked visually on the 4x4 sheets): 00 faces the camera (down),
-        /// 04 left, 08 away (up), 12 right — clockwise on screen, i.e. canonical order with a 180° offset.
-        /// </summary>
         private static DirectionalSpriteSet GetOrCreateSpriteSet(string kind, string folder = null)
         {
             var path = $"{ConfigsDir}/{kind}_Directions.asset";
-            // Frames are re-linked on every run: re-imported art can change sprite sub-asset ids.
             var set = AssetDatabase.LoadAssetAtPath<DirectionalSpriteSet>(path);
             if (set == null)
             {
@@ -328,8 +306,6 @@ namespace RoboConvoy.Editor
             so.ApplyModifiedPropertiesWithoutUndo();
             return set;
         }
-
-        // ---------- generated textures / materials ----------
 
         private static void GenerateVfxTextures()
         {
@@ -376,8 +352,6 @@ namespace RoboConvoy.Editor
 
         private static Material SpriteMaterial => AssetDatabase.GetBuiltinExtraResource<Material>("Sprites-Default.mat");
 
-        // ---------- prefabs ----------
-
         private static ConvoyModuleView CreateModulePrefab()
         {
             Directory.CreateDirectory(PrefabsDir);
@@ -388,7 +362,7 @@ namespace RoboConvoy.Editor
             var shadowGo = new GameObject("Shadow");
             shadowGo.transform.SetParent(go.transform, false);
             shadowGo.transform.localPosition = new Vector3(0f, -0.6f, 0f);
-            shadowGo.transform.localScale = new Vector3(5.2f, 1.8f, 1f); // soft_circle is 64px @256ppu = 0.25u
+            shadowGo.transform.localScale = new Vector3(5.2f, 1.8f, 1f);
             var shadow = shadowGo.AddComponent<SpriteRenderer>();
             shadow.sprite = GeneratedSprite("soft_circle");
             shadow.color = new Color(0.15f, 0.1f, 0.05f, 0.35f);
@@ -396,14 +370,13 @@ namespace RoboConvoy.Editor
 
             var bodyGo = new GameObject("Body");
             bodyGo.transform.SetParent(go.transform, false);
-            bodyGo.transform.localScale = Vector3.one * 2.2f; // 256 px cell at 256 PPU, robot ~57% of the cell => ~125 ref px
-            bodyGo.transform.localPosition = new Vector3(0f, -0.14f, 0f); // robot art sits high in its cell: centre the body on the road line
+            bodyGo.transform.localScale = Vector3.one * 2.2f;
+            bodyGo.transform.localPosition = new Vector3(0f, -0.14f, 0f);
             var bodyRenderer = bodyGo.AddComponent<SpriteRenderer>();
             bodyRenderer.sprite = AssetDatabase.LoadAssetAtPath<Sprite>(ArtDir + "/Convoy/Standard/Standard_00.png");
             var body = bodyGo.AddComponent<DirectionalSpriteView>();
             SetRefs(body, ("target", bodyRenderer));
 
-            // Weak point marker: yellow target brackets around the robot, as in Approved_Portrait_Concept.
             var markerGo = new GameObject("WeakMarker");
             markerGo.transform.SetParent(go.transform, false);
             markerGo.transform.localPosition = new Vector3(0f, 0.05f, 0f);
@@ -432,12 +405,11 @@ namespace RoboConvoy.Editor
             Debug.Log("[RoboConvoy] FTUE will show on the next Play.");
         }
 
-        /// <summary>FTUE overlay: dim, pulsing focus ring, tapping hand and a tooltip. Logic in FtueDirector.</summary>
         private static FtueDirector CreateFtue(RectTransform canvas)
         {
             var root = AddRect("Ftue", canvas, stretch: true);
             var group = root.gameObject.AddComponent<CanvasGroup>();
-            group.blocksRaycasts = false; // never steals the hold from the turret
+            group.blocksRaycasts = false;
             group.interactable = false;
             var dim = AddImage("Dim", root, new Color(0.02f, 0.03f, 0.08f, 0.5f), stretch: true).GetComponent<Image>();
             dim.raycastTarget = false;
@@ -477,7 +449,7 @@ namespace RoboConvoy.Editor
 
             var hand = AddRect("Hand", root, stretch: false);
             hand.sizeDelta = new Vector2(200f, 250f);
-            hand.pivot = new Vector2(0.3f, 0.95f); // fingertip
+            hand.pivot = new Vector2(0.3f, 0.95f);
             var handImage = hand.gameObject.AddComponent<Image>();
             handImage.sprite = AssetDatabase.LoadAssetAtPath<Sprite>(ArtDir + "/UI/Wave2/tap_hand.png");
             handImage.raycastTarget = false;
@@ -520,7 +492,6 @@ namespace RoboConvoy.Editor
             return SavePrefab<FloatingText>(go, PrefabsDir + "/FloatingNumber.prefab");
         }
 
-        /// <summary>Small bar over a robot, shown once it is damaged. Fill scales from its left edge.</summary>
         private static (GameObject, Transform) CreateHealthBar(Transform parent)
         {
             const float w = 1.05f, h = 0.15f, border = 0.035f;
@@ -548,7 +519,6 @@ namespace RoboConvoy.Editor
                 return sr;
             }
 
-            // dark trough, fill, then the (hollow) frame on top
             Bar("Back", root.transform, Vector2.zero, new Vector2(w, h) * 0.92f, new Color(0.07f, 0.1f, 0.18f, 0.9f), OrderMarker - 3);
             if (frameSprite != null) Bar("Frame", root.transform, Vector2.zero, new Vector2(w + border * 2f, h + border * 2f), Color.white, OrderMarker - 1, frameSprite);
             var pivot = new GameObject("Fill").transform;
@@ -563,7 +533,7 @@ namespace RoboConvoy.Editor
         {
             var go = new GameObject("Projectile");
             var sr = go.AddComponent<SpriteRenderer>();
-            sr.sprite = AssetDatabase.LoadAssetAtPath<Sprite>(ArtDir + "/VFX/Gen/projectile.png"); // points up; Projectile sets transform.up
+            sr.sprite = AssetDatabase.LoadAssetAtPath<Sprite>(ArtDir + "/VFX/Gen/projectile.png");
             sr.sortingOrder = OrderProjectile;
             if (sr.sprite != null) go.transform.localScale = Vector3.one * (30f / PixelsPerUnit / sr.sprite.bounds.size.x);
 
@@ -603,12 +573,10 @@ namespace RoboConvoy.Editor
             var head = pivot.Find("Head");
             SetRefs(view, ("aimLine", line), ("crosshair", cross), ("head", head.GetComponent<DirectionalSpriteView>()), ("recoilTarget", head));
             var viewSo = new SerializedObject(view);
-            viewSo.FindProperty("muzzleDistance").floatValue = 0.95f; // barrel tip of the 230 px head
+            viewSo.FindProperty("muzzleDistance").floatValue = 0.95f;
             viewSo.ApplyModifiedPropertiesWithoutUndo();
             return view;
         }
-
-        // ---------- VFX ----------
 
         private static VfxBurst CreateHitVfx()
         {
@@ -635,11 +603,10 @@ namespace RoboConvoy.Editor
         {
             var go = new GameObject("Vfx_Muzzle");
             var flash = Flipbook(go.transform, "Flash", "muzzle", 4, 95f, 40f);
-            flash.transform.localPosition = new Vector3(0f, 0.25f, 0f); // frames point up; base sits at the muzzle
+            flash.transform.localPosition = new Vector3(0f, 0.25f, 0f);
             return SaveBurst(go, "Vfx_Muzzle", new ParticleSystem[0], flash);
         }
 
-        /// <summary>Flipbook child from Art/VFX/Gen/{prefix}_NN.png scaled to a target width in reference pixels.</summary>
         private static SpriteFlipbook Flipbook(Transform parent, string name, string prefix, int count, float widthPx, float fps)
         {
             var go = new GameObject(name);
@@ -711,7 +678,7 @@ namespace RoboConvoy.Editor
             var waveProp = so.FindProperty("ringFrames");
             waveProp.arraySize = waves.Length;
             for (var i = 0; i < waves.Length; i++) waveProp.GetArrayElementAtIndex(i).objectReferenceValue = waves[i];
-            so.FindProperty("startScale").floatValue = 1.6f; // 350 px frames  PPU ~ 1.37 u
+            so.FindProperty("startScale").floatValue = 1.6f;
             so.FindProperty("endScale").floatValue = 2.6f;
             so.FindProperty("duration").floatValue = 0.5f;
             var zapProp = so.FindProperty("zaps");
@@ -790,23 +757,15 @@ namespace RoboConvoy.Editor
             return prefab.GetComponent<T>();
         }
 
-        // ---------- level ----------
-
-        /// <summary>World units per reference pixel: the 1080x1920 layout spans 11.25 x 20 units (camera half-height 10).</summary>
         private const float PixelsPerUnit = 96f;
         private const float RoadWidthPx = 150f;
 
-        /// <summary>Reference pixel (origin top-left of the 1080x1920 layout) to world XY (origin at its centre).</summary>
         private static Vector2 RefToWorld(float px, float py) =>
             new Vector2((px - RefWidth * 0.5f) / PixelsPerUnit, (RefHeight * 0.5f - py) / PixelsPerUnit);
 
         private const string LevelsDir = PrefabsDir + "/Levels";
         private const string CatalogPath = ConfigsDir + "/LevelCatalog.asset";
 
-        /// <summary>
-        /// Catalog with at least Level_01. Level prefabs are built only when missing: once created they belong to the
-        /// designer (move route points, reactor, turret, decor in the prefab) and regeneration never overwrites them.
-        /// </summary>
         private static LevelCatalog GetOrCreateCatalog()
         {
             var catalog = AssetDatabase.LoadAssetAtPath<LevelCatalog>(CatalogPath);
@@ -824,7 +783,6 @@ namespace RoboConvoy.Editor
                 levels.arraySize = 1;
                 levels.GetArrayElementAtIndex(0).objectReferenceValue = GetOrCreateFirstLevel();
             }
-            // Shipped second level (Red Canyon); added once if the catalog does not list it yet.
             var level2 = GetOrCreateLevel02();
             var listed = false;
             for (var i = 0; i < levels.arraySize; i++) listed |= levels.GetArrayElementAtIndex(i).objectReferenceValue == level2;
@@ -858,7 +816,6 @@ namespace RoboConvoy.Editor
             var path = LevelsDir + "/Level_02.prefab";
             var existing = AssetDatabase.LoadAssetAtPath<LevelDefinition>(path);
             if (existing == null) return SavePrefab<LevelDefinition>(BuildLevel02().gameObject, path);
-            // migrate prefabs built before the seamless canyon road existed
             var contents = PrefabUtility.LoadPrefabContents(path);
             var line = contents.transform.Find("Road")?.GetComponent<LineRenderer>();
             if (line != null && (line.sharedMaterial == null || line.sharedMaterial.name != "Road_Canyon"))
@@ -870,10 +827,6 @@ namespace RoboConvoy.Editor
             return AssetDatabase.LoadAssetAtPath<LevelDefinition>(path);
         }
 
-        /// <summary>
-        /// Level 2 "Red Canyon": built from the Level 1 layout (same turret, road, VFX setup), then re-skinned with the
-        /// canyon ground and separate props, a longer double-switchback route and a reactor in the bottom-left.
-        /// </summary>
         private static LevelDefinition BuildLevel02()
         {
             var level = BuildLevel01();
@@ -887,7 +840,6 @@ namespace RoboConvoy.Editor
             var road = root.Find("Road").GetComponent<LineRenderer>();
             ApplyCanyonRoad(road);
 
-            // Route: enters from the right under the HUD, two switchbacks, ends on the reactor pad bottom-left.
             var route = root.Find("Route");
             for (var i = route.childCount - 1; i >= 0; i--) Object.DestroyImmediate(route.GetChild(i).gameObject);
             Vector2[] points =
@@ -920,7 +872,6 @@ namespace RoboConvoy.Editor
             foreach (var (file, x, y, width) in layout)
             {
                 var pos = RefToWorld(x, y);
-                // same depth rule as robots: lower on screen is drawn on top
                 WorldSprite(file, props, $"/Props/{file}.png", pos, width, 1000 - Mathf.RoundToInt(pos.y * 20f));
             }
 
@@ -935,10 +886,6 @@ namespace RoboConvoy.Editor
             return existing != null ? existing : SavePrefab<LevelDefinition>(BuildLevel03().gameObject, path);
         }
 
-        /// <summary>
-        /// Level 3 "Scorched Pass": the convoy drops in from the TOP edge and zig-zags down three columns
-        /// (left, right, centre) to a reactor in the middle, so the turret has to swing across the whole field.
-        /// </summary>
         private static LevelDefinition BuildLevel03()
         {
             var level = BuildLevel02();
@@ -962,7 +909,6 @@ namespace RoboConvoy.Editor
                 p.SetParent(route, false);
                 p.localPosition = RefToWorld(points[i].x, points[i].y);
             }
-            // reactor sits at the end of the road, left of the turret
             root.Find("Reactor").localPosition = RefToWorld(300, 1150);
             route.GetChild(route.childCount - 1).localPosition = RefToWorld(300, 1192);
 
@@ -1025,13 +971,12 @@ namespace RoboConvoy.Editor
             var so = new SerializedObject(config);
             so.FindProperty("displayName").stringValue = "LEVEL 2";
             so.FindProperty("title").stringValue = "Red Canyon";
-            so.FindProperty("standardHp").intValue = 120;  // tougher robots
-            so.FindProperty("leaderTravelTime").floatValue = 30f; // faster and tougher than level 1
+            so.FindProperty("standardHp").intValue = 120;
+            so.FindProperty("leaderTravelTime").floatValue = 30f;
             so.ApplyModifiedPropertiesWithoutUndo();
             return config;
         }
 
-        /// <summary>Copies the last level prefab and its config into Level_NN and appends it to the catalog.</summary>
         [MenuItem("RoboConvoy/New Level")]
         public static void NewLevel()
         {
@@ -1062,10 +1007,6 @@ namespace RoboConvoy.Editor
             Debug.Log($"[RoboConvoy] {prefabPath} created: move the Route points, Reactor and Turret, tune {configPath}.");
         }
 
-        /// <summary>
-        /// First level, laid out from the approved concept: environment art without a road, route points as children
-        /// of "Route" (the road and arrows follow them), reactor on its pad and the turret.
-        /// </summary>
         private static LevelDefinition BuildLevel01()
         {
             var root = new GameObject("Level_01");
@@ -1100,7 +1041,6 @@ namespace RoboConvoy.Editor
 
             var route = new GameObject("Route").transform;
             route.SetParent(root.transform, false);
-            // Road centre line (reference pixels), entering from the left edge and ending on the reactor pad.
             Vector2[] points =
             {
                 new Vector2(-150, 509), new Vector2(200, 509), new Vector2(600, 509), new Vector2(870, 515),
@@ -1130,7 +1070,6 @@ namespace RoboConvoy.Editor
             return level;
         }
 
-        /// <summary>Tiled road texture along the route (U runs along the road) plus chevron settings.</summary>
         private static RouteVisual CreateRouteVisual(Transform parent)
         {
             var go = new GameObject("Road");
@@ -1166,7 +1105,6 @@ namespace RoboConvoy.Editor
             so.ApplyModifiedPropertiesWithoutUndo();
         }
 
-        /// <summary>World sprite from Art scaled to a target width in reference pixels (1 px = 1/96 unit).</summary>
         private static Transform WorldSprite(string name, Transform parent, string artPath, Vector2 pos, float widthPx, int order)
         {
             var go = new GameObject(name);

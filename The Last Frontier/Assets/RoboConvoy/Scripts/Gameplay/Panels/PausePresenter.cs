@@ -4,11 +4,7 @@ using Zenject;
 
 namespace RoboConvoy
 {
-    /// <summary>
-    /// Pause flow: HUD button or app background → Paused (timeScale 0, input dropped by coordinator).
-    /// Resume never happens automatically. Settings opened from pause keeps the simulation frozen.
-    /// </summary>
-    public sealed class PausePresenter : IInitializable, IDisposable
+    public class PausePresenter : IInitializable, IDisposable
     {
         private readonly PauseView _view;
         private readonly HudView _hud;
@@ -89,7 +85,6 @@ namespace RoboConvoy
             });
         }
 
-        /// <summary>HUD gear: freezes the run while Settings is open and resumes it on Back.</summary>
         private void OnHudSettings()
         {
             if (_session.State != GameState.Playing || _sceneFlow.IsLoading) return;

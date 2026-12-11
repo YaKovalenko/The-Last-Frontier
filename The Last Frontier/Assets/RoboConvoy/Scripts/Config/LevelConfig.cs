@@ -3,9 +3,8 @@ using UnityEngine;
 
 namespace RoboConvoy
 {
-    /// <summary>Level tuning data. All values are starting hypotheses for balancing, not spec requirements.</summary>
     [CreateAssetMenu(menuName = "RoboConvoy/Level Config", fileName = "LevelConfig")]
-    public sealed class LevelConfig : ScriptableObject
+    public class LevelConfig : ScriptableObject
     {
         [SerializeField] private string displayName = "LEVEL 1";
         [SerializeField] private string title = "Desert Outpost";
@@ -71,7 +70,6 @@ namespace RoboConvoy
         public DirectionalSpriteSet SpritesFor(ModuleKind kind) =>
             kind == ModuleKind.WeakPoint && weakPointSprites != null ? weakPointSprites : standardSprites;
 
-        /// <summary>Empty string when valid.</summary>
         public string Validate()
         {
             if (modules == null || modules.Count < 6 || modules.Count > 8) return "Convoy must have 6–8 modules.";

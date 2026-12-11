@@ -3,9 +3,8 @@ using UnityEngine;
 
 namespace RoboConvoy
 {
-    /// <summary>All game clips, addressed by file name (e.g. "sfx_shot" picks sfx_shot_01..03 at random).</summary>
     [CreateAssetMenu(menuName = "RoboConvoy/Audio Library", fileName = "AudioLibrary")]
-    public sealed class AudioLibrary : ScriptableObject
+    public class AudioLibrary : ScriptableObject
     {
         [SerializeField] private AudioClip[] clips = new AudioClip[0];
 
@@ -25,7 +24,6 @@ namespace RoboConvoy
             {
                 if (c == null) continue;
                 Add(c.name, c);
-                // "name_01" also answers to "name" (variations)
                 var u = c.name.LastIndexOf('_');
                 if (u > 0 && int.TryParse(c.name.Substring(u + 1), out _)) Add(c.name.Substring(0, u), c);
             }

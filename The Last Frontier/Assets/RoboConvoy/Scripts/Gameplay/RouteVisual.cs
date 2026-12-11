@@ -3,12 +3,8 @@ using UnityEngine;
 
 namespace RoboConvoy
 {
-    /// <summary>
-    /// Draws the road (tiled LineRenderer) and direction chevrons along the route polyline.
-    /// Arrows are rebuilt objects that are never saved, so editing the route can't leave stale ones behind.
-    /// </summary>
     [ExecuteAlways]
-    public sealed class RouteVisual : MonoBehaviour
+    public class RouteVisual : MonoBehaviour
     {
         [SerializeField] private LineRenderer road;
         [SerializeField] private Sprite arrowSprite;
@@ -72,7 +68,6 @@ namespace RoboConvoy
                 var t = _arrows[i];
                 t.position = p;
                 t.rotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg);
-                // fade near both ends of the loop so the wrap-around is invisible
                 var edge = Mathf.Min(d - firstArrowAt, firstArrowAt + span - d);
                 var sr = t.GetComponent<SpriteRenderer>();
                 var c = arrowColor;
@@ -107,7 +102,6 @@ namespace RoboConvoy
                 if (a != null) { if (Application.isPlaying) Destroy(a.gameObject); else DestroyImmediate(a.gameObject); }
             _arrows.Clear();
             _arrowDistance.Clear();
-            // also remove leftovers after a domain reload (references lost, objects not saved)
             for (var i = transform.childCount - 1; i >= 0; i--)
             {
                 var c = transform.GetChild(i);

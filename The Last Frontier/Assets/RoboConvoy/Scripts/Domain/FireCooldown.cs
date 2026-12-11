@@ -1,10 +1,6 @@
 namespace RoboConvoy
 {
-    /// <summary>
-    /// Fire-rate limiter. First shot of a hold is immediate if the cooldown has elapsed;
-    /// the cooldown keeps running between taps so rapid tapping can't exceed fireRate.
-    /// </summary>
-    public sealed class FireCooldown
+    public class FireCooldown
     {
         private readonly float _interval;
         private float _remaining;
@@ -13,7 +9,6 @@ namespace RoboConvoy
 
         public float Remaining => _remaining;
 
-        /// <summary>Advances time and returns how many shots to fire this tick (0 or more).</summary>
         public int Tick(float dt, bool triggerHeld)
         {
             _remaining -= dt;

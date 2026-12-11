@@ -2,8 +2,7 @@ using UnityEngine;
 
 namespace RoboConvoy
 {
-    /// <summary>Trauma-based shake (offset grows with trauma²). Uses game time, so it freezes on pause.</summary>
-    public sealed class CameraShake : MonoBehaviour
+    public class CameraShake : MonoBehaviour
     {
         [SerializeField] private float maxOffset = 0.35f;
         [SerializeField] private float maxAngle = 1.5f;

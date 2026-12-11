@@ -1,7 +1,6 @@
 namespace RoboConvoy
 {
-    /// <summary>Shared head distance; module i sits at head - i * spacing. Destroying modules never shifts others.</summary>
-    public sealed class ConvoyMotion
+    public class ConvoyMotion
     {
         public float HeadDistance { get; private set; }
         public float Speed { get; private set; }
@@ -20,7 +19,6 @@ namespace RoboConvoy
             _startHead = startHeadDistance;
         }
 
-        /// <summary>Next wave: back to the entry, optionally faster.</summary>
         public void Restart(float speedMultiplier = 1f)
         {
             HeadDistance = _startHead;
@@ -31,7 +29,6 @@ namespace RoboConvoy
 
         public float DistanceOf(int index) => HeadDistance - index * Spacing;
 
-        /// <summary>Module is still on the hidden entry extension and cannot be hit.</summary>
         public bool IsBeforeEntry(int index) => DistanceOf(index) < 0f;
 
         public bool HasReachedEnd(int index) => DistanceOf(index) >= PathLength;

@@ -4,8 +4,7 @@ using Zenject;
 
 namespace RoboConvoy
 {
-    /// <summary>Spawns module views once and keeps them in sync with ConvoyMotion. Stable indices, no re-indexing.</summary>
-    public sealed class ConvoyController : IInitializable, IDisposable
+    public class ConvoyController : IInitializable, IDisposable
     {
         private readonly Convoy _convoy;
         private readonly ConvoyMotion _motion;
@@ -56,7 +55,6 @@ namespace RoboConvoy
             if (_session != null) { _session.ModuleEscaped -= OnEscaped; _session.WaveStarted -= OnWaveStarted; }
         }
 
-        /// <summary>Positions alive modules and reports the ones that reached the reactor.</summary>
         public void Sync(GameSession session)
         {
             for (var i = 0; i < _views.Count; i++)

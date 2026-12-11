@@ -3,8 +3,7 @@ using Zenject;
 
 namespace RoboConvoy
 {
-    /// <summary>Binds SettingsPanelView to SettingsService. Remembers who opened it (menu or pause).</summary>
-    public sealed class SettingsPresenter : IInitializable, IDisposable
+    public class SettingsPresenter : IInitializable, IDisposable
     {
         private readonly SettingsPanelView _view;
         private readonly SettingsService _settings;
@@ -41,7 +40,6 @@ namespace RoboConvoy
             _view.Back.onClick.RemoveListener(Close);
         }
 
-        /// <param name="onBack">Called after the panel closes; returns control to the origin screen.</param>
         public void Open(Action onBack)
         {
             _onBack = onBack;

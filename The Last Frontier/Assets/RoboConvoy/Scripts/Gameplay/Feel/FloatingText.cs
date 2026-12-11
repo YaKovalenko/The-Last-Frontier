@@ -3,8 +3,7 @@ using UnityEngine;
 
 namespace RoboConvoy
 {
-    /// <summary>World-space number that pops, drifts up and fades. Reused by FeelDirector.</summary>
-    public sealed class FloatingText : MonoBehaviour
+    public class FloatingText : MonoBehaviour
     {
         [SerializeField] private TextMeshPro text;
         [SerializeField] private float lifetime = 0.7f;

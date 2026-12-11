@@ -5,17 +5,17 @@ namespace RoboConvoy.Tests
 {
     public class TurretTests
     {
-        [Test] // G01
+        [Test]
         public void Hold_FirstShotImmediate_ThenAtFireRate()
         {
             var cd = new FireCooldown(4f);
             Assert.AreEqual(1, cd.Tick(0.016f, true));
             var shots = 0;
-            for (var i = 0; i < 100; i++) shots += cd.Tick(0.01f, true); // 1 second
+            for (var i = 0; i < 100; i++) shots += cd.Tick(0.01f, true);
             Assert.AreEqual(4, shots, "4 shots/s while holding");
         }
 
-        [Test] // G02
+        [Test]
         public void Release_StopsFiring()
         {
             var cd = new FireCooldown(4f);
@@ -30,7 +30,7 @@ namespace RoboConvoy.Tests
         {
             var cd = new FireCooldown(4f);
             var shots = 0;
-            for (var i = 0; i < 100; i++) shots += cd.Tick(0.01f, i % 2 == 0); // tap every other 10 ms frame for 1 s
+            for (var i = 0; i < 100; i++) shots += cd.Tick(0.01f, i % 2 == 0);
             Assert.LessOrEqual(shots, 5);
         }
 

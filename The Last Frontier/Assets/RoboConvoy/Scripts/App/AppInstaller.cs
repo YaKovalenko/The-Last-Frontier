@@ -4,8 +4,7 @@ using Zenject;
 
 namespace RoboConvoy
 {
-    /// <summary>Composition root for app-lifetime services. Lives on Resources/ProjectContext.prefab.</summary>
-    public sealed class AppInstaller : MonoInstaller
+    public class AppInstaller : MonoInstaller
     {
         [SerializeField] private AudioMixer audioMixer;
         [SerializeField] private AppBootstrap bootstrap;

@@ -3,7 +3,7 @@ using UnityEngine;
 namespace RoboConvoy
 {
     [CreateAssetMenu(menuName = "RoboConvoy/Directional Sprite Set", fileName = "DirectionalSpriteSet")]
-    public sealed class DirectionalSpriteSet : ScriptableObject
+    public class DirectionalSpriteSet : ScriptableObject
     {
         [SerializeField] private Sprite[] frames = new Sprite[DirectionalFrame.Count];
         [Tooltip("Degrees added to the canonical angle (0 = up, clockwise). Art Pack v0.2: 180 (frame 0 faces the camera / down).")]

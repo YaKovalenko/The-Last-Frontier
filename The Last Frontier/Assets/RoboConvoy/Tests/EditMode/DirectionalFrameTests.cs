@@ -13,10 +13,10 @@ namespace RoboConvoy.Tests
         public void Canonical_UpIsZero_Clockwise(float x, float y, int expected) =>
             Assert.AreEqual(expected, DirectionalFrame.Index(new Vector2(x, y), 0f, true));
 
-        [TestCase(0f, -1f, 0)]  // Art Pack v0.2: frame 00 faces down (camera)
-        [TestCase(-1f, 0f, 4)]  // 04 faces left
-        [TestCase(0f, 1f, 8)]   // 08 faces up (back view)
-        [TestCase(1f, 0f, 12)]  // 12 faces right
+        [TestCase(0f, -1f, 0)]
+        [TestCase(-1f, 0f, 4)]
+        [TestCase(0f, 1f, 8)]
+        [TestCase(1f, 0f, 12)]
         public void ArtPackOffset180(float x, float y, int expected) =>
             Assert.AreEqual(expected, DirectionalFrame.Index(new Vector2(x, y), 180f, true));
 
@@ -42,7 +42,6 @@ namespace RoboConvoy.Tests
         [Test]
         public void Hysteresis_HoldsNearBoundary_SwitchesBeyond()
         {
-            // Boundary between frame 0 and 1 is at 11.25°.
             Vector2 Dir(float deg) => new Vector2(Mathf.Sin(deg * Mathf.Deg2Rad), Mathf.Cos(deg * Mathf.Deg2Rad));
             Assert.AreEqual(0, DirectionalFrame.IndexWithHysteresis(Dir(13f), 0f, true, 0, 3f));
             Assert.AreEqual(1, DirectionalFrame.IndexWithHysteresis(Dir(15f), 0f, true, 0, 3f));

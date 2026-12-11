@@ -3,8 +3,7 @@ using Zenject;
 
 namespace RoboConvoy
 {
-    /// <summary>Top bar: wave, kills in the wave, coins, reactor HP; first-shot hint. Event-driven, no polling.</summary>
-    public sealed class HudPresenter : IInitializable, IDisposable
+    public class HudPresenter : IInitializable, IDisposable
     {
         private readonly HudView _view;
         private readonly GameSession _session;

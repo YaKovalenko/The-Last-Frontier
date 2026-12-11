@@ -6,11 +6,7 @@ using Zenject;
 
 namespace RoboConvoy
 {
-    /// <summary>
-    /// Game feel layered on top of the rules (never changes them): damage numbers, camera shake, hit-stop on the
-    /// weak point, start/chain banners and a red danger vignette while the leader nears the reactor.
-    /// </summary>
-    public sealed class FeelDirector : MonoBehaviour
+    public class FeelDirector : MonoBehaviour
     {
         [SerializeField] private CameraShake shake;
         [SerializeField] private FloatingText numberPrefab;
@@ -37,7 +33,7 @@ namespace RoboConvoy
         [SerializeField] private float killShake = 0.35f;
         [SerializeField] private float chainShake = 0.8f;
         [SerializeField] private float hitStop = 0.09f;
-        [SerializeField] private float dangerFrom = 0.72f; // share of the path the leader has covered
+        [SerializeField] private float dangerFrom = 0.72f;
         [SerializeField] private float bannerTime = 1.3f;
 
         [Header("Waves / abilities")]
@@ -310,7 +306,6 @@ namespace RoboConvoy
 
         private void OnChain(ConvoyModule source, int hits) => ShowBanner(hits > 1 ? $"CHAIN REACTION x{hits}!" : "CHAIN REACTION!");
 
-        /// <summary>Scorch on the road and a smoking wreck stay where a robot died.</summary>
         private void Leftovers(Vector2 at, ModuleKind kind)
         {
             if (scorches.Length > 0)
@@ -320,7 +315,6 @@ namespace RoboConvoy
             if (wreck != null) Decal("Wreck", wreck, at, wreckWidth, 1000 - Mathf.RoundToInt(at.y * 20f) - 5, 0f, wreckLife);
         }
 
-        // Wrecks and scorch marks fade away so the road never fills up with piles of junk across waves.
         private readonly List<(SpriteRenderer sr, float age, float life)> _decals = new List<(SpriteRenderer, float, float)>();
         [SerializeField] private float wreckLife = 2.2f;
         [SerializeField] private float scorchLife = 4f;
@@ -412,7 +406,6 @@ namespace RoboConvoy
             if (_stopLeft > 0f)
             {
                 _stopLeft -= dt;
-                // Pause sets timeScale 0 itself; only undo our own slowdown.
                 if (_stopLeft <= 0f && Time.timeScale > 0f) Time.timeScale = 1f;
             }
 
@@ -428,7 +421,7 @@ namespace RoboConvoy
 
             if (dangerVignette != null)
             {
-                var lead = 0f; // furthest alive module decides the danger
+                var lead = 0f;
                 var views = _convoy.Views;
                 for (var i = 0; i < views.Count; i++)
                     if (views[i].IsAlive) lead = Mathf.Max(lead, _motion.DistanceOf(i));

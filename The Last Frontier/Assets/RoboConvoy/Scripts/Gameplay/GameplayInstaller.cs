@@ -3,7 +3,7 @@ using Zenject;
 
 namespace RoboConvoy
 {
-    public sealed class GameplayInstaller : MonoInstaller
+    public class GameplayInstaller : MonoInstaller
     {
         private const int ProjectilePoolMargin = 4;
 

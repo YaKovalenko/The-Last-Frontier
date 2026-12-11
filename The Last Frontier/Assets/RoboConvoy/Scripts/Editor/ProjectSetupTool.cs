@@ -11,10 +11,6 @@ using Zenject;
 
 namespace RoboConvoy.Editor
 {
-    /// <summary>
-    /// Generates Resources/ProjectContext.prefab, the Bootstrap, MainMenu and Gameplay scenes
-    /// with SceneContexts and reference-matched UI, and Build Settings. Safe to re-run: overwrites only these assets.
-    /// </summary>
     public static partial class ProjectSetupTool
     {
         private const string Root = "Assets/RoboConvoy";
@@ -33,7 +29,6 @@ namespace RoboConvoy.Editor
         }
 
         [MenuItem("RoboConvoy/Setup/Generate Project Context And Scenes")]
-        /// <summary>App icon (all platforms) and splash logo from Art/Branding.</summary>
         private static void ConfigureBranding()
         {
             var icon = AssetDatabase.LoadAssetAtPath<Texture2D>(ArtDir + "/Branding/app_icon.png");
@@ -81,7 +76,6 @@ namespace RoboConvoy.Editor
             Debug.Log("[RoboConvoy] ProjectContext, Bootstrap, MainMenu and Gameplay generated.");
         }
 
-        /// <summary>Bump when the generated scenes/prefabs change so open projects regenerate automatically.</summary>
         public const int GeneratorVersion = 33;
         private const string VersionStampPath = "ProjectSettings/RoboConvoyGenerator.txt";
 
@@ -113,7 +107,6 @@ namespace RoboConvoy.Editor
 
         private const string AudioDir = "Assets/RoboConvoy/Audio";
 
-        /// <summary>Collects every clip under Audio/ into one library asset (rebuilt each generation).</summary>
         private static AudioLibrary CreateAudioLibrary()
         {
             var path = AudioDir + "/AudioLibrary.asset";
@@ -159,13 +152,12 @@ namespace RoboConvoy.Editor
             CreateEventSystem();
             var canvas = CreateCanvas();
 
-            // Main menu from the UI kit, laid out like ArtSource/Generated/Wave4 (no currencies / shop / profile per spec §4).
             var menuRoot = AddScreen("MainMenu", canvas, "bg_menu.png");
             var titlePlate = AddPic("TitlePlate", menuRoot, "panel_level_select.png", 95, 175, 985, 545);
             AddRefText("TitleTop", titlePlate, "THE LAST", 124, Cream, 170, 225, 910, 355, Ink, 0.36f).GetComponent<TextMeshProUGUI>().characterSpacing = 8f;
             var frontier = AddRefText("TitleBottom", titlePlate, "FRONTIER", 200, Color.white, 125, 335, 955, 510, Ink, 0.36f).GetComponent<TextMeshProUGUI>();
             frontier.characterSpacing = 8f;
-            frontier.enableVertexGradient = true; // yellow to orange, like the logo in the mock-up
+            frontier.enableVertexGradient = true;
             frontier.colorGradient = new VertexGradient(new Color(1f, 0.96f, 0.45f), new Color(1f, 0.96f, 0.45f), new Color(0.98f, 0.4f, 0.02f), new Color(0.98f, 0.4f, 0.02f));
             var settings = AddPicButton("SettingsButton", menuRoot, "btn_settings.png", 944, 24, 1064, 144);
             var play = AddLabeledButton("PlayButton", menuRoot, "btn_big_yellow.png", 110, 1120, 970, 1430, null, 0, Cream, Ink, "icon_play.png", IconOnYellow);
@@ -201,8 +193,6 @@ namespace RoboConvoy.Editor
             return path;
         }
 
-        // ---------- builders ----------
-
         private static Camera CreateCamera()
         {
             var go = new GameObject("Main Camera") { tag = "MainCamera" };
@@ -230,7 +220,7 @@ namespace RoboConvoy.Editor
             var scaler = go.AddComponent<CanvasScaler>();
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scaler.referenceResolution = new Vector2(1080, 1920);
-            scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand; // whole 1080x1920 layout always fits: tall phones by width, wide screens by height
+            scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
             scaler.matchWidthOrHeight = 0f;
             go.AddComponent<GraphicRaycaster>();
             return (RectTransform)go.transform;

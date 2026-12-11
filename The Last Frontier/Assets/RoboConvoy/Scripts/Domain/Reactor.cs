@@ -2,14 +2,12 @@ using System;
 
 namespace RoboConvoy
 {
-    /// <summary>Reactor health. Every module that reaches it deals damage; at 0 the match is lost.</summary>
-    public sealed class Reactor
+    public class Reactor
     {
         public int MaxHp { get; }
         public int Hp { get; private set; }
         public bool IsDestroyed => Hp <= 0;
 
-        /// <summary>(hp, maxHp, delta)</summary>
         public event Action<int, int, int> Changed;
 
         public Reactor(int maxHp)

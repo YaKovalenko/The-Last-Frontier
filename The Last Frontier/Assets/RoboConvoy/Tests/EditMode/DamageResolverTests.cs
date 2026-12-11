@@ -42,7 +42,7 @@ namespace RoboConvoy.Tests
             Assert.AreEqual(7, convoy.AliveCount);
         }
 
-        [Test] // G05
+        [Test]
         public void WeakPointDeath_SplashesBothNeighboursOnce()
         {
             var (convoy, resolver) = Make(Layout(3));
@@ -56,7 +56,7 @@ namespace RoboConvoy.Tests
             Assert.AreEqual(Std, convoy[5].Hp);
         }
 
-        [Test] // G06
+        [Test]
         public void DeadNeighbour_NoSplashThroughGap()
         {
             var (convoy, resolver) = Make(Layout(3));
@@ -67,7 +67,7 @@ namespace RoboConvoy.Tests
         }
 
         [TestCase(0)]
-        [TestCase(7)] // G06
+        [TestCase(7)]
         public void EdgeWeakPoint_HitsSingleNeighbour(int weak)
         {
             var (convoy, resolver) = Make(Layout(weak));

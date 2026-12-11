@@ -4,11 +4,6 @@ using UnityEditor;
 
 namespace RoboConvoy.Editor
 {
-    /// <summary>
-    /// Keeps the generated scenes in sync with the generator: if a scene is missing or was produced by an older
-    /// generator version, imports TMP Essentials (when needed) and regenerates. Runs after every script reload
-    /// and right before entering Play mode, so pressing Play never starts with stale or missing scenes.
-    /// </summary>
     [InitializeOnLoad]
     internal static class AutoSetup
     {
@@ -24,7 +19,7 @@ namespace RoboConvoy.Editor
         private static void OnPlayModeChanged(PlayModeStateChange change)
         {
             if (change != PlayModeStateChange.ExitingEditMode || ProjectSetupTool.IsUpToDate()) return;
-            EditorApplication.isPlaying = false; // regenerate first, then start Play again
+            EditorApplication.isPlaying = false;
             _playAfterGenerate = true;
             EditorApplication.delayCall += Run;
         }

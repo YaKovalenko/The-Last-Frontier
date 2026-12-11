@@ -6,7 +6,6 @@ using UnityEngine;
 
 namespace RoboConvoy.Editor
 {
-/// <summary>Regenerates and renders every screen and level to PNG (menu RoboConvoy > QA, or batchmode -executeMethod RoboConvoy.Editor.QaCapture.Run). Logs balance stats per level.</summary>
 public static class QaCapture
 {
     static string Out => System.Environment.GetEnvironmentVariable("QA_OUT") ?? "QaShots";

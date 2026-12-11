@@ -2,8 +2,7 @@ using System;
 
 namespace RoboConvoy
 {
-    /// <summary>How many convoys a level sends and how each next one gets tougher.</summary>
-    public sealed class WavePlan
+    public class WavePlan
     {
         public int Count { get; }
         public float HpGrowth { get; }

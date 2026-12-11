@@ -3,13 +3,7 @@ using System.Collections.Generic;
 
 namespace RoboConvoy
 {
-    /// <summary>
-    /// Match state, waves, progress and outcome. Outcome is decided once per simulation tick in ResolveTick().
-    /// Without a Reactor (classic rules) any alive module reaching the end loses the match.
-    /// With a Reactor every arriving module damages it and leaves the field; the match is lost when its HP hits 0.
-    /// A cleared wave starts the next one (same convoy revived, tougher) after WavePlan.Gap; the last one wins.
-    /// </summary>
-    public sealed class GameSession : IDisposable
+    public class GameSession : IDisposable
     {
         private readonly Convoy _convoy;
         private readonly DamageResolver _damage;
@@ -28,17 +22,13 @@ namespace RoboConvoy
         public int WaveIndex { get; private set; }
         public int WaveCount => _waves?.Count ?? 1;
         public bool BetweenWaves => _gapLeft >= 0f;
-        /// <summary>Kills over all waves.</summary>
         public int Destroyed => _killedBefore + _convoy.KilledCount;
-        /// <summary>Modules over all waves.</summary>
         public int Total => _convoy.Total * WaveCount;
         public Reactor Reactor => _reactor;
 
         public event Action<GameState> StateChanged;
-        /// <summary>Current wave: (killed, modules in the wave).</summary>
         public event Action<int, int> ProgressChanged;
         public event Action<GameResult> Finished;
-        /// <summary>Module reached the reactor and left the field (reactor rules only).</summary>
         public event Action<ConvoyModule> ModuleEscaped;
         public event Action<int> WaveCleared;
         public event Action<int> WaveStarted;
@@ -82,7 +72,6 @@ namespace RoboConvoy
             if (State == GameState.Playing && !_reachedThisTick.Contains(index)) _reachedThisTick.Add(index);
         }
 
-        /// <summary>Call once at the end of every simulation tick, after movement and damage.</summary>
         public void ResolveTick()
         {
             if (State != GameState.Playing) { _reachedThisTick.Clear(); return; }

@@ -4,8 +4,7 @@ using UnityEngine.UI;
 
 namespace RoboConvoy
 {
-    /// <summary>One upgrade card: icon, level, price. Dimmed when it cannot be bought; "MAX" when done.</summary>
-    public sealed class UpgradeCardView : MonoBehaviour
+    public class UpgradeCardView : MonoBehaviour
     {
         [SerializeField] private UpgradeKind kind;
         [SerializeField] private Button button;

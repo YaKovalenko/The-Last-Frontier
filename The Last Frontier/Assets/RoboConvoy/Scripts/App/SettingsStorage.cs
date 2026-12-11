@@ -2,8 +2,7 @@ using UnityEngine;
 
 namespace RoboConvoy
 {
-    /// <summary>PlayerPrefs-backed persistence for settings. Values are validated on read.</summary>
-    public sealed class SettingsStorage
+    public class SettingsStorage
     {
         private const string Prefix = "RoboConvoy.Settings.v1.";
 

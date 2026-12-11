@@ -3,8 +3,7 @@ using UnityEngine.UI;
 
 namespace RoboConvoy
 {
-    /// <summary>Click / toggle / panel-open sounds for uGUI. Added by the scene generator.</summary>
-    public sealed class UiSound : MonoBehaviour
+    public class UiSound : MonoBehaviour
     {
         [SerializeField] private string click = "ui_click";
         [SerializeField] private string onEnableSound = "";

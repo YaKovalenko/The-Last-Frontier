@@ -5,8 +5,7 @@ using Zenject;
 
 namespace RoboConvoy
 {
-    /// <summary>Reusable gameplay feedback: hit sparks, explosions, weak point pulse, muzzle flash. All pooled.</summary>
-    public sealed class VfxService : IInitializable, ITickable, IDisposable
+    public class VfxService : IInitializable, ITickable, IDisposable
     {
         public const string HitId = "VfxHit";
         public const string ExplosionId = "VfxExplosion";
@@ -114,14 +113,13 @@ namespace RoboConvoy
             _haptics.Play(HapticKind.Medium);
         }
 
-        // Modules that took splash in the current chain reaction (filled by ModuleDamaged, consumed by ChainReaction).
         private readonly HashSet<int> _lastSplashed = new HashSet<int>();
 
         private void OnFired()
         {
             var pivot = (Vector2)_level.TurretPivot.position;
             var flash = Burst(_muzzle, _turretView.MuzzlePosition(pivot));
-            flash.transform.up = _turret.AimDirection; // muzzle frames point up
+            flash.transform.up = _turret.AimDirection;
         }
     }
 }

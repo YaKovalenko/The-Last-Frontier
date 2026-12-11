@@ -6,10 +6,6 @@ using UnityEngine.TextCore.LowLevel;
 
 namespace RoboConvoy.Editor
 {
-    /// <summary>
-    /// Game font (Lilita One, OFL) as a TMP SDF asset plus shared outline/shadow material presets.
-    /// Shared materials keep texts batched and avoid per-text material instances saved into scenes.
-    /// </summary>
     public static class FontKit
     {
         private const string Dir = "Assets/RoboConvoy/Art/Fonts";
@@ -44,12 +40,11 @@ namespace RoboConvoy.Editor
             }
         }
 
-        /// <summary>Shared material: outline of the given colour/width and a soft drop shadow in the same colour.</summary>
         public static Material Style(Color outline, float width, bool shadow = true)
         {
             var font = Font;
             if (font == null) return null;
-            width = Mathf.Clamp(width, 0.26f, 0.32f); // thick ink outline like the mock-ups
+            width = Mathf.Clamp(width, 0.26f, 0.32f);
             var key = $"v3_{ColorUtility.ToHtmlStringRGB(outline)}_{Mathf.RoundToInt(width * 100)}{(shadow ? "_s" : "")}";
             var path = $"{Dir}/LilitaOne {key}.mat";
             var mat = AssetDatabase.LoadAssetAtPath<Material>(path);
@@ -58,11 +53,11 @@ namespace RoboConvoy.Editor
             mat = new Material(font.material) { name = "LilitaOne " + key };
             mat.SetFloat(ShaderUtilities.ID_OutlineWidth, width);
             mat.SetColor(ShaderUtilities.ID_OutlineColor, outline);
-            mat.SetFloat(ShaderUtilities.ID_FaceDilate, width * 0.7f); // keep the face weight under the outline
+            mat.SetFloat(ShaderUtilities.ID_FaceDilate, width * 0.7f);
             if (shadow)
             {
                 mat.EnableKeyword(ShaderUtilities.Keyword_Underlay);
-                var c = new Color(0.063f, 0.082f, 0.133f, 1f); // #101522
+                var c = new Color(0.063f, 0.082f, 0.133f, 1f);
                 mat.SetColor(ShaderUtilities.ID_UnderlayColor, c);
                 mat.SetFloat(ShaderUtilities.ID_UnderlayOffsetX, 0f);
                 mat.SetFloat(ShaderUtilities.ID_UnderlayOffsetY, -0.35f);
@@ -74,7 +69,6 @@ namespace RoboConvoy.Editor
             return mat;
         }
 
-        /// <summary>Applies the game font and a style to a text (no faux bold: the face is already heavy).</summary>
         public static void Apply(TMP_Text text, Color outline, float width)
         {
             text.font = Font;

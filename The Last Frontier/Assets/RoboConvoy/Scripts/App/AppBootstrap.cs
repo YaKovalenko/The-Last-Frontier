@@ -4,12 +4,10 @@ using Zenject;
 
 namespace RoboConvoy
 {
-    /// <summary>App-wide startup and lifecycle hooks. Lives in ProjectContext.</summary>
-    public sealed class AppBootstrap : MonoBehaviour, IInitializable
+    public class AppBootstrap : MonoBehaviour, IInitializable
     {
         private SettingsService _settings;
 
-        /// <summary>Raised when the app goes to background (or loses focus on device). Never raised for returning.</summary>
         public event Action WentToBackground;
 
         [Inject]
@@ -30,7 +28,6 @@ namespace RoboConvoy
 
         private void OnApplicationFocus(bool focused)
         {
-            // In the Editor focus flips whenever another window is clicked; only treat it as background on device.
             if (focused || Application.isEditor) return;
             WentToBackground?.Invoke();
         }

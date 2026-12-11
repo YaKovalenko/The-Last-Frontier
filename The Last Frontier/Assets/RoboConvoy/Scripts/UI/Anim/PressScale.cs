@@ -4,9 +4,8 @@ using UnityEngine.UI;
 
 namespace RoboConvoy
 {
-    /// <summary>Squash on press, springy release. Works while the game is paused (unscaled time).</summary>
     [RequireComponent(typeof(Button))]
-    public sealed class PressScale : MonoBehaviour, IPointerDownHandler, IPointerUpHandler, IPointerExitHandler
+    public class PressScale : MonoBehaviour, IPointerDownHandler, IPointerUpHandler, IPointerExitHandler
     {
         [SerializeField] private float pressedScale = 0.9f;
         [SerializeField] private float stiffness = 380f;
@@ -15,7 +14,6 @@ namespace RoboConvoy
         private Button _button;
         private IdlePulse _pulse;
 
-        /// <summary>Extra multiplier driven by PopIn during a panel entrance.</summary>
         public float Entrance { get; set; } = 1f;
         private Vector3 _baseScale;
         private float _target = 1f, _value = 1f, _velocity;

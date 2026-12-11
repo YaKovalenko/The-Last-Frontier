@@ -8,12 +8,7 @@ using Zenject;
 
 namespace RoboConvoy
 {
-    /// <summary>
-    /// Tracks one aiming pointer: the first touch that did not start over UI (mouse fallback for Editor/WebGL).
-    /// Other fingers are ignored. Reset() drops the hold; a new press is required afterwards.
-    /// Polled explicitly by GameplayCoordinator, not from Update.
-    /// </summary>
-    public sealed class TurretInput : IInitializable, IDisposable
+    public class TurretInput : IInitializable, IDisposable
     {
         private const int MousePointerId = -1;
         private const int NoPointer = int.MinValue;
@@ -38,7 +33,6 @@ namespace RoboConvoy
             PollMouse();
         }
 
-        /// <summary>Returns true if touch input owns this frame (any touch activity).</summary>
         private bool PollTouch(Touchscreen screen)
         {
             var anyActive = false;

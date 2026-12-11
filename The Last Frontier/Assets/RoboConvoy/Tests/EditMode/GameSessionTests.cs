@@ -24,7 +24,7 @@ namespace RoboConvoy.Tests
 
         private void KillAll() { for (var i = 0; i < 8; i++) _resolver.ApplyHit(i, 1000); }
 
-        [Test] // G07
+        [Test]
         public void AllDestroyed_VictoryOnce()
         {
             var finished = 0;
@@ -36,7 +36,7 @@ namespace RoboConvoy.Tests
             Assert.AreEqual(GameState.Victory, _session.State);
         }
 
-        [Test] // G08
+        [Test]
         public void AliveReachesReactor_Defeat()
         {
             _session.ReportReachedReactor(0);
@@ -45,7 +45,7 @@ namespace RoboConvoy.Tests
             Assert.AreEqual(Outcome.Defeat, _session.Result.Value.Outcome);
         }
 
-        [Test] // G09
+        [Test]
         public void ReachedButKilledSameTick_NotDefeat()
         {
             _session.ReportReachedReactor(0);
@@ -54,7 +54,7 @@ namespace RoboConvoy.Tests
             Assert.AreEqual(GameState.Playing, _session.State);
         }
 
-        [Test] // G09
+        [Test]
         public void LastModuleKilledWhileAnotherAliveReached_Defeat()
         {
             for (var i = 1; i < 8; i++) _resolver.ApplyHit(i, 1000);
@@ -63,7 +63,7 @@ namespace RoboConvoy.Tests
             Assert.AreEqual(GameState.Defeat, _session.State);
         }
 
-        [Test] // G09
+        [Test]
         public void LastReachedKilledInSameTick_Victory()
         {
             for (var i = 1; i < 8; i++) _resolver.ApplyHit(i, 1000);
@@ -89,7 +89,7 @@ namespace RoboConvoy.Tests
         {
             int lastDestroyed = -1, lastTotal = -1;
             _session.ProgressChanged += (d, t) => { lastDestroyed = d; lastTotal = t; };
-            _resolver.ApplyHit(3, 80); // weak point + splash, no kills of neighbours
+            _resolver.ApplyHit(3, 80);
             Assert.AreEqual(1, lastDestroyed);
             Assert.AreEqual(8, lastTotal);
         }

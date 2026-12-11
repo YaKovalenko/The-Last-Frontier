@@ -3,12 +3,7 @@ using UnityEngine;
 
 namespace RoboConvoy
 {
-    /// <summary>
-    /// Arc-length parameterised path in the XY plane. Control points are smoothed with centripetal-ish
-    /// Catmull-Rom and resampled into a dense polyline so motion speed is uniform along the path.
-    /// Distances below 0 extend the entry segment backwards; above Length extend the exit segment.
-    /// </summary>
-    public sealed class PathProvider
+    public class PathProvider
     {
         private readonly Vector2[] _points;
         private readonly float[] _cumulative;
@@ -39,7 +34,6 @@ namespace RoboConvoy
             return Vector2.LerpUnclamped(_points[i], _points[i + 1], t);
         }
 
-        /// <summary>Unit direction of travel at distance.</summary>
         public Vector2 SampleTangent(float distance)
         {
             if (distance <= 0f) return EntryTangent;

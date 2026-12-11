@@ -3,7 +3,7 @@ using Zenject;
 
 namespace RoboConvoy
 {
-    public sealed class MainMenuPresenter : IInitializable, IDisposable
+    public class MainMenuPresenter : IInitializable, IDisposable
     {
         private readonly MainMenuView _view;
         private readonly SettingsPresenter _settings;

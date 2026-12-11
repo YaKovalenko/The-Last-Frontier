@@ -4,13 +4,9 @@ namespace RoboConvoy
 {
     public enum HapticKind { Light, Medium, Heavy, Success }
 
-    /// <summary>
-    /// Platform haptics adapter with graded strength. Android: Vibrator with duration + amplitude (API 26+),
-    /// falling back to a plain vibrate; iOS: system vibration. No-op in the Editor / WebGL or when turned off.
-    /// </summary>
-    public sealed class HapticsService
+    public class HapticsService
     {
-        private const float MinInterval = 0.06f; // a chain of kills in one frame = one buzz
+        private const float MinInterval = 0.06f;
         private readonly SettingsService _settings;
         private float _lastTime = -1f;
 
@@ -40,7 +36,7 @@ namespace RoboConvoy
                 case HapticKind.Success: Android(new long[] { 0, 40, 70, 40 }, new[] { 0, 160, 0, 220 }); break;
             }
 #elif UNITY_IOS && !UNITY_EDITOR
-            if (kind != HapticKind.Light) Handheld.Vibrate(); // iOS has no strength control without a native plugin
+            if (kind != HapticKind.Light) Handheld.Vibrate();
 #endif
         }
 

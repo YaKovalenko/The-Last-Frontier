@@ -3,8 +3,7 @@ using UnityEngine.UI;
 
 namespace RoboConvoy
 {
-    /// <summary>Passive view for the Settings panel. Logic lives in SettingsPresenter.</summary>
-    public sealed class SettingsPanelView : MonoBehaviour
+    public class SettingsPanelView : MonoBehaviour
     {
         [SerializeField] private Toggle music;
         [SerializeField] private Toggle sfx;

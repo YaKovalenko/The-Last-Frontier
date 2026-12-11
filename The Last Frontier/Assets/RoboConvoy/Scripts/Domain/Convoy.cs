@@ -3,8 +3,7 @@ using System.Collections.Generic;
 
 namespace RoboConvoy
 {
-    /// <summary>Ordered, never re-indexed list of modules plus alive counter.</summary>
-    public sealed class Convoy
+    public class Convoy
     {
         private readonly ConvoyModule[] _modules;
 
@@ -33,7 +32,6 @@ namespace RoboConvoy
 
         internal void OnModuleKilled() { AliveCount--; KilledCount++; }
 
-        /// <summary>Alive module leaves through the reactor. Returns false if it was not alive.</summary>
         public bool Escape(int index)
         {
             if (!TryGet(index, out var m) || !m.IsAlive) return false;
@@ -43,7 +41,6 @@ namespace RoboConvoy
             return true;
         }
 
-        /// <summary>Same modules come back for the next wave with new HP.</summary>
         public void Revive(Func<ModuleKind, int> hpForKind)
         {
             foreach (var m in _modules) m.Revive(hpForKind(m.Kind));

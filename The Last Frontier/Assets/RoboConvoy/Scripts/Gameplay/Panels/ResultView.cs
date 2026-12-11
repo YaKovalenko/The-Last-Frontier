@@ -4,11 +4,7 @@ using UnityEngine.UI;
 
 namespace RoboConvoy
 {
-    /// <summary>
-    /// Victory and Defeat are separate full-screen layouts (as in the approved references).
-    /// Every "replay" button reloads the level, every "home" button returns to the menu.
-    /// </summary>
-    public sealed class ResultView : MonoBehaviour
+    public class ResultView : MonoBehaviour
     {
         [SerializeField] private GameObject victoryRoot;
         [SerializeField] private GameObject defeatRoot;

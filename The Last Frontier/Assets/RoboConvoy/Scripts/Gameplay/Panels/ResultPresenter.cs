@@ -3,8 +3,7 @@ using Zenject;
 
 namespace RoboConvoy
 {
-    /// <summary>Shows the actual session result; replay/home are usable immediately, one transition only.</summary>
-    public sealed class ResultPresenter : IInitializable, IDisposable
+    public class ResultPresenter : IInitializable, IDisposable
     {
         private readonly ResultView _view;
         private readonly GameSession _session;
@@ -49,7 +48,6 @@ namespace RoboConvoy
             if (_sceneFlow.LoadGameplay()) _view.Lock();
         }
 
-        /// <summary>Victory "play": next level from the catalog (wraps to the first after the last).</summary>
         private void OnNext()
         {
             if (_sceneFlow.IsLoading) return;

@@ -4,12 +4,10 @@ using UnityEngine.SceneManagement;
 
 namespace RoboConvoy
 {
-    /// <summary>Single-mode scene loading with a guard against double transitions.</summary>
-    public sealed class SceneFlow
+    public class SceneFlow
     {
         public bool IsLoading { get; private set; }
 
-        /// <summary>Raised before the current scene is unloaded so scene owners can stop work.</summary>
         public event Action BeforeTransition;
 
         public bool LoadMainMenu() => Load(SceneNames.MainMenu);

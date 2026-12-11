@@ -4,8 +4,7 @@ using Zenject;
 
 namespace RoboConvoy
 {
-    /// <summary>Maps gameplay events to sounds (AudioService is app-wide; this lives with the gameplay scene).</summary>
-    public sealed class GameAudio : IInitializable, IDisposable
+    public class GameAudio : IInitializable, IDisposable
     {
         private readonly AudioService _audio;
         private readonly GameSession _session;

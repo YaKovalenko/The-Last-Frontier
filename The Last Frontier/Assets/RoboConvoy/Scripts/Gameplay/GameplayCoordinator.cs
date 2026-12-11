@@ -4,11 +4,7 @@ using Zenject;
 
 namespace RoboConvoy
 {
-    /// <summary>
-    /// The only gameplay tick. Order per frame:
-    /// input → turret (aim/fire) → convoy movement/arrival → physics sync → projectiles (damage) → outcome.
-    /// </summary>
-    public sealed class GameplayCoordinator : IInitializable, ITickable, IDisposable
+    public class GameplayCoordinator : IInitializable, ITickable, IDisposable
     {
         private readonly GameSession _session;
         private readonly ConvoyMotion _motion;
@@ -69,13 +65,11 @@ namespace RoboConvoy
         private void OnStateChanged(GameState state)
         {
             if (state == GameState.Playing) return;
-            // Pause / result: drop the hold so Resume needs a fresh press; stop aim visuals.
             _input.Reset();
             _turret.Stop();
             if (_session.IsFinished) _projectiles.Clear();
         }
 
-        // Scene is about to be replaced: stop simulating and firing without changing the visible state.
         private void OnBeforeTransition()
         {
             _leaving = true;

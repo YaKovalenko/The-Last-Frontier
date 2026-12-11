@@ -6,12 +6,7 @@ namespace RoboConvoy
 {
     public enum UpgradeKind { Cannon, Rocket, Tesla, Repair }
 
-    /// <summary>
-    /// In-match economy and turret upgrades bought with coins:
-    /// Cannon (more damage per shot), Rocket (periodic missile with splash), Tesla (periodic chain zap),
-    /// Repair (restores reactor HP; can be bought again). Ticked by GameplayCoordinator only while playing.
-    /// </summary>
-    public sealed class UpgradeService : IDisposable
+    public class UpgradeService : IDisposable
     {
         public const int CannonMax = 5, RocketMax = 3, TeslaMax = 3;
         private const float RocketFlight = 0.35f;
@@ -31,10 +26,8 @@ namespace RoboConvoy
         private float _rocketTimer, _teslaTimer;
 
         public event Action Changed;
-        /// <summary>Rocket launched at module index (fx flies it for <see cref="RocketFlightTime"/>).</summary>
         public event Action<int> RocketLaunched;
         public event Action<int> RocketHit;
-        /// <summary>Tesla zapped these module indices, in chain order.</summary>
         public event Action<IReadOnlyList<int>> TeslaZapped;
         public event Action<int> Repaired;
 
@@ -100,7 +93,6 @@ namespace RoboConvoy
             return true;
         }
 
-        /// <summary>Damage of one cannon shot with the Cannon upgrade applied.</summary>
         public int CannonDamage(int baseDamage) => Mathf.RoundToInt(baseDamage * (1f + 0.3f * (_levels[UpgradeKind.Cannon] - 1)));
 
         public float RocketInterval => _levels[UpgradeKind.Rocket] switch { 1 => 6f, 2 => 4.5f, _ => 3.5f };
@@ -150,7 +142,6 @@ namespace RoboConvoy
             }
         }
 
-        /// <summary>Alive, on-screen modules closest to the reactor first.</summary>
         private List<int> FrontTargets(int count)
         {
             var list = new List<int>(count);

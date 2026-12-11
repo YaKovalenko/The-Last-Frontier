@@ -3,7 +3,7 @@ using UnityEngine.UI;
 
 namespace RoboConvoy
 {
-    public sealed class PauseView : MonoBehaviour
+    public class PauseView : MonoBehaviour
     {
         [SerializeField] private Button resume;
         [SerializeField] private Button restart;

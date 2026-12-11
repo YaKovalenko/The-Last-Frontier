@@ -3,8 +3,7 @@ using UnityEngine;
 
 namespace RoboConvoy
 {
-    /// <summary>Single source of truth for user settings. Applies immediately, persists on Save().</summary>
-    public sealed class SettingsService
+    public class SettingsService
     {
         public const bool DefaultMusic = true;
         public const bool DefaultSfx = true;

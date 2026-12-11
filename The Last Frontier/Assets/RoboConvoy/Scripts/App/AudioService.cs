@@ -6,12 +6,7 @@ using Zenject;
 
 namespace RoboConvoy
 {
-    /// <summary>
-    /// App-lifetime audio: one-shots from a small voice pool (rate-limited per clip), named loops and
-    /// cross-faded music. Settings: Sound/Music toggles mute their groups, the slider drives master volume
-    /// (AudioMixer when assigned, AudioListener.volume otherwise).
-    /// </summary>
-    public sealed class AudioService : IInitializable, IDisposable
+    public class AudioService : IInitializable, IDisposable
     {
         private const float MutedDb = -80f;
         private const int Voices = 12;
@@ -61,7 +56,6 @@ namespace RoboConvoy
             if (_host != null) UnityEngine.Object.Destroy(_host);
         }
 
-        /// <summary>One-shot. id may name a variation group ("sfx_shot"). minInterval drops spam of the same id.</summary>
         public void Play(string id, float volume = 1f, float pitchJitter = 0.05f, float minInterval = 0.04f)
         {
             if (!CanPlaySfx || _library == null || _voices == null) return;
@@ -76,7 +70,6 @@ namespace RoboConvoy
             src.PlayOneShot(clip, volume);
         }
 
-        /// <summary>Named looping sound, faded in/out.</summary>
         public void Loop(string id, bool on, float volume = 0.5f)
         {
             if (_library == null || _host == null) return;
@@ -104,7 +97,7 @@ namespace RoboConvoy
             if (_library == null || _musicA == null) return;
             var clip = _library.Get(id);
             if (clip == null || (_musicA.clip == clip && _musicA.isPlaying)) return;
-            (_musicA, _musicB) = (_musicB, _musicA); // A = incoming
+            (_musicA, _musicB) = (_musicB, _musicA);
             _musicA.clip = clip;
             _musicA.volume = 0f;
             _musicA.Play();
@@ -168,7 +161,7 @@ namespace RoboConvoy
         private static float ToDb(float linear) =>
             linear <= 0.0001f ? MutedDb : Mathf.Max(MutedDb, 20f * Mathf.Log10(linear));
 
-        private sealed class AudioRunner : MonoBehaviour
+        private class AudioRunner : MonoBehaviour
         {
             public AudioService Service;
             private void Update() => Service?.Tick(Time.unscaledDeltaTime);

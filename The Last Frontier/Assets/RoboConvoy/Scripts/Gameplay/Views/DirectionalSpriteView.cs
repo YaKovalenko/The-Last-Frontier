@@ -2,9 +2,8 @@ using UnityEngine;
 
 namespace RoboConvoy
 {
-    /// <summary>Picks a sprite frame from a direction. Never rotates the transform.</summary>
     [RequireComponent(typeof(SpriteRenderer))]
-    public sealed class DirectionalSpriteView : MonoBehaviour
+    public class DirectionalSpriteView : MonoBehaviour
     {
         [SerializeField] private DirectionalSpriteSet set;
         [SerializeField] private SpriteRenderer target;
@@ -19,7 +18,6 @@ namespace RoboConvoy
             _index = -1;
         }
 
-        /// <summary>Shows a specific frame (callers that pick frames themselves, e.g. the turret head).</summary>
         public void SetFrame(int index)
         {
             if (set == null || index == _index) return;
@@ -36,10 +34,6 @@ namespace RoboConvoy
             target.sprite = set.Get(next);
         }
 
-        /// <summary>
-        /// Shows the nearest frame, then rotates by the leftover angle (at most about half a step) so the
-        /// drawn barrel points exactly along the direction instead of in 22.5° jumps.
-        /// </summary>
         public void SetDirectionExact(Vector2 direction)
         {
             if (set == null || direction.sqrMagnitude < 1e-8f) return;

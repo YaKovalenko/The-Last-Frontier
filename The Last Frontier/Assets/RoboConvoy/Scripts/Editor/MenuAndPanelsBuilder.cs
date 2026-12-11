@@ -5,10 +5,6 @@ using UnityEngine.UI;
 
 namespace RoboConvoy.Editor
 {
-    /// <summary>
-    /// Screens assembled from the transparent UI kit (Art/UI/Wave4) at the positions of the approved mock-ups
-    /// (ArtSource/Generated/Wave4, 1080x1920 space). Text is live TMP (Lilita One), never baked into art.
-    /// </summary>
     public static partial class ProjectSetupTool
     {
         private const string KitArt = "/UI/Wave4/";
@@ -17,9 +13,6 @@ namespace RoboConvoy.Editor
         private static readonly Color Ink = new Color(0.106f, 0.133f, 0.212f);
         private static readonly Color IconOnYellow = new Color(0.36f, 0.2f, 0.05f);
 
-        // ---------- layout helpers (reference pixel space, origin top-left) ----------
-
-        /// <summary>Full-screen background: an exact 1080x1920 frame plus an envelope fill for other aspects.</summary>
         private static RectTransform AddScreen(string name, Transform parent, string background, float dim = 0f)
         {
             var root = AddRect(name, parent, stretch: true);
@@ -34,7 +27,6 @@ namespace RoboConvoy.Editor
             return root;
         }
 
-        /// <summary>Kit picture at a reference-space rectangle. Sliced pieces keep their corners at the width's scale.</summary>
         private static RectTransform AddPic(string name, Transform parent, string art, float x0, float y0, float x1, float y1)
         {
             var rt = AddRect(name, parent, stretch: false);
@@ -52,7 +44,6 @@ namespace RoboConvoy.Editor
             return rt;
         }
 
-        /// <summary>Button from a kit piece; uses the "_pressed" variant when the kit has one, and springs on press.</summary>
         private static Button AddPicButton(string name, Transform parent, string art, float x0, float y0, float x1, float y1)
         {
             var rt = AddPic(name, parent, art, x0, y0, x1, y1);
@@ -78,7 +69,6 @@ namespace RoboConvoy.Editor
             return button;
         }
 
-        /// <summary>Glyph (icon_*) placed by absolute reference coordinates inside a kit parent.</summary>
         private static RectTransform AddIcon(string name, RectTransform parent, string icon, float x0, float y0, float x1, float y1, Color tint)
         {
             var rt = AddPic(name, parent, icon, x0, y0, x1, y1);
@@ -102,7 +92,7 @@ namespace RoboConvoy.Editor
             var tmp = rt.GetComponent<TextMeshProUGUI>();
             FontKit.Apply(tmp, outline, outlineWidth);
             tmp.textWrappingMode = TextWrappingModes.NoWrap;
-            tmp.enableAutoSizing = true; // never spill out of the mock-up rectangle
+            tmp.enableAutoSizing = true;
             tmp.fontSizeMax = size;
             tmp.fontSizeMin = size * 0.5f;
             return rt;
@@ -115,7 +105,6 @@ namespace RoboConvoy.Editor
             rt.anchoredPosition = new Vector2((x0 + x1) * 0.5f - RefWidth * 0.5f, RefHeight * 0.5f - (y0 + y1) * 0.5f);
         }
 
-        /// <summary>A child placed in absolute reference coordinates under a parent that was itself placed by PlaceRef.</summary>
         private static void Rebase(RectTransform child, RectTransform parent)
         {
             for (var p = parent; p != null && p.anchorMin == p.anchorMax; p = p.parent as RectTransform)
@@ -130,7 +119,6 @@ namespace RoboConvoy.Editor
             return sprite;
         }
 
-        /// <summary>Big kit button with an optional glyph and a label, laid out like the mock-ups.</summary>
         private static Button AddLabeledButton(string name, Transform parent, string art, float x0, float y0, float x1, float y1,
             string label, float textSize, Color textColor, Color outline, string icon = null, Color? iconTint = null)
         {
@@ -155,7 +143,6 @@ namespace RoboConvoy.Editor
             return button;
         }
 
-        /// <summary>Square blue button: glyph on top, caption under it (Restart / Home / Settings in the mock-ups).</summary>
         private static Button AddSquareButton(string name, Transform parent, float x0, float y0, float x1, float y1, string icon, string caption)
         {
             var button = AddPicButton(name, parent, "btn_square_blue.png", x0, y0, x1, y1);
@@ -165,8 +152,6 @@ namespace RoboConvoy.Editor
             AddRefText("Label", rt, caption, 46, Color.white, x0 + w * 0.08f, y0 + h * 0.6f, x1 - w * 0.08f, y0 + h * 0.84f, Ink, 0.32f);
             return button;
         }
-
-        // ---------- settings ----------
 
         private static SettingsPanelView CreateSettingsPanel(RectTransform parent)
         {
@@ -180,7 +165,7 @@ namespace RoboConvoy.Editor
             {
                 var row = AddPic(id + "Row", screen, "panel_row.png", 160, y0, 920, y1);
                 var cy = (y0 + y1) * 0.5f;
-                AddIcon("Icon", row, icon, 200, cy - 46, 292, cy + 46, Cream); // same box for every row icon
+                AddIcon("Icon", row, icon, 200, cy - 46, 292, cy + 46, Cream);
                 AddRefText("Label", row, label, 54, Cream, 335, cy - 38, 660, cy + 36, Ink, 0.3f)
                     .GetComponent<TextMeshProUGUI>().alignment = TextAlignmentOptions.Left;
                 return AddKitToggle(id + "Toggle", screen, 690, cy - 50, 880, cy + 50);
@@ -202,7 +187,6 @@ namespace RoboConvoy.Editor
             fillArea.offsetMin = new Vector2(6, 6);
             fillArea.offsetMax = new Vector2(-6, -6);
             var fill = AddImage("Fill", fillArea, Color.white, stretch: true);
-            // Filled (cropped), not resized: the Slider then sets fillAmount and the segmented texture never squashes
             var fillImg = fill.GetComponent<Image>();
             fillImg.sprite = Kit("slider_fill.png");
             fillImg.raycastTarget = false;
@@ -264,11 +248,9 @@ namespace RoboConvoy.Editor
             return toggle;
         }
 
-        // ---------- pause ----------
-
         private static PauseView CreatePausePanel(RectTransform canvas)
         {
-            var overlay = AddImage("PausePanel", canvas, new Color(0.02f, 0.02f, 0.06f, 0.72f), stretch: true); // blocks gameplay input, darkens the field like the mock-up
+            var overlay = AddImage("PausePanel", canvas, new Color(0.02f, 0.02f, 0.06f, 0.72f), stretch: true);
             var panel = AddPic("Panel", overlay, "panel_main.png", 110, 380, 970, 1420);
             var badge = AddPic("Badge", panel, "btn_hex.png", 420, 330, 660, 530);
             Rebase(badge, panel);
@@ -291,8 +273,6 @@ namespace RoboConvoy.Editor
             return view;
         }
 
-        // ---------- result ----------
-
         private static ResultView CreateResultPanel(RectTransform canvas)
         {
             var root = AddRect("ResultPanel", canvas, stretch: true);
@@ -301,7 +281,7 @@ namespace RoboConvoy.Editor
             var vPanel = AddPic("Panel", victory, "panel_main.png", 63, 350, 1017, 1720);
             AddPic("Trophy", victory, "emblem_trophy.png", 290, 120, 790, 420);
             AddPic("Ribbon", victory, "ribbon_victory.png", 150, 440, 930, 640);
-            AddRefText("Title", victory, "VICTORY!", 96, Color.white, 300, 482, 780, 580, new Color(0.45f, 0.18f, 0.02f), 0.32f); // fits the ribbon band
+            AddRefText("Title", victory, "VICTORY!", 96, Color.white, 300, 482, 780, 580, new Color(0.45f, 0.18f, 0.02f), 0.32f);
             InfoRow(victory, "ReactorRow", 655, "Reactor secured", "icon_reactor.png", "/Reactor/active.png");
             var victoryInfo = InfoRow(victory, "DestroyedRow", 793, "Destroyed 8/8", "icon_destroyed.png", "/VFX/Wave2/wreck_standard.png");
             var victoryTime = InfoRow(victory, "TimeRow", 931, "Time 0:41", "icon_timer.png", null);
@@ -317,7 +297,7 @@ namespace RoboConvoy.Editor
             AddPic("Scene", defeat, "defeat_scene.png", 125, 600, 955, 905);
             AddPic("Emblem", defeat, "emblem_skull_shield.png", 250, 40, 830, 340);
             AddPic("Ribbon", defeat, "ribbon_defeat.png", 125, 390, 955, 590);
-            AddRefText("Title", defeat, "DEFEAT", 96, Color.white, 300, 432, 780, 530, new Color(0.4f, 0.04f, 0.03f), 0.32f); // fits the ribbon band
+            AddRefText("Title", defeat, "DEFEAT", 96, Color.white, 300, 432, 780, 530, new Color(0.4f, 0.04f, 0.03f), 0.32f);
             InfoRow(defeat, "ReactorRow", 935, "Reactor breached", "icon_breach.png", "/Reactor/critical.png");
             var defeatInfo = InfoRow(defeat, "DestroyedRow", 1070, "Destroyed 0/8", "icon_destroyed.png", "/VFX/Wave2/wreck_standard.png");
             var dRetry = AddLabeledButton("RetryButton", defeat, "btn_big_red.png", 195, 1215, 885, 1400, "RETRY", 84, Color.white,
@@ -341,8 +321,6 @@ namespace RoboConvoy.Editor
             return view;
         }
 
-        /// <summary>Dark stat row with centred text; returns the text so the view can fill it in.</summary>
-        /// <summary>Stat row: icon, divider, text. Icon = kit icon_* (Wave 4b) or an in-game sprite until it arrives.</summary>
         private static TextMeshProUGUI InfoRow(Transform parent, string name, float y0, string text, string icon, string fallback)
         {
             var row = AddPic(name, parent, "panel_row.png", 170, y0, 910, y0 + 125);
@@ -366,7 +344,6 @@ namespace RoboConvoy.Editor
             return t;
         }
 
-        /// <summary>Entrance animation: fade + overshoot on target, buttons pop one after another.</summary>
         private static void AddPopIn(Transform root, Transform target, params Component[] stagger)
         {
             var pop = root.gameObject.AddComponent<PopIn>();

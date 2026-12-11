@@ -3,11 +3,7 @@ using Zenject;
 
 namespace RoboConvoy
 {
-    /// <summary>
-    /// Pooled projectile. Movement and hit detection are driven by ProjectileSystem.Tick (no own Update),
-    /// using a CircleCast sweep over the travelled segment so fast shots can't tunnel through thin colliders.
-    /// </summary>
-    public sealed class Projectile : MonoBehaviour
+    public class Projectile : MonoBehaviour
     {
         [SerializeField] private float radius = 0.08f;
         [SerializeField] private TrailRenderer trail;
@@ -39,7 +35,7 @@ namespace RoboConvoy
             _age += dt;
         }
 
-        public sealed class Pool : MonoMemoryPool<ProjectileShot, Projectile>
+        public class Pool : MonoMemoryPool<ProjectileShot, Projectile>
         {
             protected override void Reinitialize(ProjectileShot shot, Projectile item) => item.Launch(shot);
 

@@ -2,12 +2,8 @@ using UnityEngine;
 
 namespace RoboConvoy
 {
-    /// <summary>
-    /// Keeps a world-space rectangle (route, turret, reactor) fully visible on any portrait aspect
-    /// by growing the orthographic size; never stretches the world.
-    /// </summary>
     [RequireComponent(typeof(Camera))]
-    public sealed class CameraFitter : MonoBehaviour
+    public class CameraFitter : MonoBehaviour
     {
         [SerializeField] private Vector2 center = Vector2.zero;
         [SerializeField] private Vector2 halfExtents = new Vector2(5.2f, 10.4f);

@@ -4,7 +4,7 @@ using UnityEngine.UI;
 
 namespace RoboConvoy
 {
-    public sealed class MainMenuView : MonoBehaviour
+    public class MainMenuView : MonoBehaviour
     {
         [SerializeField] private Button play;
         [SerializeField] private Button settings;

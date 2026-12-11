@@ -3,8 +3,7 @@ using Zenject;
 
 namespace RoboConvoy
 {
-    /// <summary>Visual + hitbox of one module. Damage is forwarded to DamageResolver (single hit pipeline).</summary>
-    public sealed class ConvoyModuleView : MonoBehaviour, IDamageable
+    public class ConvoyModuleView : MonoBehaviour, IDamageable
     {
         [SerializeField] private DirectionalSpriteView body;
         [SerializeField] private SpriteRenderer shadow;
@@ -64,7 +63,6 @@ namespace RoboConvoy
         {
             transform.localPosition = new Vector3(position.x, position.y, 0f);
             body.SetDirection(tangent);
-            // Lower on screen = closer to camera = drawn on top.
             body.Renderer.sortingOrder = 1000 - Mathf.RoundToInt(position.y * 20f);
             SetVisible(visible);
         }
@@ -105,7 +103,6 @@ namespace RoboConvoy
                         hpFill.localScale = new Vector3(Mathf.MoveTowards(hpFill.localScale.x, k, Time.deltaTime * 3f), 1f, 1f);
                     }
                 }
-                // engine rumble + squash-and-recover on hit
                 var punch = _punchLeft > 0f ? Mathf.Sin(_punchLeft / hitPunchDuration * Mathf.PI) * hitPunch : 0f;
                 _punchLeft -= Time.deltaTime;
                 body.transform.localPosition = _bodyPos + Vector3.up * (Mathf.Abs(Mathf.Sin(Time.time * bobSpeed + _bobPhase)) * bobHeight);
@@ -125,6 +122,6 @@ namespace RoboConvoy
             }
         }
 
-        public sealed class Factory : PlaceholderFactory<ConvoyModuleView> { }
+        public class Factory : PlaceholderFactory<ConvoyModuleView> { }
     }
 }

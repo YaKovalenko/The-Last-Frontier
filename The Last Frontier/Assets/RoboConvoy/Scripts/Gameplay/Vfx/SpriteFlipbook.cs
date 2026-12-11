@@ -2,9 +2,8 @@ using UnityEngine;
 
 namespace RoboConvoy
 {
-    /// <summary>Plays a sprite-sheet animation once (explosion, muzzle flash, hit). Driven by VfxBurst; pooled with it.</summary>
     [RequireComponent(typeof(SpriteRenderer))]
-    public sealed class SpriteFlipbook : MonoBehaviour
+    public class SpriteFlipbook : MonoBehaviour
     {
         [SerializeField] private SpriteRenderer target;
         [SerializeField] private Sprite[] frames = new Sprite[0];

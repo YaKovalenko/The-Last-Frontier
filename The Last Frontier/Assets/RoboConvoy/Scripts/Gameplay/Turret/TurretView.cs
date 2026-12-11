@@ -2,15 +2,7 @@ using UnityEngine;
 
 namespace RoboConvoy
 {
-    /// <summary>
-    /// Turret visuals. Gameplay pivot is LevelDefinition.TurretPivot; the base never rotates (spec §5.3).
-    /// The head has 16 drawn frames whose barrels are not at exact 22.5° steps and whose bodies are not centred
-    /// in the image, so each frame carries measured data (body centre and barrel tip, in sprite pixels).
-    /// Per aim direction: pick the frame whose real barrel angle is closest, rotate it by the small remainder
-    /// around its body centre, and put the body centre on the pivot. The barrel tip then lies exactly on the
-    /// aim ray, so the laser and shots start at the drawn muzzle in every frame and during turning.
-    /// </summary>
-    public sealed class TurretView : MonoBehaviour
+    public class TurretView : MonoBehaviour
     {
         [SerializeField] private LineRenderer aimLine;
         [SerializeField] private Transform crosshair;
@@ -57,7 +49,6 @@ namespace RoboConvoy
 
         public float MuzzleDistance => muzzleDistance;
 
-        /// <summary>World position of the drawn barrel tip for the current aim (falls back to pivot + dir * distance).</summary>
         public Vector2 MuzzlePosition(Vector2 pivot) => _hasMuzzle ? _muzzle : pivot + _dir * muzzleDistance;
 
         private bool HasFrameData => head != null && headCenters.Length == 16 && headTips.Length == 16;
@@ -68,10 +59,6 @@ namespace RoboConvoy
             SetAiming(false, transform.position, Vector2.up, Vector2.zero);
         }
 
-        /// <summary>
-        /// Aim beam = thin bright core (aimLine) + wide soft glow built here, both running from the muzzle to the
-        /// aim point and fading out towards it. Built at runtime so existing level prefabs need no changes.
-        /// </summary>
         private void SetupBeam()
         {
             if (aimLine == null) return;
@@ -102,7 +89,6 @@ namespace RoboConvoy
             return g;
         }
 
-        /// <summary>Soft gaussian across the beam width (V axis of the line).</summary>
         private static Material GlowMaterial(Material template)
         {
             if (_glowMaterial != null) return _glowMaterial;
@@ -130,8 +116,7 @@ namespace RoboConvoy
                 if (_glow != null) _glow.enabled = held;
                 if (held)
                 {
-                    // to the finger (along the aim ray), at least aimLineLength, at most beamMaxLength
-                    var reach = beamMaxLength; // full beam to the screen edge, not cut at the finger
+                    var reach = beamMaxLength;
                     var end = muzzle + _dir * reach;
                     aimLine.SetPosition(0, muzzle);
                     aimLine.SetPosition(1, end);
@@ -145,7 +130,7 @@ namespace RoboConvoy
             }
             if (crosshair != null)
             {
-                crosshair.gameObject.SetActive(false); // reticle removed: the beam alone shows the aim
+                crosshair.gameObject.SetActive(false);
                 if (held) crosshair.position = target;
             }
         }
@@ -173,16 +158,16 @@ namespace RoboConvoy
             head.SetFrame(best);
 
             var t = head.transform;
-            var scale = t.localScale.x / headPixelsPerUnit;     // sprite pixels -> parent (pivot) units
+            var scale = t.localScale.x / headPixelsPerUnit;
             var barrelVec = headTips[best] - headCenters[best];
             var residual = Mathf.DeltaAngle(Mathf.Atan2(barrelVec.y, barrelVec.x) * Mathf.Rad2Deg, aim);
             var rot = Quaternion.Euler(0f, 0f, residual);
             t.localRotation = rot;
-            _headBase = -(rot * (Vector3)(headCenters[best] * scale)); // body centre sits on the pivot
+            _headBase = -(rot * (Vector3)(headCenters[best] * scale));
             t.localPosition = _headBase - (Vector3)(_dir * (recoilDistance * _recoil));
 
             var parent = t.parent;
-            var tipLocal = (Vector2)(rot * (Vector3)(barrelVec * scale)); // from body centre (= pivot)
+            var tipLocal = (Vector2)(rot * (Vector3)(barrelVec * scale));
             _muzzle = parent != null ? (Vector2)parent.TransformPoint(tipLocal) : pivot + tipLocal;
             _hasMuzzle = true;
         }

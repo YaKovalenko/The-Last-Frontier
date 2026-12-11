@@ -4,7 +4,7 @@ using UnityEngine.UI;
 
 namespace RoboConvoy
 {
-    public sealed class HudView : MonoBehaviour
+    public class HudView : MonoBehaviour
     {
         [SerializeField] private TMP_Text levelLabel;
         [SerializeField] private TMP_Text progressLabel;
@@ -38,8 +38,8 @@ namespace RoboConvoy
             if (progressLabel == null || progressFill == null) return;
             progressLabel.text = $"{destroyed} / {total}";
             _fillTarget = total > 0 ? destroyed / (float)total : 0f;
-            if (_lastDestroyed < 0) progressFill.fillAmount = _fillTarget;      // first set: no animation
-            else if (destroyed != _lastDestroyed) _punch = 1f;                 // a kill: label pops
+            if (_lastDestroyed < 0) progressFill.fillAmount = _fillTarget;
+            else if (destroyed != _lastDestroyed) _punch = 1f;
             _lastDestroyed = destroyed;
         }
 
@@ -52,7 +52,6 @@ namespace RoboConvoy
             progressLabel.transform.localScale = Vector3.one * (1f + Mathf.Sin(_punch * Mathf.PI) * labelPunch);
         }
 
-        /// <summary>"WAVE n/N" plus one dot per wave before the last (done = yellow) and a skull for the final wave.</summary>
         public void SetWave(int index, int count)
         {
             if (waveLabel != null) waveLabel.text = $"WAVE {index + 1}/{count}";

@@ -2,9 +2,8 @@ using UnityEngine;
 
 namespace RoboConvoy
 {
-    /// <summary>Fits a RectTransform to Screen.safeArea. Put HUD/panels under it, keep backgrounds outside.</summary>
     [RequireComponent(typeof(RectTransform))]
-    public sealed class SafeAreaFitter : MonoBehaviour
+    public class SafeAreaFitter : MonoBehaviour
     {
         private Rect _applied;
         private Vector2Int _screen;

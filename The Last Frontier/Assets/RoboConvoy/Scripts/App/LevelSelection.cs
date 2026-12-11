@@ -2,8 +2,7 @@ using UnityEngine;
 
 namespace RoboConvoy
 {
-    /// <summary>App-lifetime choice of the level to play; persisted between sessions.</summary>
-    public sealed class LevelSelection
+    public class LevelSelection
     {
         private const string Key = "RoboConvoy.Level";
 
@@ -15,7 +14,6 @@ namespace RoboConvoy
             PlayerPrefs.SetInt(Key, Index);
         }
 
-        /// <summary>Moves to the next level, wrapping to the first after the last.</summary>
         public void Advance(int levelCount) => Select(levelCount <= 0 ? 0 : (Index + 1) % levelCount);
     }
 }
