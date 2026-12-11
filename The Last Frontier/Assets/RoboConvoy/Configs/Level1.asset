@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Level1
   m_EditorClassIdentifier: RoboConvoy::RoboConvoy.LevelConfig
   displayName: LEVEL 1
+  title: Desert Outpost
   modules: 0000000000000000000000000100000000000000000000000000000000000000
   standardHp: 100
   weakHp: 80
@@ -24,4 +25,4 @@ MonoBehaviour:
   standardSprites: {fileID: 11400000, guid: 29c8484da2f7c8945a85cfd0ce1ce929, type: 2}
   weakPointSprites: {fileID: 11400000, guid: 2cc0f7dba3ec09c4d830be67ebb03382, type: 2}
   moduleSpacing: 1.45
-  leaderTravelTime: 50
+  leaderTravelTime: 34

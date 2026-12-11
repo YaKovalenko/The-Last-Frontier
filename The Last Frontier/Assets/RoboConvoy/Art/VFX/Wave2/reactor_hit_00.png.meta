@@ -1,0 +1,1644 @@
+fileFormatVersion: 2
+guid: 706c7185dc648ce4f83d62a94b53e47f
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 360084086261517886
+    second: reactor_hit_00_0
+  - first:
+      213: 1118672823134725054
+    second: reactor_hit_00_1
+  - first:
+      213: 4369347870844505120
+    second: reactor_hit_00_2
+  - first:
+      213: 836167115284291863
+    second: reactor_hit_00_3
+  - first:
+      213: 727829527539572281
+    second: reactor_hit_00_4
+  - first:
+      213: -982854376803831713
+    second: reactor_hit_00_5
+  - first:
+      213: 8982306105211447458
+    second: reactor_hit_00_6
+  - first:
+      213: 4403322051054274397
+    second: reactor_hit_00_7
+  - first:
+      213: -2017340874736809998
+    second: reactor_hit_00_8
+  - first:
+      213: -7770659793222726811
+    second: reactor_hit_00_9
+  - first:
+      213: -7435856353708366418
+    second: reactor_hit_00_10
+  - first:
+      213: -5785669763483740950
+    second: reactor_hit_00_11
+  - first:
+      213: -7718917244124266864
+    second: reactor_hit_00_12
+  - first:
+      213: -7975716460795450960
+    second: reactor_hit_00_13
+  - first:
+      213: -505183121516792878
+    second: reactor_hit_00_14
+  - first:
+      213: 5950238574736296312
+    second: reactor_hit_00_15
+  - first:
+      213: 1109380404683783717
+    second: reactor_hit_00_16
+  - first:
+      213: -671372362170165739
+    second: reactor_hit_00_17
+  - first:
+      213: 3501471723916152404
+    second: reactor_hit_00_18
+  - first:
+      213: -8456232146530405382
+    second: reactor_hit_00_19
+  - first:
+      213: 7910969744602421283
+    second: reactor_hit_00_20
+  - first:
+      213: 591390431981306061
+    second: reactor_hit_00_21
+  - first:
+      213: -1471613421395446900
+    second: reactor_hit_00_22
+  - first:
+      213: 2720840869500775147
+    second: reactor_hit_00_23
+  - first:
+      213: 7296892424318051661
+    second: reactor_hit_00_24
+  - first:
+      213: -8747651910885061051
+    second: reactor_hit_00_25
+  - first:
+      213: 5979461278144262484
+    second: reactor_hit_00_26
+  - first:
+      213: 2154669201575841845
+    second: reactor_hit_00_27
+  - first:
+      213: 8523742334694725299
+    second: reactor_hit_00_28
+  - first:
+      213: 2926267517772881576
+    second: reactor_hit_00_29
+  - first:
+      213: -885431041310758872
+    second: reactor_hit_00_30
+  - first:
+      213: -6474901117470672058
+    second: reactor_hit_00_31
+  - first:
+      213: 4994203895753378735
+    second: reactor_hit_00_32
+  - first:
+      213: 2628107634926577212
+    second: reactor_hit_00_33
+  - first:
+      213: -3675915003391726839
+    second: reactor_hit_00_34
+  - first:
+      213: -4842187220110635776
+    second: reactor_hit_00_35
+  - first:
+      213: 4674152864009829036
+    second: reactor_hit_00_36
+  - first:
+      213: 810435615170087515
+    second: reactor_hit_00_37
+  - first:
+      213: -3336288607184396335
+    second: reactor_hit_00_38
+  - first:
+      213: 3758926593770610974
+    second: reactor_hit_00_39
+  - first:
+      213: 9096871483364632536
+    second: reactor_hit_00_40
+  - first:
+      213: 5796972041147661676
+    second: reactor_hit_00_41
+  - first:
+      213: -5717016435451523486
+    second: reactor_hit_00_42
+  - first:
+      213: 4247207328533638798
+    second: reactor_hit_00_43
+  - first:
+      213: 7990040172680186773
+    second: reactor_hit_00_44
+  - first:
+      213: 6118045220349408902
+    second: reactor_hit_00_45
+  - first:
+      213: 5592219705276209331
+    second: reactor_hit_00_46
+  - first:
+      213: 8724142630382684330
+    second: reactor_hit_00_47
+  - first:
+      213: 8848420945680236753
+    second: reactor_hit_00_48
+  - first:
+      213: 441996730719868642
+    second: reactor_hit_00_49
+  - first:
+      213: -641849090501070130
+    second: reactor_hit_00_50
+  - first:
+      213: 4214876657405009494
+    second: reactor_hit_00_51
+  - first:
+      213: -612532223434301741
+    second: reactor_hit_00_52
+  - first:
+      213: -8350910368257904318
+    second: reactor_hit_00_53
+  - first:
+      213: 7038873635683984906
+    second: reactor_hit_00_54
+  - first:
+      213: -2095396029730744434
+    second: reactor_hit_00_55
+  - first:
+      213: 5577134812187092094
+    second: reactor_hit_00_56
+  - first:
+      213: 1830460876072257326
+    second: reactor_hit_00_57
+  - first:
+      213: -6122693685584069186
+    second: reactor_hit_00_58
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 256
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WindowsStoreApps
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: reactor_hit_00_0
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 278
+        width: 43
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3e83e291964ff400800000000000000
+      internalID: 360084086261517886
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: reactor_hit_00_1
+      rect:
+        serializedVersion: 2
+        x: 47
+        y: 303
+        width: 6
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb324d27103568f00800000000000000
+      internalID: 1118672823134725054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: reactor_hit_00_2
+      rect:
+        serializedVersion: 2
+        x: 50
+        y: 298
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02ccbcd1dba03ac30800000000000000
+      internalID: 4369347870844505120
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: reactor_hit_00_3
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 302
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7112267af89aa9b00800000000000000
+      internalID: 836167115284291863
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: reactor_hit_00_4
+      rect:
+        serializedVersion: 2
+        x: 79
+        y: 286
+        width: 28
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93e590e5915c91a00800000000000000
+      internalID: 727829527539572281
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: reactor_hit_00_5
+      rect:
+        serializedVersion: 2
+        x: 95
+        y: 282
+        width: 84
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f507ba4d6233c52f0800000000000000
+      internalID: -982854376803831713
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: reactor_hit_00_6
+      rect:
+        serializedVersion: 2
+        x: 171
+        y: 295
+        width: 21
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a863f8ffcf87ac70800000000000000
+      internalID: 8982306105211447458
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: reactor_hit_00_7
+      rect:
+        serializedVersion: 2
+        x: 193
+        y: 298
+        width: 24
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d570cbc531ebb1d30800000000000000
+      internalID: 4403322051054274397
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: reactor_hit_00_8
+      rect:
+        serializedVersion: 2
+        x: 227
+        y: 290
+        width: 46
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f7cf6aa927f004e0800000000000000
+      internalID: -2017340874736809998
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: reactor_hit_00_9
+      rect:
+        serializedVersion: 2
+        x: 232
+        y: 294
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56b8c8ab612192490800000000000000
+      internalID: -7770659793222726811
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: reactor_hit_00_10
+      rect:
+        serializedVersion: 2
+        x: 263
+        y: 304
+        width: 15
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea5a16c0b088ec890800000000000000
+      internalID: -7435856353708366418
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: reactor_hit_00_11
+      rect:
+        serializedVersion: 2
+        x: 271
+        y: 298
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae455dff00c25bfa0800000000000000
+      internalID: -5785669763483740950
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: reactor_hit_00_12
+      rect:
+        serializedVersion: 2
+        x: 278
+        y: 300
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09ef55db9a5e0e490800000000000000
+      internalID: -7718917244124266864
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: reactor_hit_00_13
+      rect:
+        serializedVersion: 2
+        x: 284
+        y: 277
+        width: 36
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b92d05d220905190800000000000000
+      internalID: -7975716460795450960
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: reactor_hit_00_14
+      rect:
+        serializedVersion: 2
+        x: 45
+        y: 258
+        width: 24
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d3f777a0aa3df8f0800000000000000
+      internalID: -505183121516792878
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: reactor_hit_00_15
+      rect:
+        serializedVersion: 2
+        x: 74
+        y: 265
+        width: 37
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 879cbff357e739250800000000000000
+      internalID: 5950238574736296312
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: reactor_hit_00_16
+      rect:
+        serializedVersion: 2
+        x: 123
+        y: 270
+        width: 20
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52eb4fda99f456f00800000000000000
+      internalID: 1109380404683783717
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: reactor_hit_00_17
+      rect:
+        serializedVersion: 2
+        x: 151
+        y: 276
+        width: 14
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51615d8c46ecea6f0800000000000000
+      internalID: -671372362170165739
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: reactor_hit_00_18
+      rect:
+        serializedVersion: 2
+        x: 174
+        y: 268
+        width: 20
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45ec8173bf9b79030800000000000000
+      internalID: 3501471723916152404
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: reactor_hit_00_19
+      rect:
+        serializedVersion: 2
+        x: 193
+        y: 266
+        width: 35
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af3f0df6aad65aa80800000000000000
+      internalID: -8456232146530405382
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: reactor_hit_00_20
+      rect:
+        serializedVersion: 2
+        x: 217
+        y: 285
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 328d3ef811969cd60800000000000000
+      internalID: 7910969744602421283
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: reactor_hit_00_21
+      rect:
+        serializedVersion: 2
+        x: 221
+        y: 276
+        width: 18
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc08fcde67a053800800000000000000
+      internalID: 591390431981306061
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: reactor_hit_00_22
+      rect:
+        serializedVersion: 2
+        x: 296
+        y: 278
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c83f603e367c39be0800000000000000
+      internalID: -1471613421395446900
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: reactor_hit_00_23
+      rect:
+        serializedVersion: 2
+        x: 302
+        y: 280
+        width: 14
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bea65fcea5e52c520800000000000000
+      internalID: 2720840869500775147
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: reactor_hit_00_24
+      rect:
+        serializedVersion: 2
+        x: 9
+        y: 260
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4567b3dff4c34560800000000000000
+      internalID: 7296892424318051661
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: reactor_hit_00_25
+      rect:
+        serializedVersion: 2
+        x: 93
+        y: 254
+        width: 35
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54ecde02fe81a9680800000000000000
+      internalID: -8747651910885061051
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: reactor_hit_00_26
+      rect:
+        serializedVersion: 2
+        x: 111
+        y: 269
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 451fdf71a505bf250800000000000000
+      internalID: 5979461278144262484
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: reactor_hit_00_27
+      rect:
+        serializedVersion: 2
+        x: 139
+        y: 237
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5301760193ce6ed10800000000000000
+      internalID: 2154669201575841845
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: reactor_hit_00_28
+      rect:
+        serializedVersion: 2
+        x: 142
+        y: 268
+        width: 20
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b610702e7a6a4670800000000000000
+      internalID: 8523742334694725299
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: reactor_hit_00_29
+      rect:
+        serializedVersion: 2
+        x: 162
+        y: 261
+        width: 10
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8aedd9aadc03c9820800000000000000
+      internalID: 2926267517772881576
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: reactor_hit_00_30
+      rect:
+        serializedVersion: 2
+        x: 184
+        y: 267
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 828619db82156b3f0800000000000000
+      internalID: -885431041310758872
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: reactor_hit_00_31
+      rect:
+        serializedVersion: 2
+        x: 215
+        y: 254
+        width: 37
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64b71693db78426a0800000000000000
+      internalID: -6474901117470672058
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: reactor_hit_00_32
+      rect:
+        serializedVersion: 2
+        x: 260
+        y: 263
+        width: 21
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fab80469bf9fe4540800000000000000
+      internalID: 4994203895753378735
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: reactor_hit_00_33
+      rect:
+        serializedVersion: 2
+        x: 310
+        y: 247
+        width: 10
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c366a4b38f9e87420800000000000000
+      internalID: 2628107634926577212
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: reactor_hit_00_34
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 56
+        width: 320
+        height: 204
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90bae4eb7c68cfcc0800000000000000
+      internalID: -3675915003391726839
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: reactor_hit_00_35
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 244
+        width: 13
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00d8e59d0681dccb0800000000000000
+      internalID: -4842187220110635776
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: reactor_hit_00_36
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 251
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: caa3e2dd34dedd040800000000000000
+      internalID: 4674152864009829036
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: reactor_hit_00_37
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 249
+        width: 8
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5ac98be5ee3f3b00800000000000000
+      internalID: 810435615170087515
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: reactor_hit_00_38
+      rect:
+        serializedVersion: 2
+        x: 174
+        y: 257
+        width: 16
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1df579c203f13b1d0800000000000000
+      internalID: -3336288607184396335
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: reactor_hit_00_39
+      rect:
+        serializedVersion: 2
+        x: 245
+        y: 254
+        width: 12
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e11677642d36a2430800000000000000
+      internalID: 3758926593770610974
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: reactor_hit_00_40
+      rect:
+        serializedVersion: 2
+        x: 260
+        y: 246
+        width: 14
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d76455ba649e3e70800000000000000
+      internalID: 9096871483364632536
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: reactor_hit_00_41
+      rect:
+        serializedVersion: 2
+        x: 279
+        y: 249
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6d3a759b5bf27050800000000000000
+      internalID: 5796972041147661676
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: reactor_hit_00_42
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2
+        width: 130
+        height: 73
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26e87dd87d319a0b0800000000000000
+      internalID: -5717016435451523486
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: reactor_hit_00_43
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 63
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8eeea8009c11fa30800000000000000
+      internalID: 4247207328533638798
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: reactor_hit_00_44
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 63
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59b04b9343352ee60800000000000000
+      internalID: 7990040172680186773
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: reactor_hit_00_45
+      rect:
+        serializedVersion: 2
+        x: 60
+        y: 73
+        width: 10
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 686f3be86b9a7e450800000000000000
+      internalID: 6118045220349408902
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: reactor_hit_00_46
+      rect:
+        serializedVersion: 2
+        x: 69
+        y: 71
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b89dee613e8b9d40800000000000000
+      internalID: 5592219705276209331
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: reactor_hit_00_47
+      rect:
+        serializedVersion: 2
+        x: 163
+        y: 66
+        width: 10
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa84dc5ff71621970800000000000000
+      internalID: 8724142630382684330
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: reactor_hit_00_48
+      rect:
+        serializedVersion: 2
+        x: 204
+        y: 63
+        width: 8
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d0856a18f7ebca70800000000000000
+      internalID: 8848420945680236753
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: reactor_hit_00_49
+      rect:
+        serializedVersion: 2
+        x: 254
+        y: 71
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e6117e4fa9422600800000000000000
+      internalID: 441996730719868642
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: reactor_hit_00_50
+      rect:
+        serializedVersion: 2
+        x: 237
+        y: 63
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec2b64127a1b717f0800000000000000
+      internalID: -641849090501070130
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: reactor_hit_00_51
+      rect:
+        serializedVersion: 2
+        x: 283
+        y: 56
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65e16b01dff3e7a30800000000000000
+      internalID: 4214876657405009494
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: reactor_hit_00_52
+      rect:
+        serializedVersion: 2
+        x: 310
+        y: 47
+        width: 10
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ded7b82039df77f0800000000000000
+      internalID: -612532223434301741
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: reactor_hit_00_53
+      rect:
+        serializedVersion: 2
+        x: 109
+        y: 21
+        width: 49
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2417cdcd34b9b1c80800000000000000
+      internalID: -8350910368257904318
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: reactor_hit_00_54
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 0
+        width: 110
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a066ec1374a1fa160800000000000000
+      internalID: 7038873635683984906
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: reactor_hit_00_55
+      rect:
+        serializedVersion: 2
+        x: 220
+        y: 40
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e879220b968abe2e0800000000000000
+      internalID: -2095396029730744434
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: reactor_hit_00_56
+      rect:
+        serializedVersion: 2
+        x: 229
+        y: 0
+        width: 88
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7460e01096f56d40800000000000000
+      internalID: 5577134812187092094
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: reactor_hit_00_57
+      rect:
+        serializedVersion: 2
+        x: 298
+        y: 27
+        width: 22
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e278985f77a176910800000000000000
+      internalID: 1830460876072257326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: reactor_hit_00_58
+      rect:
+        serializedVersion: 2
+        x: 306
+        y: 20
+        width: 14
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ebdfb3a4882d70ba0800000000000000
+      internalID: -6122693685584069186
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable: {}
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

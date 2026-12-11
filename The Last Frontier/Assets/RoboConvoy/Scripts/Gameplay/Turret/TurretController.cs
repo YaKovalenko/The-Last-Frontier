@@ -50,7 +50,7 @@ namespace RoboConvoy
 
         private void Fire()
         {
-            var muzzle = Pivot + AimDirection * _view.MuzzleDistance;
+            var muzzle = _view.MuzzlePosition(Pivot);
             _projectiles.Spawn(new ProjectileShot(muzzle, AimDirection, _config.ProjectileSpeed,
                 _config.ProjectileDamage, _config.ProjectileLifetime));
             _view.OnFired();

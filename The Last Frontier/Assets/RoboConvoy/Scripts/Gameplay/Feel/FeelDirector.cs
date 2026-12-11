@@ -195,7 +195,7 @@ namespace RoboConvoy
                 _charge.enabled = on;
                 if (on)
                 {
-                    _charge.transform.position = (Vector2)_level.TurretPivot.position + _turret.AimDirection * _turretView.MuzzleDistance;
+                    _charge.transform.position = _turretView.MuzzlePosition(_level.TurretPivot.position);
                     _charge.sprite = chargeFrames[(int)(Time.time * frameRate) % chargeFrames.Length];
                 }
             }

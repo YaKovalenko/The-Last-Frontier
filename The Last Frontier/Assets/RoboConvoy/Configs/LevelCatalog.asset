@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9c4cf1499a7d54e428992d1528ccb0c5, type: 3}
+  m_Name: LevelCatalog
+  m_EditorClassIdentifier: RoboConvoy::RoboConvoy.LevelCatalog
+  levels:
+  - {fileID: 3777733253366811820, guid: d10ce936a2dd4324ea8641f62347839a, type: 3}
+  - {fileID: 7323760494250114013, guid: bd5456889c8f7924f974950594eca5d8, type: 3}

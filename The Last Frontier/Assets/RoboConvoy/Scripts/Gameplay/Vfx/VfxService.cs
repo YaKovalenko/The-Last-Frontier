@@ -120,7 +120,7 @@ namespace RoboConvoy
         private void OnFired()
         {
             var pivot = (Vector2)_level.TurretPivot.position;
-            var flash = Burst(_muzzle, pivot + _turret.AimDirection * _turretView.MuzzleDistance);
+            var flash = Burst(_muzzle, _turretView.MuzzlePosition(pivot));
             flash.transform.up = _turret.AimDirection; // muzzle frames point up
         }
     }

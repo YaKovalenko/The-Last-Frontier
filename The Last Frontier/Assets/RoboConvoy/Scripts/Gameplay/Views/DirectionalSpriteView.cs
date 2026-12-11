@@ -19,6 +19,14 @@ namespace RoboConvoy
             _index = -1;
         }
 
+        /// <summary>Shows a specific frame (callers that pick frames themselves, e.g. the turret head).</summary>
+        public void SetFrame(int index)
+        {
+            if (set == null || index == _index) return;
+            _index = index;
+            target.sprite = set.Get(index);
+        }
+
         public void SetDirection(Vector2 direction)
         {
             if (set == null) return;

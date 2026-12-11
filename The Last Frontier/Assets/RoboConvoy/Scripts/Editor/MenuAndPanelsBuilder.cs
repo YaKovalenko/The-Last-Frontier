@@ -55,7 +55,8 @@ namespace RoboConvoy.Editor
             colors.pressedColor = PressedTint;
             colors.disabledColor = Color.white;
             button.colors = colors;
-            rt.gameObject.AddComponent<PressScale>();
+            // No PressScale here: these pictures are cut from the reference screens together with their
+            // background, so scaling would reveal the rectangle. Re-enable once the UI has transparent art.
             return button;
         }
 
@@ -67,6 +68,10 @@ namespace RoboConvoy.Editor
             var tmp = rt.GetComponent<TextMeshProUGUI>();
             FontKit.Apply(tmp, outline, outlineWidth);
             tmp.textWrappingMode = TextWrappingModes.NoWrap;
+            // Lilita One is wider than the reference font: shrink to fit the reference rect instead of overflowing.
+            tmp.enableAutoSizing = true;
+            tmp.fontSizeMax = size;
+            tmp.fontSizeMin = size * 0.5f;
             return rt;
         }
 
@@ -201,6 +206,7 @@ namespace RoboConvoy.Editor
         /// <summary>Entrance animation: fade + overshoot on target, buttons pop one after another.</summary>
         private static void AddPopIn(Transform root, Transform target, params Component[] stagger)
         {
+            stagger = new Component[0]; // see AddPicButton: no scaling of reference-cut pictures for now
             var pop = root.gameObject.AddComponent<PopIn>();
             SetRefs(pop, ("target", target));
             var rts = new Object[stagger.Length];
@@ -210,6 +216,7 @@ namespace RoboConvoy.Editor
 
         private static void AddPulse(Transform t, float scale, float speed = 3f)
         {
+            return; // see AddPicButton: no scaling of reference-cut pictures for now
             var p = t.gameObject.AddComponent<IdlePulse>();
             var so = new SerializedObject(p);
             so.FindProperty("scaleAmount").floatValue = scale;
