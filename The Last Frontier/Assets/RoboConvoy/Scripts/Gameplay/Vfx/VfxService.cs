@@ -95,7 +95,7 @@ namespace RoboConvoy
         private void OnDestroyed(ConvoyModule m, DamageCause cause)
         {
             Burst(_explosion, PositionOf(m.Index));
-            _haptics.Pulse();
+            _haptics.Play(m.Kind == ModuleKind.WeakPoint ? HapticKind.Medium : HapticKind.Light);
         }
 
         private void OnChain(ConvoyModule source, int hits)
@@ -111,7 +111,7 @@ namespace RoboConvoy
             }
             _lastSplashed.Clear();
             _pulses.Add(_pulse.Spawn(new VfxPulse.PulseArgs(PositionOf(i), a, b, count)));
-            _haptics.Pulse();
+            _haptics.Play(HapticKind.Medium);
         }
 
         // Modules that took splash in the current chain reaction (filled by ModuleDamaged, consumed by ChainReaction).

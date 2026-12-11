@@ -61,8 +61,9 @@ namespace RoboConvoy
 
         [Inject]
         public void Construct(DamageResolver damage, GameSession session, ConvoyController convoy, ConvoyMotion motion,
-            TurretController turret, TurretView turretView, TurretInput input, LevelDefinition level)
+            TurretController turret, TurretView turretView, TurretInput input, LevelDefinition level, HapticsService haptics)
         {
+            _haptics = haptics;
             _turret = turret;
             _turretView = turretView;
             _input = input;
@@ -110,8 +111,11 @@ namespace RoboConvoy
             return sr;
         }
 
+        private HapticsService _haptics;
+
         private void OnFinished(GameResult result)
         {
+            _haptics?.Play(result.Outcome == Outcome.Defeat ? HapticKind.Heavy : HapticKind.Success);
             if (result.Outcome != Outcome.Defeat || _reactorHit == null) return;
             _reactorHit.transform.position = _level.Reactor.position + Vector3.up * 0.5f;
             _reactorHit.enabled = true;
